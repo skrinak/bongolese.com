@@ -101,6 +101,20 @@ Limits:
 
 Fallback: FreePats World and Rare Percussion (also CC0; its conga is partly built from VCSL). Gaps that neither fills are recorded for the project.
 
+### 2.9 Timelines and claves
+
+- Much West and Central African music, and the Afro-Cuban music descended from it, is organised around a **timeline**: a short repeating pattern on a bell or claves that every other part is heard against.
+- The best-known are the seven-stroke "standard pattern" in a 12-pulse cycle (`x.x.xx.x.x.x`), and son clave (`x..x..x...x.x...`) and rumba clave (`x..x...x..x.x...`) in a 16-pulse cycle.
+- The standard pattern is shared widely. It is the Agbekor bell in Ewe music, is common in Yorùbá music, and in Cuba appears in Lucumí (Yorùbá-derived), Arará (Fon-derived) and Congo (Bantu-derived) repertoires. The Cuban attributions come from a secondary list. **[verify against an ethnomusicology source]**
+- Toussaint showed that many traditional timelines (over forty) are "Euclidean rhythms": the patterns that spread k onsets as evenly as possible over n pulses. This gives a principled way to generate new timelines that still sound like timelines.
+- Capacity is not a constraint: there are 792 ways to place 7 onsets in 12 pulses and 4,368 ways to place 5 in 16.
+
+Consequences:
+
+- A timeline is a natural carrier for the language tag. It is heard continuously, it is rhythm and not timbre, and it doubles as a tempo reference for the decoder.
+- Traditional timelines alone cannot identify languages one-to-one. Several traditions share one pattern, and most of the world's languages have no clave tradition at all. The codebook must combine traditional patterns with generated ones (4.9).
+- Some of these rhythms are liturgical. Using them as labels needs care and consultation (section 10).
+
 ## 3. Users and use cases
 
 - **Curious and playful users:** type a name or message, hear it as a drum phrase, send it to a friend who decodes it.
@@ -169,23 +183,24 @@ The decoder always shows the IPA as well, so a phoneme-level result is visible e
 
 ### 4.5 Frame format
 
-1. **Call (preamble).** A fixed, recognisable riff that plays every stroke in the alphabet once in a known order. It marks the start, sets the tempo grid, and lets the decoder calibrate its stroke templates to this speaker and room. It is also the product's sonic signature.
-2. **Header.** Codec version, language tag, length, P2G version.
+0. **Timeline.** The language's clave pattern (4.9) starts one cycle before the call and repeats to the end of the phrase. It carries the language tag and gives the decoder a continuous tempo reference.
+1. **Call (preamble).** A fixed, recognisable riff that plays every stroke in the alphabet once in a known order. It marks the start and the downbeat, and lets the decoder calibrate its stroke templates to this speaker and room. It is also the product's sonic signature.
+2. **Header.** Codec version, length, P2G version, and a short check value for the language tag that the timeline carries.
 3. **Body.** Phoneme figures. Word boundaries are rests, which also resynchronise the grid.
 4. **Fill.** Spelling residual, Reed–Solomon parity and a checksum.
 5. **Response (end marker).** A closing figure.
 
-Indicative rate: sixteenth notes at 120 BPM is 8 strokes per second, so 4 phonemes per second before overhead. "Hello world" (8 phonemes) is about 2 seconds of body plus roughly 3 seconds of call, header and fill. This is slower than ggwave by design.
+Indicative rate: sixteenth notes at 120 BPM is 8 strokes per second, so 4 phonemes per second before overhead. "Hello world" (8 phonemes) is about 2 seconds of body plus roughly 3 seconds of call, header and fill. This is slower than ggwave by design. If timeline slots are reserved (4.9), a five-stroke clave in a 16-pulse cycle leaves 11 data slots in 16, which lowers the rate to about 2.75 phonemes per second.
 
 ### 4.6 Musicality rules
 
-The rule that makes accuracy and pleasantness compatible: **information lives only in which stroke is played on which grid slot. Everything else is free for expression.**
+The rule that makes accuracy and pleasantness compatible: **information lives in two places only: which stroke is played on which grid slot (the text), and which timeline pattern and meter the phrase is played in (the language, 4.9). Everything else is free for expression.**
 
 - Free dimensions: velocity and accents, swing and micro-timing within about ±15 ms, round-robin sample variation within a stroke class, stereo placement, room reverb at playback.
 - Phrasing from the language itself: word boundaries become rests, primary stress becomes an accent, sentence ends get a longer pause.
 - Code assignment is optimised so the most frequent phonemes and phoneme pairs produce idiomatic patterns, with no long runs of one stroke.
-- Tempo 90–130 BPM; user-selectable kits and feels (straight, swung, 12/8) that all decode identically.
-- No backing track in v1: anything not carrying data is interference for the decoder.
+- Tempo 90–130 BPM; user-selectable kits and swing amount, which all decode identically. Meter and timeline are not a user choice: the language sets them (4.9).
+- No backing track beyond the timeline in v1: anything not carrying data is interference for the decoder.
 
 Acceptance is by listening test, not opinion (section 7).
 
@@ -193,10 +208,10 @@ Acceptance is by listening test, not opinion (section 7).
 
 1. Capture with echo cancellation, noise suppression and gain control off; 44.1 or 48 kHz mono.
 2. Onset detection by spectral flux with an adaptive threshold, in an AudioWorklet.
-3. Preamble search, tempo and grid estimate, template calibration from the call.
+3. Timeline detection: find the repeating clave pattern, estimate tempo and cycle length from it, and match it to the nearest codebook entry to get the language. Then preamble search and template calibration from the call.
 4. For each onset, a 50 ms log-mel window goes to a small CNN (ONNX Runtime Web, in a worker), combined with the calibrated templates.
-5. Grid alignment turns onsets into slots; missing or extra onsets become erasures.
-6. Reed–Solomon correction, checksum, then figures to IPA, IPA plus residual to text.
+5. Grid alignment turns onsets into slots, tracked against the timeline throughout; missing or extra onsets become erasures.
+6. Reed–Solomon correction, checksum (which also covers the language read from the timeline), then figures to IPA, IPA plus residual to text.
 7. Output: text, IPA, a confidence indicator, and a clear failure state. A failed checksum never shows as a confident wrong answer.
 
 Decoding from an uploaded audio file uses the same path.
@@ -207,6 +222,39 @@ Decoding from an uploaded audio file uses the same path.
 - **Listen:** microphone button, live onset display, decoded text and IPA.
 - **Share:** export WAV/MP3 and a link that replays the phrase; MIDI export later.
 - Direct IPA input mode with an on-screen IPA keyboard.
+
+### 4.9 Timing as the language indicator
+
+Wherever possible, the language of a phrase is told by its timing, not by data strokes. A listener or a decoder should be able to tell which language is playing from the rhythm alone, before reading a single phoneme.
+
+**Three levels of timing carry the language:**
+
+| Level | What varies | Example |
+|---|---|---|
+| Meter | Cycle length and subdivision: 12-pulse, 16-pulse, and uneven cycles (7, 9) where a region's music uses them | Ewe in a 12-pulse cycle; Spanish in a 16-pulse cycle |
+| Timeline | The clave pattern inside the cycle, played on claves throughout the phrase | Standard pattern vs son clave vs rumba clave |
+| Phrasing | How phoneme figures sit against the timeline: stressed syllables on timeline strokes, long vowels and geminates given an extra slot | Later phase; not needed for language identification |
+
+**The timeline codebook** maps each language to one meter and one pattern:
+
+- Where a language has a living percussion tradition with a documented timeline of its own, that pattern is used.
+- Languages whose traditions share a pattern (2.9) get that pattern in distinct rotations or with one stroke displaced, so relatives sound related but remain separable.
+- All other languages get generated patterns, Euclidean or near-Euclidean, grouped so that a language family shares a meter and onset count.
+- Patterns are chosen to differ from each other in at least two onset positions, so one missed or spurious clave stroke cannot turn one language into another.
+- Direct IPA input, which has no language, uses a reserved neutral pattern.
+
+**How the timeline coexists with the data strokes** (an M0 and M3 experiment):
+
+| Option | Effect |
+|---|---|
+| Reserved slots (start here) | Data strokes never fall on timeline slots. Decoding stays one-sound-at-a-time; the rate drops by the share of slots reserved |
+| Overlay | Timeline and data strokes may coincide. Full rate, but the classifier must separate two simultaneous sounds; claves are narrow and high-pitched, which helps |
+
+The claves are reserved for the timeline and are not part of the data alphabet.
+
+**Safeguards.** The timeline repeats many times in a phrase, so the decoder votes across cycles. The header carries a short check value for the language and the checksum covers it, so a misread timeline produces a reported failure, not text decoded in the wrong language.
+
+**What this does not claim.** In the source traditions, rhythm carries meaning in ways far richer than a language label. Bongolese borrows the idea that timing tells you what you are listening to; it does not reproduce any tradition's actual drum speech.
 
 ## 5. Architecture
 
@@ -234,7 +282,8 @@ Encoding needs the G2P service; decoding and direct-IPA encoding work offline.
 - F3. Decode a phrase from the microphone or an audio file to text and IPA.
 - F4. Recover the exact original text, including case, punctuation and digits (after M4).
 - F5. Detect and report decode failure; never present unverified text as correct.
-- F6. Offer at least two kits and two rhythmic feels that are decode-compatible.
+- F6. Offer at least two kits that are decode-compatible.
+- F8. Indicate the language by timing: each supported language plays in its own meter and timeline pattern, and the decoder identifies the language from them (4.9).
 - F7. Export and share phrases.
 
 ### Non-functional
@@ -253,6 +302,7 @@ Encoding needs the G2P service; decoding and direct-IPA encoding work offline.
 | Over the air, quiet room, laptop to phone at 1 m | ≥ 99% exact phrases |
 | Over the air, café-level noise, phone to phone at 0.5 m | ≥ 95% exact phrases |
 | Wrong text shown as correct | < 0.1% (checksum-gated) |
+| Language identified from the timeline alone | ≥ 99.9% over the air in a quiet room; listeners tell apart the timelines of the 20 launch languages above chance in a listening test |
 | G2P coverage | 20 languages at launch with reviewed quality; 100+ available as "beta" |
 | Pleasantness | Mean opinion score ≥ 4.0 / 5 from ≥ 30 listeners, and preferred over a ggwave-style signal by ≥ 90% |
 | Phrase length | A 10-word English sentence in under 20 seconds |
@@ -272,13 +322,14 @@ Each milestone ends with something demonstrable and a measured number.
 
 ### M0 — Research spikes
 - Audition the VCSL percussion samples and confirm their articulations.
+- Timeline study: document traditional timelines per language from ethnomusicology sources, draft the codebook rules, and test whether claves stay detectable under data strokes (reserved slots vs overlay).
 - Stroke separability experiment: VCSL candidate samples, channel simulator, confusion matrices on real phone and laptop hardware; pick the alphabet. Measure phone-speaker bass limits here.
 - G2P bake-off on 10 diverse languages (include a tonal language, a click language, an abjad, and Chinese or Japanese): eSpeak NG vs Epitran vs CharsiuG2P against WikiPron.
 - Confirm every **[verify]** item in section 2; settle D1–D4.
 - Exit: chosen alphabet with measured confusion under target; G2P stack chosen; decisions recorded.
 
 ### M1 — Codec v0 and digital round trip
-- Write the codec spec: stroke alphabet, IPA figure table, frame format, error correction.
+- Write the codec spec: stroke alphabet, IPA figure table, timeline codebook for the first languages, frame format, error correction.
 - Implement encode and decode in the codec package; render to WAV offline; decode from WAV.
 - Exit: 100% digital loopback on the corpus, in CI.
 
@@ -317,6 +368,9 @@ Each milestone ends with something demonstrable and a measured number.
 | Dependency licences (eSpeak NG GPL, CharsiuG2P, PanPhon) | Resolve in M0; server-side isolation. Samples are CC0 (VCSL), so they carry no licence risk |
 | VCSL samples are too few or too similar per stroke | Audition in M0; fill gaps from FreePats or project recordings; synthesise extra round-robin variation from existing takes |
 | Cultural framing of talking-drum traditions | Credit the traditions; consult practitioners before marketing claims |
+| A timeline assigned to a language is wrong, sacred, or offensive to its speakers | Source each traditional pattern from published ethnomusicology; avoid liturgical rhythms; consult practitioners; use generated patterns when in doubt |
+| Timelines are too alike to tell apart, by ear or by decoder | Minimum-distance rule in the codebook; meter as a first split; voting across cycles; header check value |
+| Timeline strokes mask data strokes | Start with reserved slots; move to overlay only if M3 measurements allow |
 
 ## 11. Sources
 
@@ -330,5 +384,6 @@ Each milestone ends with something demonstrable and a measured number.
 - ggwave: [README](https://cdn.jsdelivr.net/gh/ggerganov/ggwave@master/README.md) · [npm](https://npmjs.com/package/ggwave)
 - Stroke recognition: [tabla strokes, feed-forward network](https://dx.doi.org/10.1007/978-81-322-2734-2_35) · [tabla four-way classification, arXiv 2104.09064](https://arxiv.org/pdf/2104.09064.pdf) · [Carnatic drum transcription, arXiv 2211.15185](https://arxiv.org/pdf/2211.15185) · [hand-drum real-time classification, NIME 2015](https://zenodo.org/records/1179112/files/nime2015_147.pdf)
 - Drum languages: [dùndún acoustic study, Frontiers 2021](https://www.frontiersin.org/articles/10.3389/fcomm.2021.652542) · [dùndún and bàtá, Frontiers](https://www.frontiersin.org/articles/10.3389/fcomm.2021.652690/text) · [Smithsonian summary](https://www.smithsonianmag.com/smart-news/how-west-african-drums-really-talk-180978296/)
+- Timelines: [Bell pattern (Wikipedia)](https://en.wikipedia.org/wiki/Bell_pattern) · [Clave (Wikipedia)](https://en.wikipedia.org/wiki/Clave_(rhythm)) · [Toussaint, "The Euclidean algorithm generates traditional musical rhythms"](https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf) · [Euclidean rhythm (Wikipedia)](https://en.wikipedia.org/wiki/Euclidean_rhythm) · [The Distance Geometry of Music](https://ar5iv.labs.arxiv.org/html/0705.4085) · [Agawu on the standard pattern](https://music.arts.uci.edu/abauer/6.2/readings/Agawu_JAMS_06.pdf) · [Smithsonian Folkways on bell patterns](https://folkways.si.edu/braiding-rhythms-the-role-of-bell-patterns-in-west-african-and-afro-caribbean-music/tools-for-teaching/smithsonian)
 - Samples: [VCSL on GitHub](https://github.com/sgossner/VCSL) · [VCSL at Versilian Studios](https://versilian-studios.com/vcsl/) · [FreePats World and Rare Percussion](https://freepats.zenvoid.org/Percussion/world-and-rare-percussion.html)
 - Browser audio: [MDN media constraints](https://developer.mozilla.org/en-US/docs/Web/API/Media_Streams_API/Constraints) · [getUserMedia audio constraints (addpipe)](https://blog.addpipe.com/audio-constraints-getusermedia/) · [Chrome AudioWorklet design pattern](https://developer.chrome.com/blog/audio-worklet-design-pattern) · [MDN AudioWorklet](https://developer.mozilla.org/docs/Web/API/Web_Audio_API/Using_AudioWorklet) · [Web-Onset](https://github.com/Keavon/Web-Onset)

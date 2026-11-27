@@ -26,7 +26,7 @@ where each one wins.
 |---|---|
 | **Round-trip accuracy** | What is decoded equals what was typed, including spelling, capitals, punctuation and digits. A failed decode is reported as a failure, never shown as a confident wrong answer. |
 | **Language breadth** | Typed text works for every language we can convert to IPA automatically (roughly 100 with today's open tools). Direct IPA input covers the rest. |
-| **Musicality** | Information is carried only by which stroke lands on which beat. Velocity, swing, phrasing and sample variation stay free for expression. Releases are gated on listening tests as well as accuracy. |
+| **Musicality** | The text is carried by which stroke lands on which beat, and the language by the rhythm it is played in. Velocity, swing and sample variation stay free for expression. Releases are gated on listening tests as well as accuracy. |
 
 ## How it works
 
@@ -44,14 +44,17 @@ DECODE  audio ──▶ onsets ──▶ stroke classes ──▶ error correcti
 - **Exact text needs more than phonemes.** IPA drops spelling (*there* and *their* sound the same).
   The phrase ends with a short fill that carries only the spelling corrections, behind error
   correction and a checksum.
+- **Timing tells you the language.** Each language plays over its own clave pattern and meter, the way
+  a timeline organises West African and Afro-Cuban music. You can hear which language is playing
+  before any phoneme is decoded.
 - **A call-and-response frame.** Every phrase opens with a fixed riff that plays each stroke once.
-  It marks the start, sets the tempo and lets the decoder calibrate to the speaker and room.
+  It marks the start and lets the decoder calibrate to the speaker and room.
 
 ## Scope
 
 **In scope for the first release:** a web app that encodes typed text or direct IPA, plays it, and
-decodes it from the microphone or an audio file; at least two kits and two rhythmic feels that
-decode identically; audio export and shareable links.
+decodes it from the microphone or an audio file; at least two kits that decode identically; a distinct
+meter and clave pattern for each supported language; audio export and shareable links.
 
 **Not in scope for the first release:** decoding a person playing real drums, long documents,
 secrecy (this is an encoding, not encryption), and native mobile apps.
