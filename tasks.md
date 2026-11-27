@@ -35,6 +35,19 @@ Tracking `decisions/YYYY-MM-DD - Design.md`. That record holds the full task det
 
 ---
 
+## App v0 — first runnable client
+
+Code in `frontend/web/` and `backend/lambda/g2p/`; the codec as built is `docs/codec.md`.
+
+- [x] 1. Text-to-IPA Lambda handler and contract `specs/api/openapi/g2p.v0.yaml` `[completed]` — eSpeak NG for 7 languages, Epitran for 8, none for 6 (IPA only); 45 tests; runs locally through the Vite dev route
+- [x] 2. Codec v1: symbol table `specs/codec/symbols.v0.json`, frame, Reed–Solomon, timeline layout `[completed]` — digital round trip exact for all 21 codebook languages at up to 12% swing
+- [x] 3. Kit export and React/MUI v9 app: Compose, Listen, Kit `[completed]` — verified in Chrome: compose → decode returns the exact text
+- [ ] 4. Shorten phrases: "Hello, world!" takes ~33 s against the PRD's 10 words in <20 s `[pending]` — spelling residual (M4), smaller call/header, parity tuned on device data, sparser timelines
+- [ ] 5. Over-the-air classifier trained on device recordings (M3) `[pending]` (needs M0 task 4)
+- [ ] 6. **USER: agree Capacitor for the native wrappers (D3 record)** `[pending — user-owned]`
+- [ ] 7. Deploy the text-to-IPA service: container image with espeak-ng, CDK stack in `backend/infrastructure/` `[pending]` — needs an AWS account and region from the user
+- [ ] 8. **USER: decide whether to delete the unused `backend/runtime/` (no agent loop in this product)** `[pending — user-owned]`
+
 ## M0 — Research spikes
 
 Tracking `decisions/2026-11-27 - M0 research spikes.md`. That record holds the scope, exit criteria

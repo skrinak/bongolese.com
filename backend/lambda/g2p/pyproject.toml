@@ -1,0 +1,41 @@
+[project]
+name = "bongolese-g2p"
+version = "0.1.0"
+description = "Deterministic text-to-IPA service for Bongolese: the AWS Lambda handler behind specs/api/openapi/g2p.v0.yaml."
+requires-python = ">=3.12"
+dependencies = [
+    "epitran>=1.35.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["g2p"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "T20"]
+ignore = ["RUF001", "RUF002", "RUF003", "ANN401"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+
+[[tool.mypy.overrides]]
+module = ["epitran", "epitran.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]

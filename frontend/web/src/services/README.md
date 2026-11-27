@@ -1,15 +1,10 @@
 # `services/` — transport
 
-Everything that talks to a backend. Isolated here so a transport change (a new timeout, a retry
-policy, a different streaming shape) touches one directory instead of every call site.
-
-Typical contents:
+Everything that talks to a backend, isolated so a transport change touches one directory.
 
 | File | Responsibility |
 |---|---|
-| `runtimeClient.ts` | SigV4-signed client for the agent path, with the raised timeout |
-| `useDialogueStream.ts` | The `getReader()` loop, event parsing, explicit terminal `break` |
-| `invokeRuntimeOnce.ts` | Single-shot agent invoke for non-streaming ops |
+| `g2pClient.ts` | The text-to-IPA service (`specs/api/openapi/g2p.v0.yaml`): `textToIpa`, `listG2pLanguages`, a 20 s timeout, and typed errors. Base URL from `VITE_G2P_BASE_URL`, default `/api` |
 
-Expose agent mutations through your data layer's escape hatch (RTK Query's `queryFn`, or equivalent)
-so components never construct a request themselves.
+Components never call `fetch` themselves. Bongolese has no agent path, so there is no runtime
+client here.

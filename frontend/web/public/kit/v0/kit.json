@@ -1,0 +1,382 @@
+{
+  "version": "0.1.0",
+  "sampleRate": 44100,
+  "source": "Versilian Community Sample Library (VCSL), CC0, https://github.com/sgossner/VCSL",
+  "selection": "decisions/evals/2026-11-27-stroke-separability-kit.md, unconstrained 16-stroke set",
+  "strokes": [
+    {
+      "index": 0,
+      "id": "snare:Snare2_HitSN",
+      "label": "Snare",
+      "family": "drum kit",
+      "role": "boundaries and controls",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s00_t0.wav",
+          "source": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v3_rr1_Mid.wav"
+        },
+        {
+          "file": "s00_t1.wav",
+          "source": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v3_rr2_Mid.wav"
+        },
+        {
+          "file": "s00_t2.wav",
+          "source": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v5_rr1_Mid.wav"
+        },
+        {
+          "file": "s00_t3.wav",
+          "source": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v5_rr2_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "id": "snare:Snare4_rimshot",
+      "label": "Rimshot",
+      "family": "drum kit",
+      "role": "plosives",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s01_t0.wav",
+          "source": "Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_rimshot_v2_rr1_Mid.wav"
+        },
+        {
+          "file": "s01_t1.wav",
+          "source": "Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_rimshot_v2_rr2_Mid.wav"
+        },
+        {
+          "file": "s01_t2.wav",
+          "source": "Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_rimshot_v4_rr1_Mid.wav"
+        },
+        {
+          "file": "s01_t3.wav",
+          "source": "Membranophones/Struck Membranophones/Snare Drum, Modern 3/Snare4_rimshot_v4_rr2_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "tom:TomL_rimS",
+      "label": "Tom rim",
+      "family": "drum kit",
+      "role": "nasals",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s02_t0.wav",
+          "source": "Membranophones/Struck Membranophones/Tom 2/TomL_rimS_v2_rr1_Mid.wav"
+        },
+        {
+          "file": "s02_t1.wav",
+          "source": "Membranophones/Struck Membranophones/Tom 2/TomL_rimS_v2_rr2_Mid.wav"
+        },
+        {
+          "file": "s02_t2.wav",
+          "source": "Membranophones/Struck Membranophones/Tom 2/TomL_rimS_v4_rr1_Mid.wav"
+        },
+        {
+          "file": "s02_t3.wav",
+          "source": "Membranophones/Struck Membranophones/Tom 2/TomL_rimS_v4_rr2_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "cajon:Cajon_hit1",
+      "label": "Cajón",
+      "family": "percussion",
+      "role": "trills, taps and flaps",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s03_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_f_rr1.wav"
+        },
+        {
+          "file": "s03_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_f_rr2.wav"
+        },
+        {
+          "file": "s03_t2.wav",
+          "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_fff_rr1.wav"
+        },
+        {
+          "file": "s03_t3.wav",
+          "source": "Idiophones/Struck Idiophones/Cajon/Cajon_hit1_fff_rr2.wav"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "hihat:HiHat_HitLoose:choked",
+      "label": "Hi-hat",
+      "family": "drum kit",
+      "role": "fricatives, front",
+      "choked": true,
+      "takes": [
+        {
+          "file": "s04_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitLoose_rr1_Mid.wav#choke=120"
+        },
+        {
+          "file": "s04_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitLoose_rr2_Mid.wav#choke=120"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "shakerS:ShakerLowFaster_Down",
+      "label": "Small shaker",
+      "family": "percussion",
+      "role": "fricatives, back",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s05_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerLowFaster_Down_rr1.wav"
+        },
+        {
+          "file": "s05_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerLowFaster_Down_rr2.wav"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "shakerL:LShaker_Shake1D",
+      "label": "Large shaker",
+      "family": "percussion",
+      "role": "approximants and laterals",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s06_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1D_rr2_Mid.wav"
+        },
+        {
+          "file": "s06_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1D_rr3_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "cabasa:Cabasa1_Rub",
+      "label": "Cabasa",
+      "family": "percussion",
+      "role": "clicks, implosives, ejectives",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s07_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v1_rr1_Mid.wav"
+        },
+        {
+          "file": "s07_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v1_rr2_Mid.wav"
+        },
+        {
+          "file": "s07_t2.wav",
+          "source": "Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v2_rr1_Mid.wav"
+        },
+        {
+          "file": "s07_t3.wav",
+          "source": "Idiophones/Struck Idiophones/Cabasa/Cabasa1_Rub_v2_rr2_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "cymbal:susCymb1_hit_stick:choked",
+      "label": "Cymbal",
+      "family": "drum kit",
+      "role": "other consonant symbols",
+      "choked": true,
+      "takes": [
+        {
+          "file": "s08_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_stick_f1.wav#choke=120"
+        },
+        {
+          "file": "s08_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_stick_mp1.wav#choke=120"
+        },
+        {
+          "file": "s08_t2.wav",
+          "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_stick_pp1.wav#choke=120"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "id": "cymbal:susCymb1_hit_bell:choked",
+      "label": "Cymbal bell",
+      "family": "drum kit",
+      "role": "close vowels",
+      "choked": true,
+      "takes": [
+        {
+          "file": "s09_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_bell_fff1.wav#choke=120"
+        },
+        {
+          "file": "s09_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_bell_mf1.wav#choke=120"
+        },
+        {
+          "file": "s09_t2.wav",
+          "source": "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_bell_pp1.wav#choke=120"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "agogo:Agogo_High",
+      "label": "Agogo high",
+      "family": "bells",
+      "role": "close-mid vowels",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s10_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Agogo_High_v1_rr1_Mid.wav"
+        },
+        {
+          "file": "s10_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Agogo_High_v2_rr1_Mid.wav"
+        },
+        {
+          "file": "s10_t2.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Agogo_High_v3_rr1_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "agogo:Agogo_Low",
+      "label": "Agogo low",
+      "family": "bells",
+      "role": "open-mid vowels",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s11_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Agogo_Low_v1_rr1_Mid.wav"
+        },
+        {
+          "file": "s11_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Agogo_Low_v2_rr1_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "id": "agogo:agogoBell3:legacy",
+      "label": "Agogo deep",
+      "family": "bells",
+      "role": "open vowels",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s12_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Legacy/agogoBell3_f_1.wav"
+        },
+        {
+          "file": "s12_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Legacy/agogoBell3_f_2.wav"
+        },
+        {
+          "file": "s12_t2.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Legacy/agogoBell3_ff_1.wav"
+        },
+        {
+          "file": "s12_t3.wav",
+          "source": "Idiophones/Struck Idiophones/Agogo Bells/Legacy/agogoBell3_ff_2.wav"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "id": "cowbell:Cowbell2_Double",
+      "label": "Cowbell",
+      "family": "bells",
+      "role": "diacritics",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s13_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Cowbells/Cowbell2_Double_v2_rr1_Mid.wav"
+        },
+        {
+          "file": "s13_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Cowbells/Cowbell2_Double_v3_rr1_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "id": "cowbell:Cowbell2_Muted",
+      "label": "Cowbell muted",
+      "family": "bells",
+      "role": "diacritics",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s14_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Cowbells/Cowbell2_Muted_v2_rr1_Mid.wav"
+        },
+        {
+          "file": "s14_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Cowbells/Cowbell2_Muted_v3_rr1_Mid.wav"
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "id": "woodblock:wood_click",
+      "label": "Woodblock",
+      "family": "percussion",
+      "role": "stress, length and tone",
+      "choked": false,
+      "takes": [
+        {
+          "file": "s15_t0.wav",
+          "source": "Idiophones/Struck Idiophones/Woodblock/wood_click_f_rr1.wav"
+        },
+        {
+          "file": "s15_t1.wav",
+          "source": "Idiophones/Struck Idiophones/Woodblock/wood_click_f_rr2.wav"
+        },
+        {
+          "file": "s15_t2.wav",
+          "source": "Idiophones/Struck Idiophones/Woodblock/wood_click_ff.wav"
+        },
+        {
+          "file": "s15_t3.wav",
+          "source": "Idiophones/Struck Idiophones/Woodblock/wood_click_mp.wav"
+        }
+      ]
+    }
+  ],
+  "timeline": {
+    "id": "claves:Claves1_Hit",
+    "label": "Claves",
+    "takes": [
+      {
+        "file": "clave_t0.wav",
+        "source": "Idiophones/Struck Idiophones/Claves/Claves1_Hit_v1_rr1_Mid.wav"
+      },
+      {
+        "file": "clave_t1.wav",
+        "source": "Idiophones/Struck Idiophones/Claves/Claves1_Hit_v2_rr1_Mid.wav"
+      },
+      {
+        "file": "clave_t2.wav",
+        "source": "Idiophones/Struck Idiophones/Claves/Claves1_Hit_v3_rr1_Mid.wav"
+      }
+    ]
+  }
+}

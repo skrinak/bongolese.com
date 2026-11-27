@@ -1,0 +1,1088 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "description": "IPA symbol to byte table for the Bongolese codec. A byte is played as two strokes: the high nibble (manner class) then the low nibble (place or backness). Byte 0 in the body is a word boundary and is played as two rests. Byte 255 is an escape followed by three bytes holding any other Unicode code point, big-endian.",
+  "escape": 255,
+  "space": 0,
+  "aliases": {
+    "g": "ɡ",
+    "'": "ˈ",
+    ":": "ː",
+    "ʦ": "t͡s",
+    "ʧ": "t͡ʃ",
+    "ʤ": "d͡ʒ",
+    "ʣ": "d͡z",
+    "ɩ": "ɪ",
+    "ɷ": "ʊ"
+  },
+  "symbols": [
+    {
+      "byte": 0,
+      "ipa": " ",
+      "name": "word boundary",
+      "group": "boundaries"
+    },
+    {
+      "byte": 1,
+      "ipa": ".",
+      "name": "syllable break",
+      "group": "boundaries"
+    },
+    {
+      "byte": 2,
+      "ipa": "|",
+      "name": "minor (foot) group",
+      "group": "boundaries"
+    },
+    {
+      "byte": 3,
+      "ipa": "‖",
+      "name": "major (intonation) group",
+      "group": "boundaries"
+    },
+    {
+      "byte": 4,
+      "ipa": "‿",
+      "name": "linking (absence of a break)",
+      "group": "boundaries"
+    },
+    {
+      "byte": 16,
+      "ipa": "p",
+      "name": "voiceless bilabial plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 17,
+      "ipa": "b",
+      "name": "voiced bilabial plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 18,
+      "ipa": "t",
+      "name": "voiceless alveolar plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 19,
+      "ipa": "d",
+      "name": "voiced alveolar plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 20,
+      "ipa": "ʈ",
+      "name": "voiceless retroflex plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 21,
+      "ipa": "ɖ",
+      "name": "voiced retroflex plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 22,
+      "ipa": "c",
+      "name": "voiceless palatal plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 23,
+      "ipa": "ɟ",
+      "name": "voiced palatal plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 24,
+      "ipa": "k",
+      "name": "voiceless velar plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 25,
+      "ipa": "ɡ",
+      "name": "voiced velar plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 26,
+      "ipa": "q",
+      "name": "voiceless uvular plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 27,
+      "ipa": "ɢ",
+      "name": "voiced uvular plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 28,
+      "ipa": "ʔ",
+      "name": "glottal stop",
+      "group": "plosives"
+    },
+    {
+      "byte": 29,
+      "ipa": "ʡ",
+      "name": "epiglottal plosive",
+      "group": "plosives"
+    },
+    {
+      "byte": 32,
+      "ipa": "m",
+      "name": "bilabial nasal",
+      "group": "nasals"
+    },
+    {
+      "byte": 33,
+      "ipa": "ɱ",
+      "name": "labiodental nasal",
+      "group": "nasals"
+    },
+    {
+      "byte": 34,
+      "ipa": "n",
+      "name": "alveolar nasal",
+      "group": "nasals"
+    },
+    {
+      "byte": 35,
+      "ipa": "ɳ",
+      "name": "retroflex nasal",
+      "group": "nasals"
+    },
+    {
+      "byte": 36,
+      "ipa": "ɲ",
+      "name": "palatal nasal",
+      "group": "nasals"
+    },
+    {
+      "byte": 37,
+      "ipa": "ŋ",
+      "name": "velar nasal",
+      "group": "nasals"
+    },
+    {
+      "byte": 38,
+      "ipa": "ɴ",
+      "name": "uvular nasal",
+      "group": "nasals"
+    },
+    {
+      "byte": 48,
+      "ipa": "ʙ",
+      "name": "bilabial trill",
+      "group": "trills, taps and flaps"
+    },
+    {
+      "byte": 49,
+      "ipa": "r",
+      "name": "alveolar trill",
+      "group": "trills, taps and flaps"
+    },
+    {
+      "byte": 50,
+      "ipa": "ʀ",
+      "name": "uvular trill",
+      "group": "trills, taps and flaps"
+    },
+    {
+      "byte": 51,
+      "ipa": "ⱱ",
+      "name": "labiodental flap",
+      "group": "trills, taps and flaps"
+    },
+    {
+      "byte": 52,
+      "ipa": "ɾ",
+      "name": "alveolar tap",
+      "group": "trills, taps and flaps"
+    },
+    {
+      "byte": 53,
+      "ipa": "ɽ",
+      "name": "retroflex flap",
+      "group": "trills, taps and flaps"
+    },
+    {
+      "byte": 54,
+      "ipa": "ɺ",
+      "name": "alveolar lateral flap",
+      "group": "trills, taps and flaps"
+    },
+    {
+      "byte": 64,
+      "ipa": "ɸ",
+      "name": "voiceless bilabial fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 65,
+      "ipa": "β",
+      "name": "voiced bilabial fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 66,
+      "ipa": "f",
+      "name": "voiceless labiodental fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 67,
+      "ipa": "v",
+      "name": "voiced labiodental fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 68,
+      "ipa": "θ",
+      "name": "voiceless dental fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 69,
+      "ipa": "ð",
+      "name": "voiced dental fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 70,
+      "ipa": "s",
+      "name": "voiceless alveolar fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 71,
+      "ipa": "z",
+      "name": "voiced alveolar fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 72,
+      "ipa": "ʃ",
+      "name": "voiceless postalveolar fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 73,
+      "ipa": "ʒ",
+      "name": "voiced postalveolar fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 74,
+      "ipa": "ʂ",
+      "name": "voiceless retroflex fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 75,
+      "ipa": "ʐ",
+      "name": "voiced retroflex fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 76,
+      "ipa": "ç",
+      "name": "voiceless palatal fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 77,
+      "ipa": "ʝ",
+      "name": "voiced palatal fricative",
+      "group": "fricatives, front"
+    },
+    {
+      "byte": 80,
+      "ipa": "x",
+      "name": "voiceless velar fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 81,
+      "ipa": "ɣ",
+      "name": "voiced velar fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 82,
+      "ipa": "χ",
+      "name": "voiceless uvular fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 83,
+      "ipa": "ʁ",
+      "name": "voiced uvular fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 84,
+      "ipa": "ħ",
+      "name": "voiceless pharyngeal fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 85,
+      "ipa": "ʕ",
+      "name": "voiced pharyngeal fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 86,
+      "ipa": "h",
+      "name": "voiceless glottal fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 87,
+      "ipa": "ɦ",
+      "name": "voiced glottal fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 88,
+      "ipa": "ɕ",
+      "name": "voiceless alveolo-palatal fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 89,
+      "ipa": "ʑ",
+      "name": "voiced alveolo-palatal fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 90,
+      "ipa": "ɧ",
+      "name": "simultaneous ʃ and x",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 91,
+      "ipa": "ʍ",
+      "name": "voiceless labial-velar fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 92,
+      "ipa": "ʜ",
+      "name": "voiceless epiglottal fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 93,
+      "ipa": "ʢ",
+      "name": "voiced epiglottal fricative",
+      "group": "fricatives, back"
+    },
+    {
+      "byte": 96,
+      "ipa": "ɬ",
+      "name": "voiceless alveolar lateral fricative",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 97,
+      "ipa": "ɮ",
+      "name": "voiced alveolar lateral fricative",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 98,
+      "ipa": "ʋ",
+      "name": "labiodental approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 99,
+      "ipa": "ɹ",
+      "name": "alveolar approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 100,
+      "ipa": "ɻ",
+      "name": "retroflex approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 101,
+      "ipa": "j",
+      "name": "palatal approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 102,
+      "ipa": "ɰ",
+      "name": "velar approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 103,
+      "ipa": "l",
+      "name": "alveolar lateral approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 104,
+      "ipa": "ɭ",
+      "name": "retroflex lateral approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 105,
+      "ipa": "ʎ",
+      "name": "palatal lateral approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 106,
+      "ipa": "ʟ",
+      "name": "velar lateral approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 107,
+      "ipa": "w",
+      "name": "labial-velar approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 108,
+      "ipa": "ɥ",
+      "name": "labial-palatal approximant",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 109,
+      "ipa": "ɫ",
+      "name": "velarized alveolar lateral",
+      "group": "approximants and laterals"
+    },
+    {
+      "byte": 112,
+      "ipa": "ʘ",
+      "name": "bilabial click",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 113,
+      "ipa": "ǀ",
+      "name": "dental click",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 114,
+      "ipa": "ǃ",
+      "name": "postalveolar click",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 115,
+      "ipa": "ǂ",
+      "name": "palatoalveolar click",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 116,
+      "ipa": "ǁ",
+      "name": "alveolar lateral click",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 117,
+      "ipa": "ɓ",
+      "name": "bilabial implosive",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 118,
+      "ipa": "ɗ",
+      "name": "alveolar implosive",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 119,
+      "ipa": "ʄ",
+      "name": "palatal implosive",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 120,
+      "ipa": "ɠ",
+      "name": "velar implosive",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 121,
+      "ipa": "ʛ",
+      "name": "uvular implosive",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 122,
+      "ipa": "ʼ",
+      "name": "ejective",
+      "group": "clicks, implosives and ejectives"
+    },
+    {
+      "byte": 128,
+      "ipa": "͡",
+      "name": "tie bar above",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 129,
+      "ipa": "͜",
+      "name": "tie bar below",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 130,
+      "ipa": "̌",
+      "name": "rising tone",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 131,
+      "ipa": "̂",
+      "name": "falling tone",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 132,
+      "ipa": "ꜜ",
+      "name": "downstep",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 133,
+      "ipa": "ꜛ",
+      "name": "upstep",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 134,
+      "ipa": "↗",
+      "name": "global rise",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 135,
+      "ipa": "↘",
+      "name": "global fall",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 136,
+      "ipa": "ʱ",
+      "name": "breathy-voiced aspiration",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 137,
+      "ipa": "ˀ",
+      "name": "glottalized",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 138,
+      "ipa": "̍",
+      "name": "syllabic (above)",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 139,
+      "ipa": "̊",
+      "name": "voiceless (above)",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 140,
+      "ipa": "᷄",
+      "name": "mid-rising tone",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 141,
+      "ipa": "᷅",
+      "name": "low-rising tone",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 142,
+      "ipa": "᷈",
+      "name": "rising-falling tone",
+      "group": "ties, contours and other marks"
+    },
+    {
+      "byte": 144,
+      "ipa": "i",
+      "name": "close front unrounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 145,
+      "ipa": "y",
+      "name": "close front rounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 146,
+      "ipa": "ɨ",
+      "name": "close central unrounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 147,
+      "ipa": "ʉ",
+      "name": "close central rounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 148,
+      "ipa": "ɯ",
+      "name": "close back unrounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 149,
+      "ipa": "u",
+      "name": "close back rounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 150,
+      "ipa": "ɪ",
+      "name": "near-close front unrounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 151,
+      "ipa": "ʏ",
+      "name": "near-close front rounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 152,
+      "ipa": "ʊ",
+      "name": "near-close back rounded vowel",
+      "group": "close vowels"
+    },
+    {
+      "byte": 160,
+      "ipa": "e",
+      "name": "close-mid front unrounded vowel",
+      "group": "close-mid vowels"
+    },
+    {
+      "byte": 161,
+      "ipa": "ø",
+      "name": "close-mid front rounded vowel",
+      "group": "close-mid vowels"
+    },
+    {
+      "byte": 162,
+      "ipa": "ɘ",
+      "name": "close-mid central unrounded vowel",
+      "group": "close-mid vowels"
+    },
+    {
+      "byte": 163,
+      "ipa": "ɵ",
+      "name": "close-mid central rounded vowel",
+      "group": "close-mid vowels"
+    },
+    {
+      "byte": 164,
+      "ipa": "ɤ",
+      "name": "close-mid back unrounded vowel",
+      "group": "close-mid vowels"
+    },
+    {
+      "byte": 165,
+      "ipa": "o",
+      "name": "close-mid back rounded vowel",
+      "group": "close-mid vowels"
+    },
+    {
+      "byte": 166,
+      "ipa": "ə",
+      "name": "mid central vowel (schwa)",
+      "group": "close-mid vowels"
+    },
+    {
+      "byte": 176,
+      "ipa": "ɛ",
+      "name": "open-mid front unrounded vowel",
+      "group": "open-mid vowels"
+    },
+    {
+      "byte": 177,
+      "ipa": "œ",
+      "name": "open-mid front rounded vowel",
+      "group": "open-mid vowels"
+    },
+    {
+      "byte": 178,
+      "ipa": "ɜ",
+      "name": "open-mid central unrounded vowel",
+      "group": "open-mid vowels"
+    },
+    {
+      "byte": 179,
+      "ipa": "ɞ",
+      "name": "open-mid central rounded vowel",
+      "group": "open-mid vowels"
+    },
+    {
+      "byte": 180,
+      "ipa": "ʌ",
+      "name": "open-mid back unrounded vowel",
+      "group": "open-mid vowels"
+    },
+    {
+      "byte": 181,
+      "ipa": "ɔ",
+      "name": "open-mid back rounded vowel",
+      "group": "open-mid vowels"
+    },
+    {
+      "byte": 182,
+      "ipa": "æ",
+      "name": "near-open front unrounded vowel",
+      "group": "open-mid vowels"
+    },
+    {
+      "byte": 183,
+      "ipa": "ɐ",
+      "name": "near-open central vowel",
+      "group": "open-mid vowels"
+    },
+    {
+      "byte": 192,
+      "ipa": "a",
+      "name": "open front unrounded vowel",
+      "group": "open and rhotic vowels"
+    },
+    {
+      "byte": 193,
+      "ipa": "ɶ",
+      "name": "open front rounded vowel",
+      "group": "open and rhotic vowels"
+    },
+    {
+      "byte": 194,
+      "ipa": "ɑ",
+      "name": "open back unrounded vowel",
+      "group": "open and rhotic vowels"
+    },
+    {
+      "byte": 195,
+      "ipa": "ɒ",
+      "name": "open back rounded vowel",
+      "group": "open and rhotic vowels"
+    },
+    {
+      "byte": 196,
+      "ipa": "ɚ",
+      "name": "rhotic schwa",
+      "group": "open and rhotic vowels"
+    },
+    {
+      "byte": 197,
+      "ipa": "ɝ",
+      "name": "rhotic open-mid central vowel",
+      "group": "open and rhotic vowels"
+    },
+    {
+      "byte": 208,
+      "ipa": "̥",
+      "name": "voiceless",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 209,
+      "ipa": "̬",
+      "name": "voiced",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 210,
+      "ipa": "ʰ",
+      "name": "aspirated",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 211,
+      "ipa": "̹",
+      "name": "more rounded",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 212,
+      "ipa": "̜",
+      "name": "less rounded",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 213,
+      "ipa": "̟",
+      "name": "advanced",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 214,
+      "ipa": "̠",
+      "name": "retracted",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 215,
+      "ipa": "̈",
+      "name": "centralized",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 216,
+      "ipa": "̽",
+      "name": "mid-centralized",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 217,
+      "ipa": "̩",
+      "name": "syllabic",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 218,
+      "ipa": "̯",
+      "name": "non-syllabic",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 219,
+      "ipa": "˞",
+      "name": "rhoticity",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 220,
+      "ipa": "̤",
+      "name": "breathy voiced",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 221,
+      "ipa": "̰",
+      "name": "creaky voiced",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 222,
+      "ipa": "̼",
+      "name": "linguolabial",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 223,
+      "ipa": "̧",
+      "name": "cedilla (frication)",
+      "group": "diacritics: phonation and position"
+    },
+    {
+      "byte": 224,
+      "ipa": "ʷ",
+      "name": "labialized",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 225,
+      "ipa": "ʲ",
+      "name": "palatalized",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 226,
+      "ipa": "ˠ",
+      "name": "velarized",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 227,
+      "ipa": "ˤ",
+      "name": "pharyngealized",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 228,
+      "ipa": "̴",
+      "name": "velarized or pharyngealized",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 229,
+      "ipa": "̝",
+      "name": "raised",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 230,
+      "ipa": "̞",
+      "name": "lowered",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 231,
+      "ipa": "̘",
+      "name": "advanced tongue root",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 232,
+      "ipa": "̙",
+      "name": "retracted tongue root",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 233,
+      "ipa": "̪",
+      "name": "dental",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 234,
+      "ipa": "̺",
+      "name": "apical",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 235,
+      "ipa": "̻",
+      "name": "laminal",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 236,
+      "ipa": "̃",
+      "name": "nasalized",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 237,
+      "ipa": "ⁿ",
+      "name": "nasal release",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 238,
+      "ipa": "ˡ",
+      "name": "lateral release",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 239,
+      "ipa": "̚",
+      "name": "no audible release",
+      "group": "diacritics: articulation and release"
+    },
+    {
+      "byte": 240,
+      "ipa": "ˈ",
+      "name": "primary stress",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 241,
+      "ipa": "ˌ",
+      "name": "secondary stress",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 242,
+      "ipa": "ː",
+      "name": "long",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 243,
+      "ipa": "ˑ",
+      "name": "half-long",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 244,
+      "ipa": "̆",
+      "name": "extra-short",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 245,
+      "ipa": "˥",
+      "name": "extra-high tone",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 246,
+      "ipa": "˦",
+      "name": "high tone",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 247,
+      "ipa": "˧",
+      "name": "mid tone",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 248,
+      "ipa": "˨",
+      "name": "low tone",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 249,
+      "ipa": "˩",
+      "name": "extra-low tone",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 250,
+      "ipa": "̋",
+      "name": "extra-high tone (diacritic)",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 251,
+      "ipa": "́",
+      "name": "high tone (diacritic)",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 252,
+      "ipa": "̄",
+      "name": "mid tone (diacritic)",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 253,
+      "ipa": "̀",
+      "name": "low tone (diacritic)",
+      "group": "stress, length and tone"
+    },
+    {
+      "byte": 254,
+      "ipa": "̏",
+      "name": "extra-low tone (diacritic)",
+      "group": "stress, length and tone"
+    }
+  ]
+}

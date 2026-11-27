@@ -1,34 +1,46 @@
-# `frontend/web/` — the web client
+# `frontend/web/` — the Bongolese app
 
-## Transport is load-bearing
+The client: TypeScript (strict), React 19, MUI v9, built with Vite and installable as a PWA. It
+encodes text or IPA into a groove, plays it, exports WAV, and decodes recordings or audio files.
+The same client will be wrapped for iOS and Android (D3); that wrapper is not built yet.
 
-The defaults will fail you on a long agent turn. These are not optional:
+## Running it
 
-- **Raise the request timeout.** The AWS SDK's ~30s default kills long turns —
-  `FetchHttpHandler({ requestTimeout: 300_000 })`.
-- **Read the stream with a `getReader()` loop, not `for await…of`** — async iteration over response
-  bodies is patchy before Chrome 124.
-- **`break` explicitly on the terminal event.** Stream EOF does not propagate cleanly through CDN and
-  Runtime proxies, so a loop waiting for EOF hangs.
-- **Session ids must be ≥ 33 characters** — use a UUID. Reusing one pins session affinity to the same
-  warm microVM.
-- **Expose agent calls behind one transport function** so a change never touches call sites.
+Prerequisites: Node 20+, and for typed text (not direct IPA) `uv` plus `espeak-ng`
+(`brew install espeak-ng`), because the dev server runs the text-to-IPA Lambda handler locally.
 
-## Cache isolation — the leak that looks like a server breach
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm test             # codec and audio round-trip tests
+npm run lint
+npm run typecheck
+npm run build
+```
 
-Any client cache keyed without the signed-in principal must be wiped by **one** mechanism that
-observes identity change: a store middleware that resets every registered cache when the
-authenticated user id changes or clears. Token refreshes with the same user id must not reset.
-
-Per-call-site reset lists rot as caches are added, and the resulting leak renders one tenant's data
-under the next account — indistinguishable from a server-side tenancy breach. When tenant data
-"leaks," prove server-side isolation first, then hunt every client cache whose key omits the principal.
+`/api/g2p` in the dev server spawns `uv run --project backend/lambda/g2p python -m g2p.local` per
+request, emulating API Gateway → Lambda. In a deployed build, set `VITE_G2P_BASE_URL` to the API
+Gateway stage URL. Direct IPA input, playback and decoding never call it.
 
 ## Layout
 
 ```
-web/src/
-├── services/    # transport: the runtime client, the stream hook
-├── pages/
-└── components/
+devServer/        Vite plugin for the local /api/g2p route
+public/kit/v0/    The 16-stroke kit and claves (CC0, exported by utils/strokelab export_kit)
+public/worklets/  The microphone recorder AudioWorklet
+src/codec/        Pure TypeScript, no DOM: symbols, timelines, frame, Reed–Solomon, checksums
+src/audio/        Kit loading, arranging, rendering, playback, capture, decoding (and its worker)
+src/services/     The text-to-IPA client
+src/state/        Shared app state: kit, player, the phrase handed from Compose to Listen
+src/components/   UI pieces: notation grid, token strip, IPA keyboard, language picker
+src/pages/        Compose, Listen, Kit
 ```
+
+The codec format is documented in [`docs/codec.md`](../../docs/codec.md). Keep `src/codec/` free
+of DOM and Web Audio imports so it can be reused by the native apps and tests.
+
+## Microphone capture
+
+`src/audio/capture.ts` asks for echo cancellation, noise suppression and gain control off, reads
+back what the browser actually applied, and warns on the Listen page when processing stayed on.
+M0 found Chrome may ignore the request; the native apps exist to remove that dependency.

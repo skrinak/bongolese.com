@@ -1,0 +1,111 @@
+openapi: 3.1.0
+info:
+  title: Bongolese text-to-IPA service
+  version: 0.1.0
+  description: >
+    Converts text in a supported language to IPA. Deterministic: eSpeak NG or Epitran,
+    chosen per language from the M0 bake-off. Runs on AWS Lambda behind API Gateway (D2).
+    Language ids are the `language` values in specs/timelines/codebook.v0.json.
+paths:
+  /g2p:
+    post:
+      operationId: textToIpa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/G2pRequest"
+      responses:
+        "200":
+          description: IPA for the text
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/G2pResponse"
+        "422":
+          description: Request rejected
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /g2p/languages:
+    get:
+      operationId: listLanguages
+      responses:
+        "200":
+          description: Languages with a text-to-IPA engine
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LanguageList"
+components:
+  schemas:
+    G2pRequest:
+      type: object
+      required: [text, language]
+      additionalProperties: false
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 500
+        language:
+          type: string
+          description: Codebook language id, e.g. eng, spa, yor
+    G2pResponse:
+      type: object
+      required: [language, ipa, words, engine, engineVersion]
+      properties:
+        language:
+          type: string
+        ipa:
+          type: string
+          description: >
+            Word IPA joined by single spaces. Standard IPA code points only: no engine-specific
+            markers, no punctuation, no digits. Primary and secondary stress (ˈ ˌ) and length (ː)
+            are kept; tones are Chao tone letters (˥ ˦ ˧ ˨ ˩) or IPA tone diacritics.
+        words:
+          type: array
+          items:
+            type: object
+            required: [text, ipa]
+            properties:
+              text:
+                type: string
+              ipa:
+                type: string
+        engine:
+          type: string
+          enum: [espeak-ng, epitran]
+        engineVersion:
+          type: string
+    LanguageList:
+      type: object
+      required: [languages]
+      properties:
+        languages:
+          type: array
+          items:
+            type: object
+            required: [language, engine]
+            properties:
+              language:
+                type: string
+              engine:
+                type: string
+                enum: [espeak-ng, epitran]
+              code:
+                type: string
+                description: The engine's own voice or mapping code, e.g. en-us or yor-Latn
+              note:
+                type: string
+    Error:
+      type: object
+      required: [error, message]
+      properties:
+        error:
+          type: string
+          enum: [unsupported_language, empty_text, too_long, bad_request, engine_failed]
+        message:
+          type: string

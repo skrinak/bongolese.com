@@ -6,10 +6,11 @@ International Phonetic Alphabet (IPA), so it is meant to work in every language 
 write down. It runs on the web and on iOS and Android phones, and it is designed to sound like a
 drummer playing, not like a modem.
 
-> **Status: research (M0), finishing.** The research spikes are done in simulation and all four open
-> decisions are made. What remains is testing on real phones and laptops. The full plan is
-> [`docs/PRD.md`](docs/PRD.md); the M0 findings are in
-> [`decisions/2026-11-27 - M0 research spikes.md`](decisions/2026-11-27%20-%20M0%20research%20spikes.md).
+> **Status: first app running locally.** The research spikes are done in simulation and all four
+> decisions are made. A working web app now encodes text or IPA into a groove, plays it, exports
+> WAV and decodes it back to the exact text from an audio file. Over-the-air decoding, real-device
+> testing, deployment and the mobile wrappers remain. The plan is [`docs/PRD.md`](docs/PRD.md); the
+> codec as built is [`docs/codec.md`](docs/codec.md).
 
 ## What it will do
 
@@ -125,9 +126,24 @@ Each has a record in [`decisions/`](decisions/).
 
 ## Getting started
 
-There is no application to run yet. The repository guard works today:
+You need Node 20+, and for typed text `uv` and `espeak-ng` (`brew install espeak-ng`).
 
 ```bash
+cd frontend/web
+npm install
+npm run dev        # http://localhost:5173
+```
+
+- **Compose** turns text (15 languages) or IPA (any language) into a groove. Play it, download a
+  WAV, or press *Decode it*.
+- **Listen** decodes a recording, an audio file, or the phrase you just composed.
+- **Kit** plays every stroke, for auditioning the kit.
+
+Tests and checks:
+
+```bash
+cd frontend/web && npm test && npm run lint && npm run typecheck
+cd backend/lambda/g2p && uv run pytest
 make check-links
 ```
 

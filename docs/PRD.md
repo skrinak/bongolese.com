@@ -1,6 +1,6 @@
 # Bongolese — Product Requirements and Build Plan
 
-Status: draft v0.1 · 2026-11-27
+Status: draft v0.1 · 2026-11-27. First app built: see [`docs/codec.md`](codec.md) for the codec as implemented, and `frontend/web/` and `backend/lambda/g2p/` for the code.
 
 ## 1. Summary
 
@@ -375,6 +375,7 @@ Each milestone ends with something demonstrable and a measured number.
 | Cultural framing of talking-drum traditions | Credit the traditions; consult practitioners before marketing claims |
 | A timeline assigned to a language is wrong, sacred, or offensive to its speakers | Source each traditional pattern from published ethnomusicology; avoid liturgical rhythms; consult practitioners; use generated patterns when in doubt |
 | Timelines are too alike to tell apart, by ear or by decoder | Minimum-distance rule in the codebook; meter as a first split; voting across cycles; header check value |
+| Phrases are far longer than the target: "Hello, world!" takes about 33 s against a 10-word sentence in under 20 s | Replace the full-text fill with the spelling residual (M4); shorten the call and header; tune parity on real-device error rates (M3); favour sparser timelines in the codebook |
 | Timeline strokes mask data strokes | Reserved slots (chosen in M0 on simulation); revisit overlay only if M3 hardware results allow |
 | The most separable kit is bells and shakers, not bongos and congas | Decision D4: accept the wider kit, record purpose-made drum samples, or mix the two |
 
