@@ -41,4 +41,4 @@ Tracking `decisions/YYYY-MM-DD - Design.md`. That record holds the full task det
 - [x] 2. Replace `README.md` with what this project actually is `[completed]`
 - [x] 3. Write the opening brief and generate `docs/PRD.md` `[completed]` — written from research, not the ContextEng PRD prompt; four decisions (D1–D4) still open in it
 - [ ] 4. Delete the buckets and code directories this project does not need `[pending]`
-- [ ] 5. Record the first architectural decision in `decisions/` `[pending]`
+- [x] 5. Record the first architectural decision in `decisions/` `[completed]` — MUI v9 for the web client, `decisions/2026-11-27 - Use MUI v9 for the web client.md`

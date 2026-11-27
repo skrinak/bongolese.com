@@ -75,6 +75,32 @@ Consequence: both of our mechanisms have a tradition behind them: a stroke code 
 - Spectral flux with an adaptive threshold is the standard onset detector and has JavaScript implementations.
 - Small phone speakers reproduce little low bass, so strokes must not be distinguished by low-frequency content alone. No reliable measurement was found; we measure this ourselves in M0.
 
+### 2.8 Sample library
+
+The stroke samples come from **VCSL, the Versilian Community Sample Library** (<https://github.com/sgossner/VCSL>).
+
+- Licence: CC0, confirmed on the repository. Samples can be shipped, modified and redistributed with no attribution requirement.
+- Format: raw WAV files in a plain folder tree; about 4 GB and 4,231 files in total. Only the percussion folders are used.
+- Hand percussion found in the file listing:
+
+| Instrument | Articulations | Files |
+|---|---|---|
+| Bongos (high and low) | open hit, muted hit, roll | 28 |
+| Congas (quinto, conga, tumba) | two hit types per drum (`HitN`, `HitFM`) | 34 |
+| Darbuka | five hit types | 20 |
+| Frame drum (large and small) | hit, muted hit, hand | 18 |
+| Cajón | three hit types at several dynamics | 18 |
+| Small shaker | slap, up and down strokes, roll | 16 |
+| Claves, woodblock, slit drum, claps | hits at several dynamics | 38 |
+
+Limits:
+
+- No slaps or bass tones on bongos and congas.
+- Most articulations have only two to six takes, so round-robin variety is thin.
+- Assessed from the file listing only; nothing has been auditioned, and what `HitFM` denotes is unconfirmed. **[verify in M0]**
+
+Fallback: FreePats World and Rare Percussion (also CC0; its conga is partly built from VCSL). Gaps that neither fills are recorded for the project.
+
 ## 3. Users and use cases
 
 - **Curious and playful users:** type a name or message, hear it as a drum phrase, send it to a friend who decodes it.
@@ -97,15 +123,16 @@ DECODE  audio ──onsets──▶ stroke classes ──grid + error correction
 
 ### 4.2 The stroke alphabet
 
-A set of about 16 strokes chosen for two things: they are easy to tell apart after passing through a phone speaker, a room and a microphone, and they sound good together as one kit. A draft kit, to be replaced by whatever the M0 separability experiment selects:
+A set of about 16 strokes chosen for two things: they are easy to tell apart after passing through a phone speaker, a room and a microphone, and they sound good together as one kit. The candidate pool is what VCSL provides (2.8), roughly 30 strokes; the M0 separability experiment selects the final set:
 
-| Family | Strokes (draft) |
+| Family | Candidate strokes (from VCSL) |
 |---|---|
-| Bongos (high pair) | open tone, muted tone, slap, on each of two drums |
-| Conga (mid/low) | open tone, slap, bass, heel-tip |
-| Colour | shaker, woodblock or clave click, finger roll, cajón snare, udu bass |
+| Bongos (high and low) | open hit, muted hit, roll, on each drum |
+| Congas (quinto, conga, tumba) | two hit types on each drum |
+| Darbuka, frame drum, cajón | sharp and low hits that stand in for the slaps and bass tones VCSL's bongos and congas lack |
+| Colour | shaker strokes, woodblock, claves, slit drum, claps |
 
-Selection method: record or license 30–40 candidate strokes, simulate the channel (band-limiting, reverb, noise, lossy compression), measure the confusion matrix, and keep the largest subset whose pairwise confusion is under target. The kit is tuned to a pentatonic set so any sequence is consonant.
+Selection method: take the VCSL candidates, simulate the channel (band-limiting, reverb, noise, lossy compression), measure the confusion matrix, and keep the largest subset whose pairwise confusion is under target. The kit is tuned to a pentatonic set so any sequence is consonant.
 
 ### 4.3 Phoneme to stroke mapping
 
@@ -115,8 +142,8 @@ The mapping follows articulatory features so that similar sounds get similar fig
 
 | Feature | Carried by | Example |
 |---|---|---|
-| Consonant vs vowel | First stroke family: struck/dry for consonants, open/ringing for vowels | /p/ starts with a slap, /a/ with an open tone |
-| Manner | First stroke type | plosive = slap; nasal = open tone; fricative = shaker or brush; trill = finger roll; click = woodblock |
+| Consonant vs vowel | First stroke family: struck/dry for consonants, open/ringing for vowels | /p/ starts with a sharp dry hit, /a/ with an open tone |
+| Manner | First stroke type | plosive = sharp hit (darbuka or cajón); nasal = open tone; fricative = shaker or brush; trill = roll; click = woodblock |
 | Place of articulation | Drum pitch, front of mouth = high, back = low | /p/ on high bongo, /k/ on conga, /ʔ/ on bass |
 | Voicing | Second stroke muted vs ringing | /t/ vs /d/ |
 | Vowel height and backness | Pitch and drum of the two strokes | /i/ high-high, /u/ high-low, /a/ low-low |
@@ -187,13 +214,14 @@ The repository is empty, so this is greenfield.
 
 | Part | Choice | Why |
 |---|---|---|
-| Client | TypeScript, Vite, React, installable PWA | Runs everywhere bongolese.com does; no app-store step |
+| Client | TypeScript (strict), Vite, React, installable PWA | Runs everywhere bongolese.com does; no app-store step |
+| UI components | MUI v9 (`@mui/material` `^9`) as the only component library; stroke notation, onset display and IPA keyboard are custom components on the MUI theme | Decided in [`decisions/2026-11-27 - Use MUI v9 for the web client.md`](../decisions/2026-11-27%20-%20Use%20MUI%20v9%20for%20the%20web%20client.md) |
 | Codec | Pure TypeScript package with no DOM or audio dependencies, plus a written spec and test vectors | Testable in isolation; reusable by a future native app or CLI |
 | Audio out | Web Audio API, sample-accurate scheduling | Tight timing is what the decoder relies on |
 | Audio in | getUserMedia → AudioWorklet (onsets) → Worker (classifier via ONNX Runtime Web) | Keeps the 3 ms audio budget |
 | G2P service | Python on AWS Lambda behind API Gateway (container image carrying eSpeak NG): lexicon → eSpeak NG / Epitran → neural fallback | Keeps GPL code off the client (D2); lets models be swapped without a client release |
 | Research tooling | Python: librosa, PyTorch, a channel simulator | Stroke selection, classifier training, regression benchmarks |
-| Samples | Recorded for the project, or CC0 | Clean licensing for redistribution |
+| Samples | VCSL percussion folders (CC0), trimmed and normalised into the app's kit; project recordings only for gaps | Clean licensing for redistribution (2.8) |
 
 Encoding needs the G2P service; decoding and direct-IPA encoding work offline.
 
@@ -236,14 +264,15 @@ The test corpus is fixed early: phrases per language drawn from WikiPron-covered
 - **D1. What "accurate" means.** Recommended: exact text via phonemes plus spelling residual (4.4). If phoneme-level accuracy with best-guess spelling is acceptable, M4 disappears and phrases get shorter.
 - **D2. Licensing.** Recommended: keep eSpeak NG server-side and the client proprietary-capable. Alternative: release the whole client under GPL and run G2P in the browser for full offline use.
 - **D3. Platform.** Recommended: web/PWA first. Native apps only if mobile browser microphone processing blocks the accuracy targets.
-- **D4. Kit identity.** Strictly bongos and congas (truer to the name, fewer separable timbres) or a wider hand-percussion kit (recommended; easier to reach 16 separable strokes).
+- **D4. Kit identity.** Strictly bongos and congas (truer to the name, fewer separable timbres) or a wider hand-percussion kit (recommended; easier to reach 16 separable strokes). VCSL offers about 12 distinct bongo and conga strokes with no slaps or bass tones, so the strict option would need project recordings or a smaller alphabet.
 
 ## 9. Build plan
 
 Each milestone ends with something demonstrable and a measured number.
 
 ### M0 — Research spikes
-- Stroke separability experiment: candidate samples, channel simulator, confusion matrices on real phone and laptop hardware; pick the alphabet. Measure phone-speaker bass limits here.
+- Audition the VCSL percussion samples and confirm their articulations.
+- Stroke separability experiment: VCSL candidate samples, channel simulator, confusion matrices on real phone and laptop hardware; pick the alphabet. Measure phone-speaker bass limits here.
 - G2P bake-off on 10 diverse languages (include a tonal language, a click language, an abjad, and Chinese or Japanese): eSpeak NG vs Epitran vs CharsiuG2P against WikiPron.
 - Confirm every **[verify]** item in section 2; settle D1–D4.
 - Exit: chosen alphabet with measured confusion under target; G2P stack chosen; decisions recorded.
@@ -285,7 +314,8 @@ Each milestone ends with something demonstrable and a measured number.
 | G2P quality is poor outside major languages | Reviewed vs beta tiers; direct IPA input always available; lexicon layer for corrections |
 | Spelling residual is brittle | Version pinning in header; full-text tail fallback |
 | "Pleasing" conflicts with decodability | Expression confined to non-data dimensions (4.6); listening tests gate releases alongside accuracy |
-| Dependency licences (eSpeak NG GPL, CharsiuG2P, PanPhon, sample packs) | Resolve in M0; server-side isolation; record our own samples |
+| Dependency licences (eSpeak NG GPL, CharsiuG2P, PanPhon) | Resolve in M0; server-side isolation. Samples are CC0 (VCSL), so they carry no licence risk |
+| VCSL samples are too few or too similar per stroke | Audition in M0; fill gaps from FreePats or project recordings; synthesise extra round-robin variation from existing takes |
 | Cultural framing of talking-drum traditions | Credit the traditions; consult practitioners before marketing claims |
 
 ## 11. Sources
@@ -300,4 +330,5 @@ Each milestone ends with something demonstrable and a measured number.
 - ggwave: [README](https://cdn.jsdelivr.net/gh/ggerganov/ggwave@master/README.md) · [npm](https://npmjs.com/package/ggwave)
 - Stroke recognition: [tabla strokes, feed-forward network](https://dx.doi.org/10.1007/978-81-322-2734-2_35) · [tabla four-way classification, arXiv 2104.09064](https://arxiv.org/pdf/2104.09064.pdf) · [Carnatic drum transcription, arXiv 2211.15185](https://arxiv.org/pdf/2211.15185) · [hand-drum real-time classification, NIME 2015](https://zenodo.org/records/1179112/files/nime2015_147.pdf)
 - Drum languages: [dùndún acoustic study, Frontiers 2021](https://www.frontiersin.org/articles/10.3389/fcomm.2021.652542) · [dùndún and bàtá, Frontiers](https://www.frontiersin.org/articles/10.3389/fcomm.2021.652690/text) · [Smithsonian summary](https://www.smithsonianmag.com/smart-news/how-west-african-drums-really-talk-180978296/)
+- Samples: [VCSL on GitHub](https://github.com/sgossner/VCSL) · [VCSL at Versilian Studios](https://versilian-studios.com/vcsl/) · [FreePats World and Rare Percussion](https://freepats.zenvoid.org/Percussion/world-and-rare-percussion.html)
 - Browser audio: [MDN media constraints](https://developer.mozilla.org/en-US/docs/Web/API/Media_Streams_API/Constraints) · [getUserMedia audio constraints (addpipe)](https://blog.addpipe.com/audio-constraints-getusermedia/) · [Chrome AudioWorklet design pattern](https://developer.chrome.com/blog/audio-worklet-design-pattern) · [MDN AudioWorklet](https://developer.mozilla.org/docs/Web/API/Web_Audio_API/Using_AudioWorklet) · [Web-Onset](https://github.com/Keavon/Web-Onset)

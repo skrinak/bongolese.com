@@ -60,7 +60,7 @@ secrecy (this is an encoding, not encryption), and native mobile apps.
 
 | Part | Plan |
 |---|---|
-| Client | TypeScript and React, installable as a PWA, in [`frontend/web/`](frontend/web/) |
+| Client | TypeScript, React and MUI v9, installable as a PWA, in [`frontend/web/`](frontend/web/) |
 | Codec | A pure TypeScript package with a written spec and test vectors |
 | Audio | Web Audio for playback; microphone capture, onset detection and a small stroke classifier run on the device |
 | Text-to-IPA service | Deterministic Python on AWS Lambda behind API Gateway, in [`backend/lambda/`](backend/lambda/) |
