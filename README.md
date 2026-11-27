@@ -1,215 +1,107 @@
-# groundwork
+# Bongolese
 
-### Start your next project on ground that already holds.
+**Text you can drum.** Bongolese turns any typed phrase into hand percussion and turns a recording of
+that percussion back into the original text. It works through the International Phonetic Alphabet
+(IPA), so it is meant to work in every language whose sounds IPA can write down, and it is designed
+to sound like a percussionist playing, not like a modem.
 
-**A repository scaffold for software built with coding agents.** Every directory knows what belongs
-in it. Every path tells a model how to treat what it finds. The guard that keeps it true is running
-before you write a line of code.
+> **Status: planning.** Nothing is built yet. This repository holds the plan, the research behind it
+> and the scaffold the code will land in. The full plan is [`docs/PRD.md`](docs/PRD.md).
 
-Not a starter kit of dependencies you'll delete. A **structure** — the one that survives contact with
-two years of decisions, a team, and an agent reading your tree at 3am with no tribal knowledge to
-fall back on.
+## What it will do
 
-```bash
-gh repo create my-product --template skrinak/groundwork --private --clone
-cd my-product && make check-links     # already green
-```
+1. You type a phrase and pick a language.
+2. The app converts the text to IPA phonemes.
+3. Each phoneme becomes a short figure of hand-drum strokes, drawn from a kit of about 16 strokes
+   (bongos, congas and a few colour sounds).
+4. The phrase plays back as a groove, with the notation and IPA shown as it sounds.
+5. Another device records it through its microphone and decodes it to the text you typed.
 
----
+## What the project is trying to achieve
 
-## Why this exists
+Three goals, in priority order. They pull against each other, and the design work is mostly about
+where each one wins.
 
-Search solved *finding* files a decade ago. `grep` and semantic search answer **"what is this
-about?"** better than any folder hierarchy ever did.
-
-What they cannot answer — and what a model has no tribal knowledge to guess — is:
-
-> **Is this true now? May I change it? Is something parsing it?**
-
-Get that wrong and an agent loads a superseded design doc as current truth, then produces work that
-is detailed, internally consistent, and **wrong**. The coherence is what makes it expensive: the
-output looks *more* trustworthy than a hedged answer, it cites its source, and a reviewer nods.
-
-You don't fix that by writing better documents. That superseded document *was* a good document. You
-fix it by making "superseded" a property of **where the file sits and what its header says** —
-visible before it is ever opened.
-
-That is the whole idea. The tree stops being filing and becomes a **context-selection index**: the
-one piece of metadata present in every listing, every search result, every tool output — for free,
-before a single byte is read.
-
-📖 **The full argument, with diagrams:**
-[ContextEng · REPOSITORY_TAXONOMY.md](https://github.com/skrinak/ContextEng/blob/main/docs/REPOSITORY_TAXONOMY.md)
-
----
-
-## What you get
-
-| | |
+| Goal | What it means |
 |---|---|
-| 🗂 **Seven buckets, one question each** | Classified by *how you must treat a file* — never by topic. `security/`, `qa/`, `evals/` are banned, and the README in each real bucket says why |
-| 📝 **17 usage READMEs** | Every directory, code included, states its membership test **verbatim**. The rule travels with the folder instead of hiding in `CLAUDE.md` |
-| ✅ **A guard, green on commit zero** | Validates every path reference in **every tracked text file** — source comments, not just markdown — plus status headers and root membership. With its own 33-case fixture suite |
-| 🤖 **A contract agents follow** | `CLAUDE.md`, vendored from ContextEng and drift-checked in CI |
-| 🧭 **Two compute paths, decided on purpose** | The deterministic-first gate, so the model is the *last* thing you reach for — not the first |
-| 🏗 **AgentCore-first from t=0** | The agent loop runs on managed infrastructure from day one, not after a migration you keep postponing |
+| **Round-trip accuracy** | What is decoded equals what was typed, including spelling, capitals, punctuation and digits. A failed decode is reported as a failure, never shown as a confident wrong answer. |
+| **Language breadth** | Typed text works for every language we can convert to IPA automatically (roughly 100 with today's open tools). Direct IPA input covers the rest. |
+| **Musicality** | Information is carried only by which stroke lands on which beat. Velocity, swing, phrasing and sample variation stay free for expression. Releases are gated on listening tests as well as accuracy. |
 
----
-
-## The tree
+## How it works
 
 ```
-my-product/
-├── README.md          ← replace this (step 2 below)
-├── CLAUDE.md             the contract · vendored, drift-checked
-├── tasks.md              what's in flight, right now
-│
-├── docs/              📘 the system AS IT IS      → living
-├── specs/             ⚙️  a machine parses this    → path is API
-├── runbooks/          🔧 you'll run it again      → living
-├── decisions/         🔒 a record of a moment     → frozen once terminal
-├── vision/            🔭 the product we intend    → deliberately aspirational
-├── .claude/           🤖 model-facing assets
-├── scratch/           🧹 delete it, lose nothing  → ignored, never tracked
-│
-├── backend/
-│   ├── runtime/          THE AGENT PATH — the LLM loop, on AgentCore
-│   ├── lambda/           THE CRUD PATH — deterministic. no agent code, ever
-│   └── infrastructure/   CDK for the CRUD plane
-├── frontend/web/         the client · transport gotchas documented
-│
-├── utils/                tooling, incl. the guard
-├── Makefile              make check-links
-└── .github/workflows/    the guard + the contract drift check
+ENCODE  text ──▶ IPA ──▶ stroke figures ──▶ arranged groove ──▶ audio
+DECODE  audio ──▶ onsets ──▶ stroke classes ──▶ error correction ──▶ IPA ──▶ text
 ```
 
-**Root markdown is exactly three files.** It's the only place an agent reads *unconditionally*, so
-it's the scarcest real estate you own. A fourth file there is almost always a `decisions/` record
-that hasn't been filed yet.
+- **A compositional code.** Languages use thousands of distinct IPA segments, far more than any
+  listener or classifier can tell apart as drum sounds. Each IPA letter is therefore a two-stroke
+  figure, and diacritics are follow-on figures.
+- **Similar sounds get similar figures.** The mapping follows how sounds are made in the mouth:
+  manner picks the stroke type, place of articulation picks the pitch, voicing picks muted or
+  ringing.
+- **Exact text needs more than phonemes.** IPA drops spelling (*there* and *their* sound the same).
+  The phrase ends with a short fill that carries only the spelling corrections, behind error
+  correction and a checksum.
+- **A call-and-response frame.** Every phrase opens with a fixed riff that plays each stroke once.
+  It marks the start, sets the tempo and lets the decoder calibrate to the speaker and room.
 
----
+## Scope
 
-## The rules that do the work
+**In scope for the first release:** a web app that encodes typed text or direct IPA, plays it, and
+decodes it from the microphone or an audio file; at least two kits and two rhythmic feels that
+decode identically; audio export and shareable links.
 
-**Born in `decisions/`.** A new markdown file starts there with `> **Status:** Proposed` unless it
-passes another bucket's test on day one. The asymmetry is deliberate — a one-time record misfiled as
-living documentation quietly corrupts the bucket readers trust most, while documentation misfiled as
-a record is obvious and harmless. **Optimize for the cheap mistake.**
+**Not in scope for the first release:** decoding a person playing real drums, long documents,
+secrecy (this is an encoding, not encryption), and native mobile apps.
 
-**Frozen is a status, not a folder.** `Shipped` and `Superseded-by` freeze a record: append a header
-line, never rewrite the body. `Proposed` and `In-progress` are live — edit freely. Freeze the whole
-*directory* instead and you forbid maintaining the trackers that legitimately live there. A rule tied
-to **location** eventually forbids something legitimate, because location is only a proxy.
+## Planned architecture
 
-**Never point a generator at a curated record.** Scorecards and eval output go to `decisions/evals/`
-as dated files a tool owns outright. Aim a script at a hand-written record and every run silently
-deletes the reasoning — the only part anyone needed.
+| Part | Plan |
+|---|---|
+| Client | TypeScript and React, installable as a PWA, in [`frontend/web/`](frontend/web/) |
+| Codec | A pure TypeScript package with a written spec and test vectors |
+| Audio | Web Audio for playback; microphone capture, onset detection and a small stroke classifier run on the device |
+| Text-to-IPA service | Deterministic Python on AWS Lambda behind API Gateway, in [`backend/lambda/`](backend/lambda/) |
 
-**Ignoring a file is not filing it.** `.gitignore` protects the remote; the tree is what a reader and
-a model actually see. An untracked transcript in `docs/` is still in `ls`, still in glob, still in a
-file search — and it still makes `docs/`'s claim about itself. Transient output goes in `scratch/`,
-whose test is *"could I delete this right now and lose nothing?"* — the narrowest bucket in the tree,
-because here the penalty for misfiling is destruction rather than clutter.
+Bongolese has no agent or LLM loop: every step is computed, not generated. Microphone audio never
+leaves the device.
 
----
+## Roadmap
 
-## Start here
+| Milestone | Delivers |
+|---|---|
+| M0 Research spikes | Stroke set chosen by measurement on real phones and laptops; text-to-IPA tools compared; open decisions settled |
+| M1 Codec | Written spec and a perfect file-based round trip |
+| M2 Web app | Type a phrase and hear it |
+| M3 Over the air | Decoding from speaker to microphone |
+| M4 Exact text | Spelling, case, punctuation and digits recovered |
+| M5 Breadth and polish | 20 reviewed languages, tonal languages, launch |
 
-**1 · Rename it.** `groundwork` is a placeholder, and it is the first word an agent reads. Nothing
-should still carry it by your first commit — CLAUDE.md's own rule is to name resources on the product
-brand from t=0, because renaming later forces every provisioned resource to be recreated. The
-`--template` line above names the repo for you; if you forked or cloned instead:
-
-```bash
-gh repo rename my-product -y        # GitHub side; updates origin when run in-repo
-cd .. && mv groundwork my-product   # the working copy
-git -C my-product remote -v         # confirm origin points at my-product
-```
-
-**2 · Replace this README.** It's the first thing an agent reads every session. Make it say what your
-product *is*:
-
-```markdown
-# <Product>
-
-<One paragraph: what it does, for whom, and the shape in one breath.>
+Targets, risks and the four decisions still open are in [`docs/PRD.md`](docs/PRD.md). Current work
+is tracked in [`tasks.md`](tasks.md).
 
 ## Getting started
-    make check-links
+
+There is no application to run yet. The repository guard works today:
+
+```bash
+make check-links
+```
 
 ## How this repository is organized
-Every directory has a README stating what belongs in it. Read the one next to
-the file you're about to create. Rules: CLAUDE.md.
-```
 
-**3 · Delete what you don't need.** No agent loop? `rm -rf backend/runtime` — the deterministic-first
-gate in [`backend/README.md`](backend/README.md) tells you when. Don't keep empty directories "for
-later": an empty directory is a claim about your architecture that isn't true yet, and the next
-reader will believe it.
+Every directory has a README stating what belongs in it. Read the one next to the file you are about
+to create. The rules are in [`CLAUDE.md`](CLAUDE.md).
 
-**4 · Write the brief, generate the PRD.** Use the
-[PRD prompt](https://raw.githubusercontent.com/skrinak/ContextEng/refs/heads/main/prompts/PRD_DevelopmentPrompt.md),
-land it at `docs/PRD.md`, then keep it current — it becomes the one document that earns *"read this
-to understand the whole system."*
+## Acknowledgements
 
-**5 · Record your first decision.** [`decisions/`](decisions/) already holds one, correctly
-formatted, as a worked example. Copy its shape.
+- Drum speech is not a new idea. The Yorùbá dùndún carries the tones of speech and the bàtá drums
+  use strokes as a code for Yorùbá. Bongolese borrows from both traditions and claims neither.
+- The repository structure comes from the [groundwork](https://github.com/skrinak/groundwork)
+  scaffold.
 
-**6 · Keep the guard green.** `make check-links` on every change. It is the only thing standing
-between this structure and the pile of undifferentiated markdown it exists to prevent.
+## Licence
 
-**7 · Let the contract keep itself current.** `CLAUDE.md`, `.claude/settings.json` and `env.example`
-are vendored from ContextEng; `contract-sync` reports drift, `auto-vendor` opens a PR to clear it.
-That PR needs one permission the workflow cannot grant itself — once per repo:
-
-```bash
-gh api -X PUT repos/<owner>/<repo>/actions/permissions/workflow \
-  -F default_workflow_permissions=read -F can_approve_pull_request_reviews=true
-```
-
-Why `read`, the click-path equivalent, and what this does *not* carry into a seeded repo:
-[`.github/workflows/auto-vendor.yml`](.github/workflows/auto-vendor.yml). When the machinery itself
-moves ahead, `make sync-scaffold` reports what drifted.
-
----
-
-## The guard
-
-```bash
-make check-links       # every reference, every status header, root membership
-make check-links-test  # 33 fixtures — one per defect this has actually caught
-```
-
-It reads **every tracked text file**, because the largest class of rot lives in source comments,
-invisible to a markdown-only linter. It resolves against the **git index**, not the working tree, so
-it cannot pass on your laptop and fail in CI. It runs on **every push with no path filter**, because
-a filter that must enumerate every linkable asset type is itself a recurring bug.
-
-> **A green guard is evidence only to the extent the tool can see the failure.**
->
-> The checker this replaced reported `doc links OK` throughout a 130-file restructure — while ~282
-> stale references sat in source comments it could not read. Before trusting a clean run, ask what
-> your checker physically cannot examine, and treat that blind spot as *unverified*, not *clean*.
-
-It has already earned its keep: it failed on this scaffold and exposed a year-old defect in the
-upstream contract — `CLAUDE.md` linked its own docs *relatively*, so every project ever seeded from
-it inherited dead links.
-
----
-
-## Where this came from
-
-Distilled from [ContextEng](https://github.com/skrinak/ContextEng) — the methodology, the prompts and
-the reasoning — and from production systems built with it, most recently [xact.ai](https://xact.ai).
-Every convention here survived a real restructure, a real code review, or a real incident. None of it
-is theory.
-
-| | |
-|---|---|
-| **[ContextEng](https://github.com/skrinak/ContextEng)** | The method: prompts, AgentCore-first architecture, the taxonomy rationale |
-| **[REPOSITORY_TAXONOMY.md](https://github.com/skrinak/ContextEng/blob/main/docs/REPOSITORY_TAXONOMY.md)** | Why classification is by treatment, why a code review lands in `decisions/`, the five-year stress test |
-| **[AGENTCORE_FIRST.md](https://github.com/skrinak/ContextEng/blob/main/docs/AGENTCORE_FIRST.md)** | Read before designing a backend with an agent loop |
-
----
-
-*Build on ground that holds.*
+No licence has been chosen yet. Until one is added, all rights are reserved.

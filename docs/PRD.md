@@ -1,0 +1,303 @@
+# Bongolese — Product Requirements and Build Plan
+
+Status: draft v0.1 · 2026-11-27
+
+## 1. Summary
+
+Bongolese turns text into hand percussion and back again. A user types a phrase; the app converts it to International Phonetic Alphabet (IPA) phonemes, maps each phoneme to a short figure of hand-drum strokes, and plays it as a groove. A second device (or the same one) records that audio and decodes it back into the original text.
+
+Three properties define the product, in priority order:
+
+1. **Round-trip accuracy.** What is decoded equals what was typed.
+2. **Language breadth.** Anything that can be written in IPA can be encoded; text input works for every language we can convert to IPA automatically.
+3. **Musicality.** The output sounds like a percussionist playing, not a modem.
+
+These pull against each other (the most decodable signal is not the most pleasant), so most of this plan is about where each one wins.
+
+## 2. Research findings
+
+Items marked **[verify]** come from secondary sources or memory and must be confirmed in the research spikes (section 9, M0).
+
+### 2.1 Text to IPA (G2P)
+
+| Tool | Coverage | Licence | Notes |
+|---|---|---|---|
+| eSpeak NG | ~100+ languages and accents (sources cite 101–107) | GPL v3 or later | Rule-based, fast, has an IPA output mode **[verify flags]**. WebAssembly ports exist (ChromeOS ships one) but there is no official WASM release. |
+| Epitran | 61 languages as of the 2018 paper; still maintained (v1.34.0, Oct 2025) | MIT | Rule-based, Python. Strongest on languages with regular spelling. Pairs with PanPhon. |
+| CharsiuG2P | ~100 languages | **[verify]** | Neural (ByT5). Community ONNX exports exist; the model card self-reports ~135 ms per word on one CPU thread, so it is too slow to be the only path. |
+| WikiPron | 165 languages / 1.7M pairs in the 2020 paper; 348 languages / 5M+ pairs in the 2.1.0 release notes | Tool Apache 2.0; data under Wiktionary terms | A lexicon, not a converter. Useful as a dictionary layer and as test data. |
+
+Consequences:
+
+- No single tool covers every language well. We need a **layered G2P**: lexicon lookup first, then a rule-based engine, then a neural fallback.
+- **eSpeak NG's GPL licence is an architecture decision.** Shipping it to the browser as WASM means distributing GPL code, which obliges the client to be GPL-compatible. Running it on a server does not. See decision D2.
+- **Direct IPA input** costs almost nothing and is the only way to honour "as many languages as IPA supports" literally. G2P coverage (~100+ languages) is the practical limit for typed text.
+
+### 2.2 The size of the sound inventory
+
+- The IPA chart has roughly 107 base letters, 31 diacritics and 17 suprasegmental signs.
+- PHOIBLE 2.0 catalogues 3,183 distinct segment types across 3,020 inventories covering 2,186 languages. Most of those segments are a base letter plus diacritics.
+- PanPhon maps over 5,000 IPA segments onto 21 articulatory features (place, manner, voicing and so on). Licence **[verify]**.
+
+Consequence: we cannot give each segment its own drum sound. No classifier separates thousands of percussive timbres, and no listener would enjoy it. The code must be **compositional**: a small set of strokes, combined into figures, with diacritics as modifier figures (the same idea as Unicode combining marks).
+
+### 2.3 IPA back to text is lossy
+
+- IPA discards spelling: *there/their/they're* are one phoneme string. It also discards capitalisation, punctuation, digits and emoji.
+- The best published multilingual phoneme-to-grapheme model found (PolyIPA, 2024) reports a character error rate of 0.026 with top-3 beam search; a secondary summary gives 0.055 as the mean. Either way, a model cannot give exact recovery.
+
+Consequence: **a phoneme-only signal cannot return the original text exactly.** The signal must carry extra information. This is the central design problem; see section 4.4 and decision D1.
+
+### 2.4 Data over sound
+
+- ggwave, the best-known open implementation, sends 8–16 bytes per second using multi-tone FSK, Reed–Solomon error correction, and start/end marker sounds.
+- It is robust but sounds like a modem. Bongolese accepts a lower data rate in exchange for sounding musical, and borrows the framing ideas: markers, error correction, checksum.
+
+### 2.5 Recognising percussion strokes
+
+- A 2015 study classified 13 tabla strokes at over 98% accuracy using a small feed-forward network on isolated, cleanly played strokes.
+- Results drop sharply on real performances and unseen instruments (later work reports F-scores of 70–79 and narrows to four stroke classes).
+- A NIME 2015 system classifies hand-drum strokes in real time from 50 ms of audio, and notes that simple amplitude thresholding is enough for onset detection in a controlled single-instrument setting.
+
+Consequence: our case is the easy end of this problem, because **we choose the samples and play them back exactly**. Around 12–16 stroke classes is a realistic alphabet. Decoding a human playing real drums is the hard end and is a stretch goal, not v1.
+
+### 2.6 Precedent in drum languages
+
+- The Yorùbá dùndún (talking drum) imitates the three tones and glides of spoken Yorùbá; it carries pitch contour, not individual phonemes.
+- The related bàtá drums use strokes as a code that translates into Yorùbá.
+
+Consequence: both of our mechanisms have a tradition behind them: a stroke code for segments (bàtá) and pitch movement for tone (dùndún). The tone idea is a natural fit for tonal languages in a later phase. The product should credit these traditions and not present itself as inventing drum speech.
+
+### 2.7 Browser audio
+
+- Microphone capture applies echo cancellation, noise suppression and automatic gain control by default. All three damage percussive transients and must be requested off; behaviour differs by browser (older reports say Chrome's gain control only turns off along with echo cancellation). **[verify per browser]**
+- AudioWorklet runs processing off the main thread with a budget of about 3 ms per render quantum at 44.1 kHz. Onset detection fits; neural inference should run in a worker.
+- Spectral flux with an adaptive threshold is the standard onset detector and has JavaScript implementations.
+- Small phone speakers reproduce little low bass, so strokes must not be distinguished by low-frequency content alone. No reliable measurement was found; we measure this ourselves in M0.
+
+## 3. Users and use cases
+
+- **Curious and playful users:** type a name or message, hear it as a drum phrase, send it to a friend who decodes it.
+- **Language and music learners:** see IPA next to the strokes; hear how languages differ rhythmically.
+- **Musicians and educators:** export phrases as audio or MIDI to play, loop or teach.
+
+Not in scope for v1: secrecy (this is an encoding, not encryption), long documents, and decoding human performers.
+
+## 4. Product design
+
+### 4.1 Pipeline
+
+```
+ENCODE  text ──G2P──▶ IPA ──codec──▶ stroke sequence ──arranger──▶ audio
+                │                        ▲
+                └── spelling residual ───┘   (exact-text layer)
+
+DECODE  audio ──onsets──▶ stroke classes ──grid + error correction──▶ IPA + residual ──▶ text
+```
+
+### 4.2 The stroke alphabet
+
+A set of about 16 strokes chosen for two things: they are easy to tell apart after passing through a phone speaker, a room and a microphone, and they sound good together as one kit. A draft kit, to be replaced by whatever the M0 separability experiment selects:
+
+| Family | Strokes (draft) |
+|---|---|
+| Bongos (high pair) | open tone, muted tone, slap, on each of two drums |
+| Conga (mid/low) | open tone, slap, bass, heel-tip |
+| Colour | shaker, woodblock or clave click, finger roll, cajón snare, udu bass |
+
+Selection method: record or license 30–40 candidate strokes, simulate the channel (band-limiting, reverb, noise, lossy compression), measure the confusion matrix, and keep the largest subset whose pairwise confusion is under target. The kit is tuned to a pentatonic set so any sequence is consonant.
+
+### 4.3 Phoneme to stroke mapping
+
+Each IPA base letter maps to a **figure of two strokes** (16 × 16 = 256 figures, enough for all base letters, diacritics, suprasegmentals and control symbols). Diacritics are separate figures that follow their base.
+
+The mapping follows articulatory features so that similar sounds get similar figures. This makes the system learnable, and it makes errors land on near neighbours. Draft scheme:
+
+| Feature | Carried by | Example |
+|---|---|---|
+| Consonant vs vowel | First stroke family: struck/dry for consonants, open/ringing for vowels | /p/ starts with a slap, /a/ with an open tone |
+| Manner | First stroke type | plosive = slap; nasal = open tone; fricative = shaker or brush; trill = finger roll; click = woodblock |
+| Place of articulation | Drum pitch, front of mouth = high, back = low | /p/ on high bongo, /k/ on conga, /ʔ/ on bass |
+| Voicing | Second stroke muted vs ringing | /t/ vs /d/ |
+| Vowel height and backness | Pitch and drum of the two strokes | /i/ high-high, /u/ high-low, /a/ low-low |
+| Stress, length, tone | Modifier figures; later, pitch glides in the dùndún manner | ˈ ː ˥ |
+
+Fixed-length figures keep decoding simple and stop one error from shifting everything after it. A variable-length code (one stroke for the most frequent phonemes) would be faster and more varied rhythmically; it is deferred until the fixed code is proven.
+
+### 4.4 Getting the exact text back (decision D1)
+
+Options considered:
+
+| Option | Exact text? | Sounds like language? | Cost |
+|---|---|---|---|
+| A. Phonemes only, model guesses spelling | No (2.3) | Yes | Shortest |
+| B. Encode UTF-8 bytes directly | Yes | No. IPA plays no part, every language sounds like noise | Medium |
+| **C. Phonemes plus spelling residual (recommended)** | Yes | Yes | Phoneme length plus a short tail |
+
+**Recommendation: C.** Both sides run the same deterministic phoneme-to-text function. The encoder compares its output to the real text and transmits only the corrections (spelling choices, capitals, punctuation, digits) as a short closing "fill" on a distinct part of the kit. Where spelling is regular (Spanish, Finnish, Swahili) the residual is nearly empty; for English it is larger.
+
+Risks of C: both sides need the identical P2G version (carried in the header), and the residual is fragile if the phoneme layer has errors (so it sits behind the same error correction). Fallback if C proves too brittle: send the full text in the tail (option B as a second section), at the cost of roughly doubling phrase length.
+
+The decoder always shows the IPA as well, so a phoneme-level result is visible even if the residual fails.
+
+### 4.5 Frame format
+
+1. **Call (preamble).** A fixed, recognisable riff that plays every stroke in the alphabet once in a known order. It marks the start, sets the tempo grid, and lets the decoder calibrate its stroke templates to this speaker and room. It is also the product's sonic signature.
+2. **Header.** Codec version, language tag, length, P2G version.
+3. **Body.** Phoneme figures. Word boundaries are rests, which also resynchronise the grid.
+4. **Fill.** Spelling residual, Reed–Solomon parity and a checksum.
+5. **Response (end marker).** A closing figure.
+
+Indicative rate: sixteenth notes at 120 BPM is 8 strokes per second, so 4 phonemes per second before overhead. "Hello world" (8 phonemes) is about 2 seconds of body plus roughly 3 seconds of call, header and fill. This is slower than ggwave by design.
+
+### 4.6 Musicality rules
+
+The rule that makes accuracy and pleasantness compatible: **information lives only in which stroke is played on which grid slot. Everything else is free for expression.**
+
+- Free dimensions: velocity and accents, swing and micro-timing within about ±15 ms, round-robin sample variation within a stroke class, stereo placement, room reverb at playback.
+- Phrasing from the language itself: word boundaries become rests, primary stress becomes an accent, sentence ends get a longer pause.
+- Code assignment is optimised so the most frequent phonemes and phoneme pairs produce idiomatic patterns, with no long runs of one stroke.
+- Tempo 90–130 BPM; user-selectable kits and feels (straight, swung, 12/8) that all decode identically.
+- No backing track in v1: anything not carrying data is interference for the decoder.
+
+Acceptance is by listening test, not opinion (section 7).
+
+### 4.7 Decoder
+
+1. Capture with echo cancellation, noise suppression and gain control off; 44.1 or 48 kHz mono.
+2. Onset detection by spectral flux with an adaptive threshold, in an AudioWorklet.
+3. Preamble search, tempo and grid estimate, template calibration from the call.
+4. For each onset, a 50 ms log-mel window goes to a small CNN (ONNX Runtime Web, in a worker), combined with the calibrated templates.
+5. Grid alignment turns onsets into slots; missing or extra onsets become erasures.
+6. Reed–Solomon correction, checksum, then figures to IPA, IPA plus residual to text.
+7. Output: text, IPA, a confidence indicator, and a clear failure state. A failed checksum never shows as a confident wrong answer.
+
+Decoding from an uploaded audio file uses the same path.
+
+### 4.8 User interface (v1)
+
+- **Compose:** text box, language picker (auto-detected), live IPA line, play button, animated stroke notation that highlights each phoneme as it sounds.
+- **Listen:** microphone button, live onset display, decoded text and IPA.
+- **Share:** export WAV/MP3 and a link that replays the phrase; MIDI export later.
+- Direct IPA input mode with an on-screen IPA keyboard.
+
+## 5. Architecture
+
+The repository is empty, so this is greenfield.
+
+| Part | Choice | Why |
+|---|---|---|
+| Client | TypeScript, Vite, React, installable PWA | Runs everywhere bongolese.com does; no app-store step |
+| Codec | Pure TypeScript package with no DOM or audio dependencies, plus a written spec and test vectors | Testable in isolation; reusable by a future native app or CLI |
+| Audio out | Web Audio API, sample-accurate scheduling | Tight timing is what the decoder relies on |
+| Audio in | getUserMedia → AudioWorklet (onsets) → Worker (classifier via ONNX Runtime Web) | Keeps the 3 ms audio budget |
+| G2P service | Python on AWS Lambda behind API Gateway (container image carrying eSpeak NG): lexicon → eSpeak NG / Epitran → neural fallback | Keeps GPL code off the client (D2); lets models be swapped without a client release |
+| Research tooling | Python: librosa, PyTorch, a channel simulator | Stroke selection, classifier training, regression benchmarks |
+| Samples | Recorded for the project, or CC0 | Clean licensing for redistribution |
+
+Encoding needs the G2P service; decoding and direct-IPA encoding work offline.
+
+## 6. Requirements
+
+### Functional
+
+- F1. Encode typed text in a supported language to a percussion phrase and play it.
+- F2. Encode direct IPA input for any IPA-representable sound.
+- F3. Decode a phrase from the microphone or an audio file to text and IPA.
+- F4. Recover the exact original text, including case, punctuation and digits (after M4).
+- F5. Detect and report decode failure; never present unverified text as correct.
+- F6. Offer at least two kits and two rhythmic feels that are decode-compatible.
+- F7. Export and share phrases.
+
+### Non-functional
+
+- N1. Codec is versioned; old recordings stay decodable.
+- N2. Text is sent only to our own G2P service; microphone audio never leaves the device.
+- N3. Playback starts within 500 ms of pressing play for a cached language.
+- N4. Works in current Chrome, Safari and Firefox, desktop and mobile.
+- N5. Accessible: visual notation mirrors audio; decode works from files for users who cannot use a microphone.
+
+## 7. Success measures (proposed targets)
+
+| Measure | Target |
+|---|---|
+| Digital loopback (audio file in, no air) | 100% exact phrases across the test corpus |
+| Over the air, quiet room, laptop to phone at 1 m | ≥ 99% exact phrases |
+| Over the air, café-level noise, phone to phone at 0.5 m | ≥ 95% exact phrases |
+| Wrong text shown as correct | < 0.1% (checksum-gated) |
+| G2P coverage | 20 languages at launch with reviewed quality; 100+ available as "beta" |
+| Pleasantness | Mean opinion score ≥ 4.0 / 5 from ≥ 30 listeners, and preferred over a ggwave-style signal by ≥ 90% |
+| Phrase length | A 10-word English sentence in under 20 seconds |
+
+The test corpus is fixed early: phrases per language drawn from WikiPron-covered vocabulary, plus adversarial cases (homophones, numerals, mixed scripts, emoji).
+
+## 8. Decisions needed
+
+- **D1. What "accurate" means.** Recommended: exact text via phonemes plus spelling residual (4.4). If phoneme-level accuracy with best-guess spelling is acceptable, M4 disappears and phrases get shorter.
+- **D2. Licensing.** Recommended: keep eSpeak NG server-side and the client proprietary-capable. Alternative: release the whole client under GPL and run G2P in the browser for full offline use.
+- **D3. Platform.** Recommended: web/PWA first. Native apps only if mobile browser microphone processing blocks the accuracy targets.
+- **D4. Kit identity.** Strictly bongos and congas (truer to the name, fewer separable timbres) or a wider hand-percussion kit (recommended; easier to reach 16 separable strokes).
+
+## 9. Build plan
+
+Each milestone ends with something demonstrable and a measured number.
+
+### M0 — Research spikes
+- Stroke separability experiment: candidate samples, channel simulator, confusion matrices on real phone and laptop hardware; pick the alphabet. Measure phone-speaker bass limits here.
+- G2P bake-off on 10 diverse languages (include a tonal language, a click language, an abjad, and Chinese or Japanese): eSpeak NG vs Epitran vs CharsiuG2P against WikiPron.
+- Confirm every **[verify]** item in section 2; settle D1–D4.
+- Exit: chosen alphabet with measured confusion under target; G2P stack chosen; decisions recorded.
+
+### M1 — Codec v0 and digital round trip
+- Write the codec spec: stroke alphabet, IPA figure table, frame format, error correction.
+- Implement encode and decode in the codec package; render to WAV offline; decode from WAV.
+- Exit: 100% digital loopback on the corpus, in CI.
+
+### M2 — Playable web app
+- Compose screen, G2P service with the first languages, sample playback engine, stroke animation, direct IPA input, audio export.
+- First musicality pass: accents, swing, rests, two kits.
+- Exit: public demo that plays any phrase; first listening test run.
+
+### M3 — Over-the-air decoding
+- Capture pipeline, onset detector, preamble sync and calibration, classifier trained on simulated plus recorded channel data, erasure handling.
+- Test matrix across devices, distances and noise levels.
+- Exit: over-the-air targets in section 7 met on the device matrix.
+
+### M4 — Exact text
+- Deterministic phoneme-to-text function, residual coder, fill section; fallback to full-text tail if residual error rates miss target.
+- Exit: exact-phrase targets met including case, punctuation, digits and homophones.
+
+### M5 — Breadth and polish
+- Expand reviewed languages to 20; expose the rest as beta. Tone as pitch glides for tonal languages. Variable-length code if it improves pace without hurting accuracy.
+- Second listening test; code-assignment optimisation for groove.
+- Sharing links, PWA install, accessibility review.
+- Exit: all section 7 targets met; launch.
+
+### Later
+- Learn-to-play mode with notation; decoding a human on real drums; MIDI export; native apps; backing grooves with data-safe arrangement.
+
+## 10. Risks
+
+| Risk | Mitigation |
+|---|---|
+| Phone speakers and rooms blur strokes more than simulation predicts | Measure on real hardware in M0 before fixing the alphabet; preamble calibration; shrink the alphabet to 12 or 8 strokes with longer figures if needed |
+| Browsers refuse to disable microphone processing, especially on mobile | Test per browser in M0; train the classifier on processed audio; native wrapper as fallback (D3) |
+| G2P quality is poor outside major languages | Reviewed vs beta tiers; direct IPA input always available; lexicon layer for corrections |
+| Spelling residual is brittle | Version pinning in header; full-text tail fallback |
+| "Pleasing" conflicts with decodability | Expression confined to non-data dimensions (4.6); listening tests gate releases alongside accuracy |
+| Dependency licences (eSpeak NG GPL, CharsiuG2P, PanPhon, sample packs) | Resolve in M0; server-side isolation; record our own samples |
+| Cultural framing of talking-drum traditions | Credit the traditions; consult practitioners before marketing claims |
+
+## 11. Sources
+
+- eSpeak NG: [Wikipedia](https://en.wikipedia.org/wiki/ESpeak) · [README (Debian mirror)](https://sources.debian.org/src/espeak-ng/1.50%2Bdfsg-7%2Bdeb11u1/README.md) · [ChromeOS WASM port notes](https://chromium.googlesource.com/chromium/src/+/798e59c5275d4131797e8ea2e96e6c6000256b58/docs/accessibility/os/espeak.md)
+- Epitran: [GitHub](https://github.com/dmort27/epitran) · [PyPI](https://pypi.org/project/epitran) · [LREC 2018 paper](https://preview.aclanthology.org/fix_video/L18-1429.pdf)
+- PanPhon: [COLING 2016 paper](https://preview.aclanthology.org/fix_video/C16-1328.pdf)
+- CharsiuG2P: [arXiv 2204.03067](https://arxiv.org/abs/2204.03067) · [community ONNX export](https://huggingface.co/klebster/g2p_multilingual_byT5_small_onnx)
+- WikiPron: [GitHub](https://github.com/CUNY-CL/wikipron) · [LREC 2020 paper](https://aclanthology.org/2020.lrec-1.521v2.pdf) · [PyPI](https://pypi.org/project/wikipron)
+- PHOIBLE: [phoible.org](https://phoible.org/) · [Zenodo record](https://zenodo.org/records/2626687)
+- PolyIPA: [arXiv 2412.09102](https://arxiv.org/abs/2412.09102)
+- ggwave: [README](https://cdn.jsdelivr.net/gh/ggerganov/ggwave@master/README.md) · [npm](https://npmjs.com/package/ggwave)
+- Stroke recognition: [tabla strokes, feed-forward network](https://dx.doi.org/10.1007/978-81-322-2734-2_35) · [tabla four-way classification, arXiv 2104.09064](https://arxiv.org/pdf/2104.09064.pdf) · [Carnatic drum transcription, arXiv 2211.15185](https://arxiv.org/pdf/2211.15185) · [hand-drum real-time classification, NIME 2015](https://zenodo.org/records/1179112/files/nime2015_147.pdf)
+- Drum languages: [dùndún acoustic study, Frontiers 2021](https://www.frontiersin.org/articles/10.3389/fcomm.2021.652542) · [dùndún and bàtá, Frontiers](https://www.frontiersin.org/articles/10.3389/fcomm.2021.652690/text) · [Smithsonian summary](https://www.smithsonianmag.com/smart-news/how-west-african-drums-really-talk-180978296/)
+- Browser audio: [MDN media constraints](https://developer.mozilla.org/en-US/docs/Web/API/Media_Streams_API/Constraints) · [getUserMedia audio constraints (addpipe)](https://blog.addpipe.com/audio-constraints-getusermedia/) · [Chrome AudioWorklet design pattern](https://developer.chrome.com/blog/audio-worklet-design-pattern) · [MDN AudioWorklet](https://developer.mozilla.org/docs/Web/API/Web_Audio_API/Using_AudioWorklet) · [Web-Onset](https://github.com/Keavon/Web-Onset)

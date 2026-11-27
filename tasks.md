@@ -37,8 +37,8 @@ Tracking `decisions/YYYY-MM-DD - Design.md`. That record holds the full task det
 
 ## Getting started
 
-- [ ] 1. Rename the repo, directory and remote off `groundwork` onto the product name `[pending]`
-- [ ] 2. Replace `README.md` with what this project actually is `[pending]`
-- [ ] 3. Write the opening brief and generate `docs/PRD.md` `[pending]`
+- [x] 1. Rename the repo, directory and remote off `groundwork` onto the product name `[completed]` — published as `skrinak/bongolese.com`; `origin` points there
+- [x] 2. Replace `README.md` with what this project actually is `[completed]`
+- [x] 3. Write the opening brief and generate `docs/PRD.md` `[completed]` — written from research, not the ContextEng PRD prompt; four decisions (D1–D4) still open in it
 - [ ] 4. Delete the buckets and code directories this project does not need `[pending]`
 - [ ] 5. Record the first architectural decision in `decisions/` `[pending]`
