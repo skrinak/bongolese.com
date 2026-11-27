@@ -35,6 +35,21 @@ Tracking `decisions/YYYY-MM-DD - Design.md`. That record holds the full task det
 
 ---
 
+## M0 — Research spikes
+
+Tracking `decisions/2026-11-27 - M0 research spikes.md`. That record holds the scope, exit criteria
+and verdicts; this file tracks section-level status.
+
+- [x] 1. S1 Text-to-IPA bake-off: eSpeak NG, Epitran, CharsiuG2P against WikiPron on 10 languages `[completed]` — no engine covers all 10; best engine per language ranges from 3.4% (French, CharsiuG2P) to 36% phone error (Swahili, Epitran, inflated by notation). Only Epitran covers Yorùbá, Zulu, Swahili. CharsiuG2P has 74 languages, not ~100
+- [x] 2. S2 Stroke separability in simulation, and clave coexistence `[completed]` — 13 strokes max under 1% pairwise confusion; best sets are bells, shakers, darbuka, tambourine, clap, woodblock and contain no VCSL bongo or conga. Reserved timeline slots chosen (97.8% clave hits vs 91.4% overlaid). Hardware kit and `runbooks/Hardware channel test.md` ready
+- [x] 3. S3 Timeline sources and draft codebook; browser audio constraints `[completed]` — 21-entry codebook v0.1.0 in `specs/timelines/codebook.v0.json`; minimum distance 2 (Ewe–Fon, Spanish/Portuguese/Lingala), so decoding must vote across cycles. Religious patterns excluded. Chrome may not honour processing-off constraints; Safari/iOS unknown
+- [ ] 4. **USER: run the hardware channel test on at least one phone and one laptop** `[pending — user-owned]` (needs 2)
+- [ ] 5. **USER: audition the VCSL candidate strokes** `[pending — user-owned]` (needs 2)
+- [x] 6. **USER: decide D1–D4** `[completed]` — 2026-11-27: D1 exact text; D2 eSpeak NG server-side; D3 web plus iOS and Android from the start; D4 add drum-kit sounds to the pool. One record each in `decisions/`
+- [x] 6a. S2 re-run with drum-kit candidates (D4) `[completed]` — 24 strokes max under 1% (partly a method change, see D4 record). Provisional M1 alphabet: unconstrained 16, 99.6% at air20, 6 kit sounds, no kick or tom heads (bass-dependent). Kit-led 16 with kick/snare/hat costs 0.9 points. 12- and 8-sets too small for two-stroke figures
+- [ ] 6b. **USER: agree the Capacitor approach for native apps proposed in the D3 record** `[pending — user-owned]`
+- [ ] 7. Record verdicts, resolve the PRD's [verify] items, update `docs/PRD.md` `[pending]` (needs 1–6)
+
 ## Getting started
 
 - [x] 1. Rename the repo, directory and remote off `groundwork` onto the product name `[completed]` — published as `skrinak/bongolese.com`; `origin` points there

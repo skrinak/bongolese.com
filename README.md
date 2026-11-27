@@ -1,21 +1,46 @@
 # Bongolese
 
-**Text you can drum.** Bongolese turns any typed phrase into hand percussion and turns a recording of
-that percussion back into the original text. It works through the International Phonetic Alphabet
-(IPA), so it is meant to work in every language whose sounds IPA can write down, and it is designed
-to sound like a percussionist playing, not like a modem.
+**Text you can drum.** Bongolese turns any typed phrase into a groove played on drum-kit sounds and
+percussion, and turns a recording of that groove back into the original text. It works through the
+International Phonetic Alphabet (IPA), so it is meant to work in every language whose sounds IPA can
+write down. It runs on the web and on iOS and Android phones, and it is designed to sound like a
+drummer playing, not like a modem.
 
-> **Status: planning.** Nothing is built yet. This repository holds the plan, the research behind it
-> and the scaffold the code will land in. The full plan is [`docs/PRD.md`](docs/PRD.md).
+> **Status: research (M0), finishing.** The research spikes are done in simulation and all four open
+> decisions are made. What remains is testing on real phones and laptops. The full plan is
+> [`docs/PRD.md`](docs/PRD.md); the M0 findings are in
+> [`decisions/2026-11-27 - M0 research spikes.md`](decisions/2026-11-27%20-%20M0%20research%20spikes.md).
 
 ## What it will do
 
-1. You type a phrase and pick a language.
+1. You type a phrase and pick a language, in a browser or in the iOS or Android app.
 2. The app converts the text to IPA phonemes.
-3. Each phoneme becomes a short figure of hand-drum strokes, drawn from a kit of about 16 strokes
-   (bongos, congas and a few colour sounds).
+3. Each phoneme becomes a short figure of two strokes, drawn from a kit of 16 sounds (see below).
 4. The phrase plays back as a groove, with the notation and IPA shown as it sounds.
-5. Another device records it through its microphone and decodes it to the text you typed.
+5. Another device, often a phone, records it through its microphone and decodes it to the text you
+   typed.
+
+## The kit
+
+The kit mixes drum-kit sounds with percussion. Every sound had to earn its place by staying
+distinguishable after passing through a simulated phone speaker, a room and a microphone.
+
+| Family | Sounds in the provisional kit |
+|---|---|
+| Drum kit | snare hit, snare rimshot, low-tom rim, choked hi-hat, choked cymbal bell, choked cymbal stick |
+| Bells | three agogo bells, two cowbells |
+| Percussion | cajón, cabasa, large and small shakers, woodblock |
+| Timeline | claves, reserved for the language's rhythm and never used for data |
+
+- **No kick drum or tom heads.** Their energy sits below 300 Hz, which phone speakers barely play.
+  The kit keeps the drum sounds whose character is in the attack.
+- **Choked cymbals and hi-hat.** A ringing cymbal would mask the next stroke, which arrives 125 ms
+  later, so these are cut short.
+- **Measured, not yet heard on devices.** In simulation the kit scores 99.6% per stroke at 20 dB
+  signal-to-noise. It is provisional until it has been auditioned and tested on real phones and
+  laptops.
+- **Free to ship.** All sounds come from the Versilian Community Sample Library, which is public
+  domain (CC0).
 
 ## What the project is trying to achieve
 
@@ -52,21 +77,22 @@ DECODE  audio ──▶ onsets ──▶ stroke classes ──▶ error correcti
 
 ## Scope
 
-**In scope for the first release:** a web app that encodes typed text or direct IPA, plays it, and
-decodes it from the microphone or an audio file; at least two kits that decode identically; a distinct
+**In scope for the first release:** a web app and iOS and Android apps that encode typed text or
+direct IPA, play it, and decode it from the microphone or an audio file; at least two kits that decode identically; a distinct
 meter and clave pattern for each supported language; audio export and shareable links.
 
 **Not in scope for the first release:** decoding a person playing real drums, long documents,
-secrecy (this is an encoding, not encryption), and native mobile apps.
+and secrecy (this is an encoding, not encryption).
 
 ## Planned architecture
 
 | Part | Plan |
 |---|---|
 | Client | TypeScript, React and MUI v9, installable as a PWA, in [`frontend/web/`](frontend/web/) |
+| Mobile apps | The same client wrapped for iOS and Android (Capacitor proposed), with a native plugin per platform that captures the microphone without voice processing |
 | Codec | A pure TypeScript package with a written spec and test vectors |
 | Audio | Web Audio for playback; microphone capture, onset detection and a small stroke classifier run on the device |
-| Text-to-IPA service | Deterministic Python on AWS Lambda behind API Gateway, in [`backend/lambda/`](backend/lambda/) |
+| Text-to-IPA service | Deterministic Python on AWS Lambda behind API Gateway, in [`backend/lambda/`](backend/lambda/). It runs eSpeak NG, Epitran and a pronunciation lexicon, choosing the best-measured engine per language; eSpeak NG's GPL licence stays on the server |
 
 Bongolese has no agent or LLM loop: every step is computed, not generated. Microphone audio never
 leaves the device.
@@ -75,15 +101,27 @@ leaves the device.
 
 | Milestone | Delivers |
 |---|---|
-| M0 Research spikes | Stroke set chosen by measurement on real phones and laptops; text-to-IPA tools compared; open decisions settled |
+| M0 Research spikes | Done in simulation: kit chosen, text-to-IPA engines compared, timeline codebook drafted, decisions made. Real-device testing remains |
 | M1 Codec | Written spec and a perfect file-based round trip |
-| M2 Web app | Type a phrase and hear it |
+| M2 App | Type a phrase and hear it, on the web, iOS and Android |
 | M3 Over the air | Decoding from speaker to microphone |
 | M4 Exact text | Spelling, case, punctuation and digits recovered |
 | M5 Breadth and polish | 20 reviewed languages, tonal languages, launch |
 
-Targets, risks and the four decisions still open are in [`docs/PRD.md`](docs/PRD.md). Current work
-is tracked in [`tasks.md`](tasks.md).
+Targets and risks are in [`docs/PRD.md`](docs/PRD.md). Current work is tracked in
+[`tasks.md`](tasks.md).
+
+## Decisions made
+
+| Decision | Outcome |
+|---|---|
+| D1 Accuracy | Decoding returns the exact text typed, including spelling, capitals, punctuation and digits |
+| D2 Licensing | eSpeak NG runs only on the server, so no GPL code ships in the apps |
+| D3 Platform | Web plus iOS and Android apps from the first release |
+| D4 Kit | Drum-kit sounds join the percussion pool; the kit above is the most separable 16 |
+| Component library | MUI v9 for the client |
+
+Each has a record in [`decisions/`](decisions/).
 
 ## Getting started
 

@@ -1,0 +1,33 @@
+[project]
+name = "timelines"
+version = "0.1.0"
+description = "M0 research tooling: timeline (clave) patterns, distances and the draft language codebook."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+timelines-codebook = "timelines.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["timelines"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+packages = ["timelines"]

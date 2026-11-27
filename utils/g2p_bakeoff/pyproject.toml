@@ -1,0 +1,10 @@
+[project]
+name = "g2p-bakeoff"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "epitran>=1.35.3",
+    "panphon>=0.22.2",
+    "torch>=2.15.0",
+    "transformers>=5.24.1",
+]

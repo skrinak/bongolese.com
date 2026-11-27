@@ -1,0 +1,496 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "generated_by": "uv run --project utils/timelines timelines-codebook --apply",
+  "generated_on": "2026-11-27",
+  "rules": {
+    "downbeat": "every pattern has an onset on pulse 0, which the call marks",
+    "min_distance": 2,
+    "distance": "Hamming distance between onset sets, rotation-sensitive; across meters, both patterns tiled to their common cycle and scaled to the longer one",
+    "excluded_contexts": [
+      "religious"
+    ]
+  },
+  "entries": [
+    {
+      "language": "ewe",
+      "name": "Ewe",
+      "family": "Niger-Congo / Kwa (Gbe)",
+      "pulses": 12,
+      "pattern": "x.x.xx.x.x.x",
+      "onsets": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11
+      ],
+      "kind": "traditional",
+      "origin": "standard",
+      "sources": [
+        "agawu2006",
+        "leake",
+        "wiki-bell",
+        "wiki-agbekor",
+        "toussaint2005"
+      ],
+      "note": "Agbekor bell; the canonical orientation of the standard pattern."
+    },
+    {
+      "language": "spa",
+      "name": "Spanish",
+      "family": "Indo-European / Romance",
+      "pulses": 16,
+      "pattern": "x..x..x...x.x...",
+      "onsets": [
+        0,
+        3,
+        6,
+        10,
+        12
+      ],
+      "kind": "traditional",
+      "origin": "son",
+      "sources": [
+        "toussaint-clave",
+        "wiki-clave",
+        "wiki-kpanlogo",
+        "cuny-timelines"
+      ],
+      "note": "Cuban son clave. Flamenco soleá is the alternative from Spain."
+    },
+    {
+      "language": "por",
+      "name": "Portuguese",
+      "family": "Indo-European / Romance",
+      "pulses": 16,
+      "pattern": "x..x..x...x..x..",
+      "onsets": [
+        0,
+        3,
+        6,
+        10,
+        13
+      ],
+      "kind": "traditional",
+      "origin": "bossa",
+      "sources": [
+        "toussaint-clave"
+      ],
+      "note": "Brazilian bossa nova clave."
+    },
+    {
+      "language": "lin",
+      "name": "Lingala",
+      "family": "Niger-Congo / Bantu",
+      "pulses": 16,
+      "pattern": "x..x..x...xx....",
+      "onsets": [
+        0,
+        3,
+        6,
+        10,
+        11
+      ],
+      "kind": "traditional",
+      "origin": "soukous",
+      "sources": [
+        "toussaint-clave"
+      ],
+      "note": "Soukous clave. Overrides the Bantu 12-pulse group because the tradition is documented in 16."
+    },
+    {
+      "language": "arb",
+      "name": "Arabic",
+      "family": "Afroasiatic / Semitic",
+      "pulses": 8,
+      "pattern": "xx.xx.x.",
+      "onsets": [
+        0,
+        1,
+        3,
+        4,
+        6
+      ],
+      "kind": "traditional",
+      "origin": "maqsum",
+      "sources": [
+        "maqamworld",
+        "organology-iqaat"
+      ],
+      "note": "Maqsum onsets, dum and tek merged."
+    },
+    {
+      "language": "tur",
+      "name": "Turkish",
+      "family": "Turkic",
+      "pulses": 9,
+      "pattern": "x.x.x.x..",
+      "onsets": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "kind": "traditional",
+      "origin": "aksak",
+      "sources": [
+        "turkish-usul",
+        "tdv-aksak",
+        "toussaint2005"
+      ],
+      "note": "Aksak usul, 2+2+2+3."
+    },
+    {
+      "language": "und",
+      "name": "Direct IPA (no language)",
+      "family": "reserved",
+      "pulses": 8,
+      "pattern": "x.x.x.x.",
+      "onsets": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "kind": "reserved",
+      "origin": "reserved",
+      "sources": [],
+      "note": "Neutral, evenly spaced pattern for input with no language."
+    },
+    {
+      "language": "yor",
+      "name": "Yorùbá",
+      "family": "Niger-Congo / Volta-Niger",
+      "pulses": 12,
+      "pattern": "xx.x.x.xx.x.",
+      "onsets": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "kind": "derived",
+      "origin": "standard rotation",
+      "sources": [
+        "agawu2006",
+        "leake",
+        "wiki-bell",
+        "wiki-agbekor",
+        "toussaint2005"
+      ],
+      "note": "The standard pattern is shared with Ewe; Yorùbá takes another rotation. Batá rhythms are excluded."
+    },
+    {
+      "language": "fon",
+      "name": "Fon",
+      "family": "Niger-Congo / Kwa (Gbe)",
+      "pulses": 12,
+      "pattern": "x.xx.x.x.x.x",
+      "onsets": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "kind": "derived",
+      "origin": "standard displaced",
+      "sources": [
+        "agawu2006",
+        "leake",
+        "wiki-bell",
+        "wiki-agbekor",
+        "toussaint2005"
+      ],
+      "note": "Standard pattern with one stroke displaced. Cuban Arará rhythms are religious and excluded."
+    },
+    {
+      "language": "hin",
+      "name": "Hindi",
+      "family": "Indo-European / Indo-Aryan",
+      "pulses": 16,
+      "pattern": "x...x.......x...",
+      "onsets": [
+        0,
+        4,
+        12
+      ],
+      "kind": "derived",
+      "origin": "tintal",
+      "sources": [
+        "tintal"
+      ],
+      "note": "Tintal clap positions. A tala is a counted cycle, not a played timeline."
+    },
+    {
+      "language": "eng",
+      "name": "English",
+      "family": "Indo-European / Germanic",
+      "pulses": 16,
+      "pattern": "x.x..x.x.x...xx.",
+      "onsets": [
+        0,
+        2,
+        5,
+        7,
+        9,
+        13,
+        14
+      ],
+      "kind": "generated",
+      "origin": "near-E(7,16)",
+      "sources": [],
+      "note": ""
+    },
+    {
+      "language": "fra",
+      "name": "French",
+      "family": "Indo-European / Romance",
+      "pulses": 16,
+      "pattern": "x.x.x.x..x.x.x..",
+      "onsets": [
+        0,
+        2,
+        4,
+        6,
+        9,
+        11,
+        13
+      ],
+      "kind": "generated",
+      "origin": "E(7,16)",
+      "sources": [],
+      "note": ""
+    },
+    {
+      "language": "rus",
+      "name": "Russian",
+      "family": "Indo-European / Slavic",
+      "pulses": 16,
+      "pattern": "x..x.x.x.x..x..x",
+      "onsets": [
+        0,
+        3,
+        5,
+        7,
+        9,
+        12,
+        15
+      ],
+      "kind": "generated",
+      "origin": "near-E(7,16)",
+      "sources": [],
+      "note": ""
+    },
+    {
+      "language": "twi",
+      "name": "Twi",
+      "family": "Niger-Congo / Kwa (Akan)",
+      "pulses": 12,
+      "pattern": "xx..x.x..x..",
+      "onsets": [
+        0,
+        1,
+        4,
+        6,
+        9
+      ],
+      "kind": "generated",
+      "origin": "near-E(5,12)",
+      "sources": [],
+      "note": "Kete and Adowa bells are documented in 12 but no pattern was sourced."
+    },
+    {
+      "language": "swh",
+      "name": "Swahili",
+      "family": "Niger-Congo / Bantu",
+      "pulses": 12,
+      "pattern": "x..x..x.x..x",
+      "onsets": [
+        0,
+        3,
+        6,
+        8,
+        11
+      ],
+      "kind": "generated",
+      "origin": "near-E(5,12)",
+      "sources": [],
+      "note": ""
+    },
+    {
+      "language": "kon",
+      "name": "Kikongo",
+      "family": "Niger-Congo / Bantu",
+      "pulses": 12,
+      "pattern": "x.x..x.x..x.",
+      "onsets": [
+        0,
+        2,
+        5,
+        7,
+        10
+      ],
+      "kind": "generated",
+      "origin": "E(5,12)",
+      "sources": [],
+      "note": "Cuban palo uses the standard pattern but is religious and excluded."
+    },
+    {
+      "language": "zul",
+      "name": "Zulu",
+      "family": "Niger-Congo / Bantu",
+      "pulses": 12,
+      "pattern": "xx.x.xx..xx.",
+      "onsets": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        9,
+        10
+      ],
+      "kind": "generated",
+      "origin": "near-E(7,12)",
+      "sources": [],
+      "note": ""
+    },
+    {
+      "language": "amh",
+      "name": "Amharic",
+      "family": "Afroasiatic / Semitic",
+      "pulses": 8,
+      "pattern": "x..x.x..",
+      "onsets": [
+        0,
+        3,
+        5
+      ],
+      "kind": "generated",
+      "origin": "E(3,8)",
+      "sources": [],
+      "note": ""
+    },
+    {
+      "language": "hau",
+      "name": "Hausa",
+      "family": "Afroasiatic / Chadic",
+      "pulses": 8,
+      "pattern": "xx..xx.x",
+      "onsets": [
+        0,
+        1,
+        4,
+        5,
+        7
+      ],
+      "kind": "generated",
+      "origin": "near-E(5,8)",
+      "sources": [],
+      "note": ""
+    },
+    {
+      "language": "cmn",
+      "name": "Mandarin",
+      "family": "Sino-Tibetan",
+      "pulses": 9,
+      "pattern": "xx..xx.x.",
+      "onsets": [
+        0,
+        1,
+        4,
+        5,
+        7
+      ],
+      "kind": "generated",
+      "origin": "near-E(5,9)",
+      "sources": [],
+      "note": ""
+    },
+    {
+      "language": "jpn",
+      "name": "Japanese",
+      "family": "Japonic",
+      "pulses": 9,
+      "pattern": "x.xx.x..x",
+      "onsets": [
+        0,
+        2,
+        3,
+        5,
+        8
+      ],
+      "kind": "generated",
+      "origin": "near-E(5,9)",
+      "sources": [],
+      "note": ""
+    }
+  ],
+  "sources": {
+    "agawu2006": {
+      "citation": "Agawu, K. (2006). Structural analysis or cultural analysis? Competing perspectives on the 'standard pattern' of West African rhythm. Journal of the American Musicological Society 59(1).",
+      "url": "https://music.arts.uci.edu/abauer/6.2/readings/Agawu_JAMS_06.pdf"
+    },
+    "cuny-timelines": {
+      "citation": "City University of New York, Graduate Center publication on Ghanaian timelines (kpanlogo, gahu) citing Locke, Drum Gahu.",
+      "url": "https://academicworks.cuny.edu/cgi/viewcontent.cgi?article=2060&context=gc_pubs"
+    },
+    "leake": {
+      "citation": "Leake, J. Perspectives on the standard African bell (course reading, University of Victoria).",
+      "url": "https://web.uvic.ca/~aschloss/course_mat/MU320/Global%20Rhtyhm%20and%20Human%20Consciousness/ARTICLES%20AND%20REFS%20FOR%20320/perspectives_standard_african_bell.pdf"
+    },
+    "maqamworld": {
+      "citation": "Maqam World, Arabic iqa'at.",
+      "url": "https://www.maqamworld.com/en/iqaa.php"
+    },
+    "organology-iqaat": {
+      "citation": "Organology rhythm trainer, Arabic rhythm patterns with dum-tak notation.",
+      "url": "https://rythm.organology.net/rhythms"
+    },
+    "tdv-aksak": {
+      "citation": "TDV Islam Ansiklopedisi, Yürük aksak.",
+      "url": "https://islamansiklopedisi.org.tr/yuruk-aksak"
+    },
+    "tintal": {
+      "citation": "Wikipedia, Teental; National Institute of Open Schooling, Hindustani music practical book 2, chapter 4.",
+      "url": "https://en.wikipedia.org/wiki/Teental"
+    },
+    "toussaint-clave": {
+      "citation": "Toussaint, G. The rhythm that conquered the world: what makes a 'good' rhythm good? Percussive Notes.",
+      "url": "https://cgm.cs.mcgill.ca/~godfried/publications/Percussive-Notes-Web.pdf"
+    },
+    "toussaint2005": {
+      "citation": "Toussaint, G. (2005). The Euclidean algorithm generates traditional musical rhythms. Proceedings of BRIDGES: Mathematical Connections in Art, Music and Science.",
+      "url": "https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf"
+    },
+    "turkish-usul": {
+      "citation": "Wikipedia, Rhythm in Turkish music (usul).",
+      "url": "https://en.wikipedia.org/wiki/Rhythm_in_Turkish_music"
+    },
+    "wiki-agbekor": {
+      "citation": "Wikipedia, Agbekor.",
+      "url": "https://en.wikipedia.org/wiki/Agbekor"
+    },
+    "wiki-bell": {
+      "citation": "Wikipedia, Bell pattern.",
+      "url": "https://en.wikipedia.org/wiki/Bell_pattern"
+    },
+    "wiki-clave": {
+      "citation": "Wikipedia, Clave (rhythm).",
+      "url": "https://en.wikipedia.org/wiki/Clave_(rhythm)"
+    },
+    "wiki-kpanlogo": {
+      "citation": "Wikipedia, Kpanlogo.",
+      "url": "https://en.wikipedia.org/wiki/Kpanlogo"
+    }
+  }
+}
