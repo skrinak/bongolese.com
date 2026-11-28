@@ -9,9 +9,10 @@ Publishes `frontend/web/` as a static site at
 1. AWS CLI credentials for account 563334150189 with write access to `s3://test.tube/bongolese/`.
    Verify: `aws sts get-caller-identity` prints that account.
 2. Tests pass. Verify: `cd frontend/web && npm test && npm run lint && npm run typecheck`.
-3. The text-to-IPA service's base URL, from
+3. The text-to-IPA and contributions base URLs, from
    [`Deploy text-to-IPA service.md`](Deploy%20text-to-IPA%20service.md). The current one is
-   `https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0`.
+   `https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0` and
+   `https://dxe2i7ed34.execute-api.us-east-1.amazonaws.com/v0`.
 
 ## Steps
 
@@ -19,12 +20,12 @@ Publishes `frontend/web/` as a static site at
 
    ```bash
    cd frontend/web
-   rm -rf dist && VITE_G2P_BASE_URL=https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0 npx vite build --base=/bongolese/
+   rm -rf dist && VITE_G2P_BASE_URL=https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0 VITE_CONTRIBUTIONS_BASE_URL=https://dxe2i7ed34.execute-api.us-east-1.amazonaws.com/v0 npx vite build --base=/bongolese/
    ```
 
    Expected: `dist/index.html` references `/bongolese/assets/index-<hash>.js`, and
    `grep -c rxtt6ffpm3 dist/assets/index-*.js` prints 1. A build without the variable falls back to
-   IPA input only.
+   IPA input only, and one without the contributions URL hides the upload form.
 
 2. Upload. Hashed assets are immutable, and everything else is revalidated on each request:
 

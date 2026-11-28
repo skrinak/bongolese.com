@@ -1,4 +1,5 @@
 import { App } from "aws-cdk-lib";
+import { ContributionsStack } from "../lib/contributions-stack.js";
 import { G2pStack } from "../lib/g2p-stack.js";
 
 const app = new App();
@@ -22,4 +23,13 @@ new G2pStack(app, "BongoleseG2p", {
   webOrigin: context("bongolese:webOrigin"),
   rateLimit: Number(context("bongolese:g2pRateLimit")),
   burstLimit: Number(context("bongolese:g2pBurstLimit")),
+});
+
+new ContributionsStack(app, "BongoleseContributions", {
+  env: { account, region },
+  description: "Bongolese sample contributions: private bucket, presigned uploads, email on upload",
+  webOrigins: [context("bongolese:webOrigin"), context("bongolese:devOrigin")],
+  notifyEmail: context("bongolese:notifyEmail"),
+  rateLimit: Number(context("bongolese:contributionsRateLimit")),
+  burstLimit: Number(context("bongolese:contributionsBurstLimit")),
 });

@@ -111,6 +111,7 @@ and secrecy (this is an encoding, not encryption).
 | Audio | Web Audio playback; microphone capture, onset detection and stroke classification on the device | Built; over-the-air accuracy untested |
 | Text-to-IPA service | Deterministic Python Lambda (eSpeak NG, Epitran) behind API Gateway, in [`backend/lambda/g2p/`](backend/lambda/g2p/), deployed by CDK from [`backend/infrastructure/`](backend/infrastructure/). eSpeak NG's GPL licence stays on the server | Deployed in us-east-1, 15 languages |
 | Mobile apps | The same client wrapped for iOS and Android (Capacitor proposed), with a native plugin per platform that captures the microphone without voice processing, and an offline English lexicon | Not started |
+| Contributions | Help-page uploads go straight to a private S3 bucket through presigned posts, after a small Lambda checks the details and the contributor's CC0 dedication; each upload emails the maintainer | Live |
 | Hosting | S3 bucket `test.tube/bongolese/` behind CloudFront | Live |
 
 Bongolese has no agent or LLM loop: every step is computed, not generated. Microphone audio never
@@ -157,6 +158,8 @@ npm run dev        # http://localhost:5173
   WAV, or press *Decode it*.
 - **Listen** decodes a recording, an audio file, or the phrase you just composed.
 - **Kit** plays every stroke, for auditioning the kit.
+- **Help** explains everything, and has a form for contributing drum samples to grow the
+  vocabulary.
 
 Tests and checks:
 

@@ -1,0 +1,31 @@
+[project]
+name = "bongolese-contributions"
+version = "0.1.0"
+description = "Accepts sample contributions for Bongolese: validates metadata and consent, issues presigned S3 uploads."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "boto3>=1.40",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+    "boto3-stubs[s3]>=1.40",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "T20"]
+ignore = ["ANN401"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

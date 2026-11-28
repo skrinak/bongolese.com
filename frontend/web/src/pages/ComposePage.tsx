@@ -6,6 +6,7 @@ import {
   CircularProgress,
   FormControlLabel,
   Grid,
+  Link,
   Paper,
   Slider,
   Stack,
@@ -21,7 +22,7 @@ import DownloadIcon from "@mui/icons-material/Download";
 import HearingIcon from "@mui/icons-material/Hearing";
 import TranslateIcon from "@mui/icons-material/Translate";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router";
+import { Link as RouterLink, useNavigate } from "react-router";
 import { arrange, DEFAULT_ARRANGE, MAX_SWING } from "../audio/arrange";
 import { renderArrangement } from "../audio/render";
 import { encodeWav } from "../audio/wav";
@@ -54,6 +55,7 @@ export function ComposePage() {
   const [g2pResult, setG2pResult] = useState<G2pResponse | null>(null);
   const [playing, setPlaying] = useState(false);
   const [currentSlot, setCurrentSlot] = useState<number | null>(null);
+  const [playError, setPlayError] = useState<string | null>(null);
   const ipaInput = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
@@ -119,11 +121,17 @@ export function ComposePage() {
       setCurrentSlot(null);
       return;
     }
-    setPlaying(true);
-    void player.play(arrangement, (slot) => {
-      setCurrentSlot(slot);
-      if (slot === null) setPlaying(false);
-    });
+    setPlayError(null);
+    try {
+      player.play(arrangement, (slot) => {
+        setCurrentSlot(slot);
+        if (slot === null) setPlaying(false);
+      });
+      setPlaying(true);
+    } catch (error) {
+      setPlaying(false);
+      setPlayError(error instanceof Error ? error.message : String(error));
+    }
   };
 
   const render = (): { url: string; samples: Float32Array; sampleRate: number } | null => {
@@ -169,6 +177,22 @@ export function ComposePage() {
 
   return (
     <Stack spacing={3}>
+      <Paper sx={{ p: { xs: 2, sm: 3 } }}>
+        <Typography variant="h1" component="h1" gutterBottom>
+          Text you can drum
+        </Typography>
+        <Typography sx={{ maxWidth: 820 }}>
+          Bongolese turns what you type into a groove on drums and percussion, in the rhythm of your language. Another phone can listen to the groove and turn it back
+          into your exact words.
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+          <strong>1.</strong> Choose a language and type a phrase. <strong>2.</strong> Convert it to IPA and press Play. <strong>3.</strong> On another device, open
+          Listen and record it, or press Decode it here.{" "}
+          <Link component={RouterLink} to="/help">
+            Help and contributing samples
+          </Link>
+        </Typography>
+      </Paper>
       {kitError && <Alert severity="error">The drum kit could not be loaded: {kitError}</Alert>}
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, md: 7 }}>
@@ -240,6 +264,10 @@ export function ComposePage() {
                   Decode it
                 </Button>
               </Stack>
+              {playError && <Alert severity="error">Playback failed: {playError}</Alert>}
+              <Typography variant="caption" color="text.secondary">
+                No sound on a phone? Turn the volume up, and on iPhone turn off silent mode.
+              </Typography>
               <Box>
                 <Typography variant="body2" gutterBottom>
                   Tempo: {bpm} BPM

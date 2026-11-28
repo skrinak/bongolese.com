@@ -13,8 +13,20 @@ export class PhrasePlayer {
     this.kit = kit;
   }
 
+  unlock(): void {
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) session.type = "playback";
+    const context = this.ensureContext();
+    const silent = context.createBuffer(1, 1, context.sampleRate);
+    const source = context.createBufferSource();
+    source.buffer = silent;
+    source.connect(context.destination);
+    source.start();
+    if (context.state !== "running") void context.resume();
+  }
+
   private ensureContext(): AudioContext {
-    if (this.context) return this.context;
+    if (this.context && this.context.state !== "closed") return this.context;
     const context = new AudioContext({ latencyHint: "interactive" });
     const toBuffer = (samples: Float32Array): AudioBuffer => {
       const buffer = context.createBuffer(1, samples.length, this.kit.sampleRate);
@@ -27,9 +39,9 @@ export class PhrasePlayer {
     return context;
   }
 
-  async playSound(sound: "clave" | number, take = 0): Promise<void> {
+  playSound(sound: "clave" | number, take = 0): void {
+    this.unlock();
     const context = this.ensureContext();
-    await context.resume();
     const buffer = sound === "clave" ? this.claveBuffers[take] : this.strokeBuffers[sound]?.[take];
     if (!buffer) return;
     const source = context.createBufferSource();
@@ -40,10 +52,10 @@ export class PhrasePlayer {
     source.start();
   }
 
-  async play(arrangement: Arrangement, onSlot: (slot: number | null) => void): Promise<void> {
+  play(arrangement: Arrangement, onSlot: (slot: number | null) => void): void {
     this.stop();
+    this.unlock();
     const context = this.ensureContext();
-    await context.resume();
     const master = context.createGain();
     master.gain.value = 0.85;
     master.connect(context.destination);

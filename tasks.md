@@ -47,6 +47,9 @@ Code in `frontend/web/` and `backend/lambda/g2p/`; the codec as built is `docs/c
 - [ ] 6. **USER: agree Capacitor for the native wrappers (D3 record)** `[pending — user-owned]`
 - [x] 7. Deploy the text-to-IPA service `[completed]` — stack `BongoleseG2p` (us-east-1): arm64 container Lambda + API Gateway `v0`, CORS limited to the CloudFront origin, 5 req/s. Hosted app at https://dpxcj177comrd.cloudfront.net/bongolese/ converts and decodes typed text; cold start ~3 s
 - [ ] 9. Offline English lexicon for the native apps `[pending]` — `decisions/2026-11-27 - English lexicon in the client for offline use.md`; do it when iOS work starts
+- [x] 12. Home-page intro, Help page and sample contributions `[completed]` — stack `BongoleseContributions`: private bucket, presigned uploads, EventBridge → SNS email; tested from the live origin
+- [ ] 13. **USER: confirm the SNS subscription email sent to kris+bongolese@xact.ai** `[pending — user-owned]` — no upload emails are delivered until confirmed
+- [ ] 14. Mobile playback fix deployed (audio unlocked inside the tap, iOS playback session, errors shown) `[in-progress]` — needs confirmation on the user's phone
 - [ ] 11. **USER: decide D5, the Indian kit's sample source** `[pending — user-owned]` — PRD 2.10 and 4.2
 - [ ] 10. Give Bongolese its own CloudFront distribution `[pending]` — it currently rides on the one commented "RefJet Expense Tracker"
 - [ ] 8. **USER: decide whether to delete the unused `backend/runtime/` (no agent loop in this product)** `[pending — user-owned]`

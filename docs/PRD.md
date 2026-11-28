@@ -74,6 +74,10 @@ Consequence: both of our mechanisms have a tradition behind them: a stroke code 
 - Microphone capture applies echo cancellation, noise suppression and automatic gain control by default. All three damage percussive transients and must be requested off. Firefox honours the constraints; Chrome has open reports of processing still applied with all three set to false; no current source covers Safari or iOS. The client requests all three off, reads back `getSettings()`, and the classifier is trained on processed audio too. **[verify on devices in S4]**
 - AudioWorklet runs processing off the main thread with a budget of about 3 ms per render quantum at 44.1 kHz. Onset detection fits; neural inference should run in a worker.
 - Spectral flux with an adaptive threshold is the standard onset detector and has JavaScript implementations.
+- Mobile Safari mutes Web Audio when the ringer switch is on silent, and only starts audio
+  inside a user gesture. The client therefore unlocks its audio context synchronously in the tap
+  and sets `navigator.audioSession.type = "playback"` where available. This fix was deployed on
+  2026-11-27 and still needs confirmation on the owner's phone.
 - Small phone speakers reproduce little low bass, so strokes must not be distinguished by low-frequency content alone. No reliable measurement was found; we measure this ourselves in M0.
 
 ### 2.8 Sample library
@@ -264,6 +268,10 @@ Decoding from an uploaded audio file uses the same path.
 - **Listen:** microphone button, live onset display, decoded text and IPA.
 - **Share:** export WAV/MP3 and a link that replays the phrase; MIDI export later.
 - Direct IPA input mode with an on-screen IPA keyboard.
+- **Home:** a short introduction (what Bongolese is, three steps to use it) above Compose.
+- **Help:** a page covering using the app, how it works, languages and rhythms, troubleshooting,
+  privacy and credits, plus the sample-contribution form (F9) with recording guidelines and the
+  CC0 dedication.
 
 ### 4.9 Timing as the language indicator
 
@@ -311,6 +319,7 @@ The repository is empty, so this is greenfield.
 | Audio out | Web Audio API, sample-accurate scheduling | Tight timing is what the decoder relies on |
 | Audio in | Web: getUserMedia → AudioWorklet (onsets) → Worker (classifier via ONNX Runtime Web). Native: the capture plugin feeds the same onset and classifier code | Keeps the 3 ms audio budget |
 | G2P service | Deployed: Python Lambda (arm64 container image: Debian trixie, eSpeak NG 1.52.0, Epitran) behind API Gateway stage `v0`, stack `BongoleseG2p` in us-east-1, CORS limited to the web origin, 5 req/s. eSpeak NG for 7 languages, Epitran for 8; no lexicon layer or neural fallback yet | Keeps GPL code off the client (D2); lets engines change without a client release |
+| Sample contributions | Help page form → `POST /contributions` (Lambda, stack `BongoleseContributions`) validates metadata and CC0 consent, then the browser uploads through a presigned POST into a private bucket. An EventBridge rule emails the maintainer through SNS | Grows the vocabulary (D5) with contributor-owned, CC0 samples |
 | Offline English | Proposed for the native apps: a CMUdict-based lexicon in the client, looked up before the service ([record](../decisions/2026-11-27%20-%20English%20lexicon%20in%20the%20client%20for%20offline%20use.md)) | Text on phones without a connection, with no GPL code |
 | Hosting | Static build in `s3://test.tube/bongolese/` behind CloudFront: https://dpxcj177comrd.cloudfront.net/bongolese/ (hash routes) | Live test deployment; it should get its own distribution |
 | Research tooling | Python: librosa, PyTorch, a channel simulator | Stroke selection, classifier training, regression benchmarks |
@@ -328,13 +337,14 @@ Encoding needs the G2P service; decoding and direct-IPA encoding work offline.
 - F4. Recover the exact original text, including case, punctuation and digits (after M4).
 - F5. Detect and report decode failure; never present unverified text as correct.
 - F6. Offer at least two kits that are decode-compatible.
+- F9. Accept sample contributions with metadata and a CC0 dedication, store them privately, and notify the maintainer on each upload.
 - F8. Indicate the language by timing: each supported language plays in its own meter and timeline pattern, and the decoder identifies the language from them (4.9).
 - F7. Export and share phrases.
 
 ### Non-functional
 
 - N1. Codec is versioned; old recordings stay decodable.
-- N2. Text is sent only to our own G2P service; microphone audio never leaves the device.
+- N2. Text is sent only to our own G2P service; microphone audio never leaves the device. Contributed samples and contributor details are stored privately and used only to build kits and credit contributors.
 - N3. Playback starts within 500 ms of pressing play for a cached language.
 - N4. Works in current Chrome, Safari and Firefox, desktop and mobile, and as iOS and Android apps.
 - N5. Accessible: visual notation mirrors audio; decode works from files for users who cannot use a microphone.

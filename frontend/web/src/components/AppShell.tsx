@@ -8,6 +8,7 @@ const TABS = [
   { to: "/", label: "Compose" },
   { to: "/listen", label: "Listen" },
   { to: "/kit", label: "Kit" },
+  { to: "/help", label: "Help" },
 ];
 
 export function AppShell() {
@@ -34,7 +35,7 @@ export function AppShell() {
             </IconButton>
           </Tooltip>
         </Toolbar>
-        <Tabs value={current} variant="fullWidth" sx={{ maxWidth: 520, mx: "auto", width: "100%" }}>
+        <Tabs value={current} variant="fullWidth" sx={{ maxWidth: 640, mx: "auto", width: "100%" }}>
           {TABS.map((t) => (
             <Tab key={t.to} value={t.to} label={t.label} component={Link} to={t.to} />
           ))}

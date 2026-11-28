@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import { HashRouter, Route, Routes } from "react-router";
 import { AppShell } from "./components/AppShell";
 import { ComposePage } from "./pages/ComposePage";
+import { HelpPage } from "./pages/HelpPage";
 import { KitPage } from "./pages/KitPage";
 import { ListenPage } from "./pages/ListenPage";
 import { AppStateProvider } from "./state/AppStateProvider";
@@ -24,6 +25,7 @@ createRoot(root).render(
               <Route index element={<ComposePage />} />
               <Route path="listen" element={<ListenPage />} />
               <Route path="kit" element={<KitPage />} />
+              <Route path="help" element={<HelpPage />} />
             </Route>
           </Routes>
         </HashRouter>

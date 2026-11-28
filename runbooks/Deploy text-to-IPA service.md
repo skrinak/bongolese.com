@@ -1,9 +1,14 @@
-# Deploy the text-to-IPA service
+# Deploy the text-to-IPA and contributions services
 
-Deploys `backend/lambda/g2p/` as a container-image Lambda behind API Gateway with the CDK app in
-`backend/infrastructure/` (stack `BongoleseG2p`, account 563334150189, us-east-1).
+Deploys both API stacks with the CDK app in `backend/infrastructure/` (account 563334150189,
+us-east-1):
 
-Current endpoint: **https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0**
+| Stack | What it deploys | Endpoint |
+|---|---|---|
+| `BongoleseG2p` | `backend/lambda/g2p/` as a container-image Lambda behind API Gateway | https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0 |
+| `BongoleseContributions` | `backend/lambda/contributions/` (zip Lambda), private bucket `bongolese-contributions-563334150189`, and an EventBridge rule that emails `kris+bongolese@xact.ai` through SNS on each upload | https://dxe2i7ed34.execute-api.us-east-1.amazonaws.com/v0 |
+
+Set `AWS_REGION=us-east-1` for any `aws` command here: this machine's default region is us-west-2.
 
 ## Preconditions
 
@@ -31,13 +36,18 @@ Current endpoint: **https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0**
    stack:
 
    ```bash
-   npx cdk deploy BongoleseG2p --require-approval never
+   npx cdk deploy --all --require-approval never
    ```
 
-   Expected: an output `BongoleseG2p.G2pBaseUrl = https://<id>.execute-api.us-east-1.amazonaws.com/v0`.
+   Expected: outputs `BongoleseG2p.G2pBaseUrl` and `BongoleseContributions.ContributionsBaseUrl`.
 
-3. If the base URL changed, rebuild and redeploy the web app with it
-   ([`Deploy web app to S3.md`](Deploy%20web%20app%20to%20S3.md), `VITE_G2P_BASE_URL`).
+3. If either base URL changed, rebuild and redeploy the web app
+   ([`Deploy web app to S3.md`](Deploy%20web%20app%20to%20S3.md): `VITE_G2P_BASE_URL`,
+   `VITE_CONTRIBUTIONS_BASE_URL`).
+4. After a first deploy of `BongoleseContributions`, the recipient must click **Confirm
+   subscription** in the email from AWS Notifications. Until then, no upload emails are delivered.
+   Check: `aws sns list-subscriptions-by-topic --topic-arn arn:aws:sns:us-east-1:563334150189:bongolese-contributions`
+   must show a subscription ARN, not `PendingConfirmation`.
 
 ## Verify
 
@@ -50,6 +60,10 @@ curl -s -D - -o /dev/null -X OPTIONS $API/g2p -H 'Origin: https://dpxcj177comrd.
 
 The first command must return IPA from `espeak-ng 1.52.0`, the second must print `200`, and the
 third must echo the CloudFront origin.
+
+Contributions: `curl -s https://dxe2i7ed34.execute-api.us-east-1.amazonaws.com/v0/contributions/instruments`
+must list instruments. To test the full path, upload a file through the Help page, check that it
+appears in the bucket and that the email arrives, then delete the test objects.
 
 ## Rollback
 

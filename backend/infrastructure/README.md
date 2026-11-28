@@ -10,10 +10,11 @@ infrastructure/
 ├── cdk.json              # app command and context: account, region, web origin, throttling
 ├── bin/infrastructure.ts # the authoritative stack list, with the account guard
 └── lib/
-    └── g2p-stack.ts      # BongoleseG2p: text-to-IPA Lambda (container image) + API Gateway
+    ├── g2p-stack.ts           # BongoleseG2p: text-to-IPA Lambda (container image) + API Gateway
+    └── contributions-stack.ts # BongoleseContributions: private bucket, presigned uploads, email on upload
 ```
 
-Bongolese has no agent loop, so there is no agent plane. Deploy procedure:
+Bongolese has no agent loop, so there is no agent plane. Deploy procedure for both stacks:
 [`runbooks/Deploy text-to-IPA service.md`](../../runbooks/Deploy%20text-to-IPA%20service.md).
 
 ## Rules

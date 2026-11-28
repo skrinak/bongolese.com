@@ -43,7 +43,7 @@ export function KitPage() {
                 </Typography>
                 <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: "wrap" }}>
                   {s.takes.map((t, i) => (
-                    <Button key={t.file} size="small" variant="outlined" startIcon={<PlayArrowIcon />} onClick={() => void player?.playSound(s.index, i)}>
+                    <Button key={t.file} size="small" variant="outlined" startIcon={<PlayArrowIcon />} onClick={() => player?.playSound(s.index, i)}>
                       Take {i + 1}
                     </Button>
                   ))}
@@ -64,7 +64,7 @@ export function KitPage() {
               </Typography>
               <Stack direction="row" spacing={0.5} useFlexGap sx={{ flexWrap: "wrap" }}>
                 {manifest.timeline.takes.map((t, i) => (
-                  <Button key={t.file} size="small" variant="outlined" startIcon={<PlayArrowIcon />} onClick={() => void player?.playSound("clave", i)}>
+                  <Button key={t.file} size="small" variant="outlined" startIcon={<PlayArrowIcon />} onClick={() => player?.playSound("clave", i)}>
                     Take {i + 1}
                   </Button>
                 ))}

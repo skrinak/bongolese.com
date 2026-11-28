@@ -5,6 +5,10 @@
     "bongolese:region": "us-east-1",
     "bongolese:webOrigin": "https://dpxcj177comrd.cloudfront.net",
     "bongolese:g2pRateLimit": 5,
-    "bongolese:g2pBurstLimit": 10
+    "bongolese:g2pBurstLimit": 10,
+    "bongolese:devOrigin": "http://localhost:5173",
+    "bongolese:notifyEmail": "kris+bongolese@xact.ai",
+    "bongolese:contributionsRateLimit": 2,
+    "bongolese:contributionsBurstLimit": 5
   }
 }
