@@ -10,6 +10,14 @@ function context(key: string): string {
   return String(value);
 }
 
+function notifyEmail(): string {
+  const value = process.env.BONGOLESE_NOTIFY_EMAIL ?? app.node.tryGetContext("bongolese:notifyEmail");
+  if (typeof value !== "string" || !value.includes("@")) {
+    throw new Error("Set BONGOLESE_NOTIFY_EMAIL to the contributions notification address. It is kept out of the repository, which is public.");
+  }
+  return value;
+}
+
 const account = context("bongolese:account");
 const region = context("bongolese:region");
 const actual = process.env.CDK_DEFAULT_ACCOUNT;
@@ -29,7 +37,7 @@ new ContributionsStack(app, "BongoleseContributions", {
   env: { account, region },
   description: "Bongolese sample contributions: private bucket, presigned uploads, email on upload",
   webOrigins: [context("bongolese:webOrigin"), context("bongolese:devOrigin")],
-  notifyEmail: context("bongolese:notifyEmail"),
+  notifyEmail: notifyEmail(),
   rateLimit: Number(context("bongolese:contributionsRateLimit")),
   burstLimit: Number(context("bongolese:contributionsBurstLimit")),
 });

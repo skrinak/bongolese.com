@@ -135,7 +135,7 @@ Researched on 2026-11-27 for a second kit (4.2):
   they usually forbid redistributing raw samples, which a web app does by serving its WAVs.
 - **Not found:** any open source for pakhawaj, thavil or chenda.
 
-Consequence: a full Indian kit needs commissioned recordings (decision D5).
+Consequence: a full Indian kit needs new recordings. D5 settled on volunteer recordings under a CC0 contributor agreement.
 
 The separability test on the mridangam dataset (`decisions/evals/2026-11-27-mridangam-separability.md`):
 
@@ -335,11 +335,11 @@ The repository is empty, so this is greenfield.
 | Audio out | Web Audio API, sample-accurate scheduling | Tight timing is what the decoder relies on |
 | Audio in | Web: getUserMedia → AudioWorklet (onsets) → Worker (classifier via ONNX Runtime Web). Native: the capture plugin feeds the same onset and classifier code | Keeps the 3 ms audio budget |
 | G2P service | Deployed: Python Lambda (arm64 container image: Debian trixie, eSpeak NG 1.52.0, Epitran) behind API Gateway stage `v0`, stack `BongoleseG2p` in us-east-1, CORS limited to the web origin, 5 req/s. eSpeak NG for 7 languages, Epitran for 8; no lexicon layer or neural fallback yet | Keeps GPL code off the client (D2); lets engines change without a client release |
-| Sample contributions | Help page form → `POST /contributions` (Lambda, stack `BongoleseContributions`) validates metadata and CC0 consent, then the browser uploads through a presigned POST into a private bucket. An EventBridge rule emails the maintainer through SNS | Grows the vocabulary (D5) with contributor-owned, CC0 samples |
+| Sample contributions | Help page form → `POST /contributions` (Lambda, stack `BongoleseContributions`) validates metadata and acceptance of the contributor agreement (version and SHA-256 of the exact text), then the browser uploads through a presigned POST into a private bucket. An EventBridge rule emails the maintainer through SNS; the address is supplied at deploy time (`BONGOLESE_NOTIFY_EMAIL`) and kept out of this public repository | Grows the vocabulary (D5) with contributor-owned, CC0 samples |
 | Offline English | Proposed for the native apps: a CMUdict-based lexicon in the client, looked up before the service ([record](../decisions/2026-11-27%20-%20English%20lexicon%20in%20the%20client%20for%20offline%20use.md)) | Text on phones without a connection, with no GPL code |
 | Hosting | Static build in `s3://test.tube/bongolese/` behind CloudFront: https://dpxcj177comrd.cloudfront.net/bongolese/ (hash routes) | Live test deployment; it should get its own distribution |
 | Research tooling | Python: librosa, PyTorch, a channel simulator | Stroke selection, classifier training, regression benchmarks |
-| Samples | Kit 1: VCSL (CC0), exported by `utils/strokelab` into `frontend/web/public/kit/v0/`. Kit 2 (Indian percussion): commissioned recordings, pending D5 | Clean licensing for redistribution (2.8, 2.10) |
+| Samples | Kit 1: VCSL (CC0), exported by `utils/strokelab` into `frontend/web/public/kit/v0/`. Kit 2 (Indian percussion): volunteer recordings under the CC0 contributor agreement (D5) | Clean licensing for redistribution (2.8, 2.10) |
 
 Encoding needs the G2P service; decoding and direct-IPA encoding work offline.
 
@@ -353,7 +353,7 @@ Encoding needs the G2P service; decoding and direct-IPA encoding work offline.
 - F4. Recover the exact original text, including case, punctuation and digits (after M4).
 - F5. Detect and report decode failure; never present unverified text as correct.
 - F6. Offer at least two kits that are decode-compatible.
-- F9. Accept sample contributions with metadata and a CC0 dedication, store them privately, and notify the maintainer on each upload.
+- F9. Accept sample contributions with metadata and explicit, recorded acceptance of the contributor agreement (CC0 1.0), store them privately, and notify the maintainer on each upload.
 - F8. Indicate the language by timing: each supported language plays in its own meter and timeline pattern, and the decoder identifies the language from them (4.9).
 - F7. Export and share phrases.
 
@@ -387,13 +387,14 @@ The test corpus is fixed early: phrases per language drawn from WikiPron-covered
 - **D3. Platform.** Decided 2026-11-27: web app and iOS and Android apps from the first release. The Capacitor approach is proposed and awaiting agreement. See [`decisions/2026-11-27 - D3 Web and native apps from the start.md`](../decisions/2026-11-27%20-%20D3%20Web%20and%20native%20apps%20from%20the%20start.md).
 - **D4. Kit identity.** Decided 2026-11-27: drum-kit sounds (kicks, snares, toms, hi-hat, cymbals) join the hand percussion in the candidate pool, because M0 found the VCSL bongos and congas too alike to carry data. Final alphabet pending the re-run. See [`decisions/2026-11-27 - D4 Add drum-kit sounds to the stroke pool.md`](../decisions/2026-11-27%20-%20D4%20Add%20drum-kit%20sounds%20to%20the%20stroke%20pool.md).
 
-- **D5. Indian kit samples.** Open. The brief for musicians is ready
-  ([`vision/Percussion recording wishlist.md`](../vision/Percussion%20recording%20wishlist.md)),
-  and contributions arrive through the Help page. Commission recordings from a percussionist (recommended:
-  owned licence, consistent recording, strokes chosen with the player), buy a pack whose licence
-  explicitly allows shipping samples in an app, or use the CC BY-NC Mridangam Stroke Dataset if
-  Bongolese stays non-commercial. The dataset is acceptable for separability research either way
-  (2.10).
+- **D5. Indian kit samples.** Decided 2026-11-27: volunteer recordings uploaded through the Help
+  page, with no commissions. Every upload is made under the Bongolese Contributor Agreement (CC0 1.0
+  dedication, contributor promises, moral-rights waiver), which is accepted explicitly and recorded
+  per upload by version and hash. See
+  [`decisions/2026-11-27 - D5 Volunteer recordings under a CC0 contributor agreement.md`](../decisions/2026-11-27%20-%20D5%20Volunteer%20recordings%20under%20a%20CC0%20contributor%20agreement.md)
+  and [`specs/legal/contributor-agreement.v1.md`](../specs/legal/contributor-agreement.v1.md). The
+  brief for musicians is
+  [`vision/Percussion recording wishlist.md`](../vision/Percussion%20recording%20wishlist.md).
 
 ## 9. Build plan
 
@@ -452,7 +453,8 @@ Status 2026-11-27: the web app is live with one kit, and the G2P service is depl
 | "Pleasing" conflicts with decodability | Expression confined to non-data dimensions (4.6); listening tests gate releases alongside accuracy |
 | Dependency licences (eSpeak NG GPL, CharsiuG2P, PanPhon) | Resolve in M0; server-side isolation. Samples are CC0 (VCSL), so they carry no licence risk |
 | VCSL samples are too few or too similar per stroke | Audition in M0; fill gaps from FreePats or project recordings; synthesise extra round-robin variation from existing takes |
-| Indian kit samples cannot be licensed for shipping | Commission recordings (D5); use the CC BY-NC dataset for research only |
+| Too few volunteer recordings arrive for a full kit | Circulate the wishlist; accept partial kits; measure each stroke as it arrives |
+| The contributor agreement has gaps | It was drafted without legal review: have a lawyer review it, then publish any changes as a new version |
 | Temple and ritual percussion used without care | Consult practitioners; credit tabla bols as a drum language in their own right; avoid ritual-specific material |
 | Cultural framing of talking-drum traditions | Credit the traditions; consult practitioners before marketing claims |
 | A timeline assigned to a language is wrong, sacred, or offensive to its speakers | Source each traditional pattern from published ethnomusicology; avoid liturgical rhythms; consult practitioners; use generated patterns when in doubt |

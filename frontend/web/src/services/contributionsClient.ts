@@ -4,6 +4,8 @@ export interface Instrument {
 }
 
 export interface ContributionMeta {
+  agreementVersion: string;
+  agreementSha256: string;
   instrument: string;
   stroke: string;
   take: number;

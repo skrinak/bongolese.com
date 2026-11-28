@@ -3,6 +3,11 @@ import {
   Box,
   Button,
   Checkbox,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Link,
   FormControl,
   FormControlLabel,
   FormHelperText,
@@ -18,6 +23,8 @@ import {
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { useEffect, useRef, useState } from "react";
 import { ACCEPTED_AUDIO, ContributionError, contribute, contributionsAvailable, type Instrument } from "../services/contributionsClient";
+import { AGREEMENT_VERSION, agreementSha256 } from "../legal/agreement";
+import { ContributorAgreement } from "./ContributorAgreement";
 
 interface FileState {
   file: File;
@@ -37,6 +44,7 @@ export function ContributeForm() {
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [consent, setConsent] = useState(false);
+  const [showAgreement, setShowAgreement] = useState(false);
   const [files, setFiles] = useState<FileState[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<{ message: string; field: string | null } | null>(null);
@@ -81,11 +89,14 @@ export function ContributeForm() {
     setDone(null);
     let submissionId: string | undefined;
     let sent = 0;
+    const sha = await agreementSha256();
     for (const [i, f] of files.entries()) {
       if (f.status === "failed" && f.message?.startsWith("Larger")) continue;
       update(i, { status: "uploading", progress: 0 });
       try {
         const meta = {
+          agreementVersion: AGREEMENT_VERSION,
+          agreementSha256: sha,
           instrument,
           stroke,
           take: i + 1,
@@ -203,12 +214,49 @@ export function ContributeForm() {
           control={<Checkbox checked={consent} onChange={(e) => {
             setConsent(e.target.checked);
           }} />}
-          label="I made these recordings myself (or have the right to share them), and I dedicate them to the public domain under CC0 1.0 so Bongolese and anyone else may use them freely."
+          label={
+            <>
+              I have read and agree to the{" "}
+              <Link
+                component="button"
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setShowAgreement(true);
+                }}
+              >
+                Bongolese Contributor Agreement (version {AGREEMENT_VERSION})
+              </Link>
+              . My recordings are my own, and I dedicate them to the public domain under CC0 1.0.
+            </>
+          }
         />
       </FormControl>
       {error && !error.field && <Alert severity="error">{error.message}</Alert>}
       {error?.field === "consent" && <Alert severity="error">{error.message}</Alert>}
       {done && <Alert severity="success">{done}</Alert>}
+      <Dialog open={showAgreement} onClose={() => {
+        setShowAgreement(false);
+      }} scroll="paper" maxWidth="md" fullWidth>
+        <DialogTitle>Bongolese Contributor Agreement</DialogTitle>
+        <DialogContent dividers>
+          <ContributorAgreement hideTitle />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => {
+            setShowAgreement(false);
+          }}>Close</Button>
+          <Button
+            variant="contained"
+            onClick={() => {
+              setConsent(true);
+              setShowAgreement(false);
+            }}
+          >
+            I agree
+          </Button>
+        </DialogActions>
+      </Dialog>
       <Box>
         <Button variant="contained" size="large" onClick={() => void submit()} disabled={!ready}>
           {busy ? "Uploading…" : "Contribute samples"}

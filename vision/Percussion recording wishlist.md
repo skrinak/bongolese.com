@@ -118,19 +118,26 @@ Is your instrument missing? Record it anyway and describe it. This list grows.
 
 ## Licence and credit
 
-- **Licence:** recordings are dedicated to the public domain under **CC0 1.0**, so they can ship
-  in the Bongolese apps and be reused by anyone.
-- **Credit:** every contributor who wants it is credited by name in the app.
-- **Your rights:** only contribute recordings you made yourself or have the right to share.
-- **Commissioned sessions:** if you would like to record a full set for us, get in touch through
-  the project before you start, so we can agree the details.
+- **Open, with no payment.** Bongolese is built from volunteer recordings. Contributions are
+  unpaid, and there are no paid or commissioned sessions.
+- **The agreement.** Uploading means accepting the
+  [Bongolese Contributor Agreement](../specs/legal/contributor-agreement.v1.md). It dedicates your
+  recordings to the public domain under **CC0 1.0**, so they can ship in the apps and anyone may
+  reuse them for any purpose.
+- **Your promises.** You recorded it yourself, everyone performing agreed, nothing is taken from
+  other recordings, and you are 18 or over or have a guardian's permission.
+- **Credit.** Every contributor who wants it is credited by name in the app. Credit is a courtesy,
+  not a condition.
+- **Why CC0 and not a software licence like MIT?** CC0 is the standard for open sample libraries.
+  It covers performers' and recording rights and needs no attribution notice in every app that
+  uses a sample.
 
 ## How to send recordings
 
 Upload them on the app's Help page, under "Contribute samples":
 https://dpxcj177comrd.cloudfront.net/bongolese/#/help
 
-Choose the instrument, name the stroke, add your takes, and tick the CC0 box. Each upload is
+Choose the instrument, name the stroke, add your takes, and accept the contributor agreement. Each upload is
 stored privately and listened to before it joins a kit.
 
 ## Respect for the traditions

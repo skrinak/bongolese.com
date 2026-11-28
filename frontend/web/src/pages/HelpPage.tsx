@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 import { Link as RouterLink } from "react-router";
 import { timelines } from "../codec/timeline";
 import { ContributeForm } from "../components/ContributeForm";
+import { ContributorAgreement } from "../components/ContributorAgreement";
+import { AGREEMENT_VERSION } from "../legal/agreement";
 import { TimelinePattern } from "../components/TimelinePattern";
 
 function Section({ id, title, children, defaultExpanded = false }: { id: string; title: string; children: ReactNode; defaultExpanded?: boolean }) {
@@ -55,6 +57,7 @@ const SECTIONS = [
   ["how", "How it works"],
   ["languages", "Languages and rhythms"],
   ["contribute", "Contribute samples"],
+  ["agreement", "Contributor agreement"],
   ["trouble", "Troubleshooting"],
   ["privacy", "Privacy"],
   ["credits", "Credits and acknowledgements"],
@@ -217,12 +220,28 @@ export function HelpPage() {
           />
           <Typography variant="h3">Licence and credit</Typography>
           <Typography>
-            Contributions are dedicated to the public domain under CC0 1.0, so they can ship in the apps and be used by anyone. Add your name if you would like to be
-            credited. Only contribute recordings you made yourself or have the right to share.
+            Bongolese grows from volunteer recordings: contributions are unpaid, and every one becomes open. Uploading means accepting the Bongolese Contributor
+            Agreement, which dedicates your recordings to the public domain under CC0 1.0, so they can ship in the apps and anyone may use them for any purpose. CC0
+            is the standard licence for open sample libraries; software licences such as MIT are not designed for audio. Add your name if you would like to be
+            credited.{" "}
+            <Link
+              component="button"
+              type="button"
+              onClick={() => {
+                document.getElementById("agreement")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            >
+              Read the agreement
+            </Link>
+            .
           </Typography>
           <Paper sx={{ p: { xs: 2, sm: 3 }, mt: 1 }}>
             <ContributeForm />
           </Paper>
+        </Section>
+
+        <Section id="agreement" title={`Contributor agreement (version ${AGREEMENT_VERSION})`}>
+          <ContributorAgreement />
         </Section>
 
         <Section id="trouble" title="Troubleshooting">
@@ -242,7 +261,7 @@ export function HelpPage() {
             items={[
               "Text you convert is sent to the Bongolese text-to-IPA service and is not stored.",
               "Recordings you decode never leave your device.",
-              "Contributed samples, and the name, email and notes you add, are stored privately and used only to build the kits and contact you about your recording. Name and email are optional.",
+              "Contributed samples, and the name, email and notes you add, are stored privately and used only to build the kits and contact you about your recording. Name and email are optional, and you can ask for them to be deleted. The contributor agreement explains this in full.",
             ]}
           />
         </Section>

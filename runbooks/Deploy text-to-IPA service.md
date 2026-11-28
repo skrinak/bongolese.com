@@ -6,7 +6,7 @@ us-east-1):
 | Stack | What it deploys | Endpoint |
 |---|---|---|
 | `BongoleseG2p` | `backend/lambda/g2p/` as a container-image Lambda behind API Gateway | https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0 |
-| `BongoleseContributions` | `backend/lambda/contributions/` (zip Lambda), private bucket `bongolese-contributions-563334150189`, and an EventBridge rule that emails `kris+bongolese@xact.ai` through SNS on each upload | https://dxe2i7ed34.execute-api.us-east-1.amazonaws.com/v0 |
+| `BongoleseContributions` | `backend/lambda/contributions/` (zip Lambda), private bucket `bongolese-contributions-563334150189`, and an EventBridge rule that emails the maintainer through SNS on each upload | https://dxe2i7ed34.execute-api.us-east-1.amazonaws.com/v0 |
 
 Set `AWS_REGION=us-east-1` for any `aws` command here: this machine's default region is us-west-2.
 
@@ -29,14 +29,14 @@ Set `AWS_REGION=us-east-1` for any `aws` command here: this machine's default re
    ```bash
    cd backend/infrastructure
    npm install
-   npx cdk diff --method=template BongoleseG2p
+   BONGOLESE_NOTIFY_EMAIL=<maintainer address> npx cdk diff --method=template
    ```
 
 2. Deploy. This builds the image, pushes it to the bootstrap ECR repository, and updates the
    stack:
 
    ```bash
-   npx cdk deploy --all --require-approval never
+   BONGOLESE_NOTIFY_EMAIL=<maintainer address> npx cdk deploy --all --require-approval never
    ```
 
    Expected: outputs `BongoleseG2p.G2pBaseUrl` and `BongoleseContributions.ContributionsBaseUrl`.
@@ -72,6 +72,10 @@ fails. To remove the service entirely: `npx cdk destroy BongoleseG2p`. The web a
 to IPA input.
 
 ## Gotchas
+
+- **The notification address is not in the repository.** Pass it as `BONGOLESE_NOTIFY_EMAIL`, or
+  synthesis stops with an error. Use the same address as the current subscription. A different
+  one replaces the subscription and sends a new confirmation email.
 
 - **Allowed origin.** CORS allows only `bongolese:webOrigin` from `cdk.json`, so a new web host
   needs that value changed and a redeploy. The local dev server doesn't need it, because it runs

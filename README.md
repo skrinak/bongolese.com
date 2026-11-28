@@ -58,7 +58,10 @@ decoder recognises the kit from the opening call.
 The 16 strokes will be chosen by the same separability test as the first kit. A test on mridangam
 recordings confirmed that sharp treble strokes survive phone speakers and deep bass strokes don't.
 
-No open sample set covers these instruments, so the plan is to record them with musicians. The
+No open sample set covers these instruments. They will come from volunteer musicians (decision
+D5, no commissions), and every upload is made under the
+[Bongolese Contributor Agreement](specs/legal/contributor-agreement.v1.md), which dedicates it to
+the public domain under CC0 1.0. The
 prioritised list of instruments and strokes, with recording guidelines for musicians, is
 [`vision/Percussion recording wishlist.md`](vision/Percussion%20recording%20wishlist.md). Recordings can be uploaded on the app's Help page. Tabla bols
 are themselves a spoken drum language, and several of these instruments have temple and ritual
@@ -115,7 +118,7 @@ and secrecy (this is an encoding, not encryption).
 | Audio | Web Audio playback; microphone capture, onset detection and stroke classification on the device | Built; over-the-air accuracy untested |
 | Text-to-IPA service | Deterministic Python Lambda (eSpeak NG, Epitran) behind API Gateway, in [`backend/lambda/g2p/`](backend/lambda/g2p/), deployed by CDK from [`backend/infrastructure/`](backend/infrastructure/). eSpeak NG's GPL licence stays on the server | Deployed in us-east-1, 15 languages |
 | Mobile apps | The same client wrapped for iOS and Android (Capacitor proposed), with a native plugin per platform that captures the microphone without voice processing, and an offline English lexicon | Not started |
-| Contributions | Help-page uploads go straight to a private S3 bucket through presigned posts, after a small Lambda checks the details and the contributor's CC0 dedication; each upload emails the maintainer | Live |
+| Contributions | Help-page uploads go straight to a private S3 bucket through presigned posts, after a small Lambda checks the details and the contributor's acceptance of the agreement (version and fingerprint recorded); each upload emails the maintainer | Live |
 | Hosting | S3 bucket `test.tube/bongolese/` behind CloudFront | Live |
 
 Bongolese has no agent or LLM loop: every step is computed, not generated. Microphone audio never
@@ -145,6 +148,7 @@ Targets and risks are in [`docs/PRD.md`](docs/PRD.md). Current work is tracked i
 | D4 Kit | Drum-kit sounds join the percussion pool; the kit above is the most separable 16 |
 | Component library | MUI v9 for the client |
 | Offline English | A CMUdict-based English lexicon in the client, for the phone apps (proposed, starts with iOS work) |
+| D5 Indian kit samples | Volunteer recordings uploaded through the app, no commissions, under a CC0 contributor agreement accepted explicitly per upload |
 
 Each has a record in [`decisions/`](decisions/).
 

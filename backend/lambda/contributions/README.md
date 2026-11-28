@@ -6,16 +6,19 @@ itself; the browser uploads straight to S3.
 ## Flow
 
 1. The browser sends `POST /contributions` with the instrument, stroke, take number, file name,
-   type and size, the optional name, email and notes, and `consent: true`.
-2. The handler validates everything (`contributions/validation.py`). It writes a JSON sidecar
-   recording the metadata and the contributor's CC0 dedication at `<audio key>.json`, then returns
-   a presigned POST:
+   type and size, the optional name, email and notes, `consent: true`, and the accepted
+   agreement's `agreementVersion` and `agreementSha256`.
+2. The handler validates everything (`contributions/validation.py`). It rejects any agreement
+   version or hash not listed in `contributions/agreement.py`. It writes a JSON sidecar recording
+   the metadata, the licence and the accepted agreement (version, hash, effective date, acceptance
+   time) at `<audio key>.json`, then returns a presigned POST:
    - audio types only
    - 1 byte to 25 MB
    - valid for 15 minutes
 3. The browser posts the file to the private bucket `bongolese-contributions-563334150189`.
 4. An EventBridge rule matches the new audio object and publishes a message to SNS topic
-   `bongolese-contributions`, which emails `kris+bongolese@xact.ai`.
+   `bongolese-contributions`, which emails the maintainer. The address is supplied at deploy time
+   (`BONGOLESE_NOTIFY_EMAIL`) and is kept out of this public repository.
 
 Keys: `contributions/YYYY/MM/DD/<submission id>/<instrument>/<stroke>-takeNNN.<ext>`. A
 submission's takes share one submission id.
@@ -23,7 +26,11 @@ submission's takes share one submission id.
 | Route | Purpose |
 |---|---|
 | `POST /contributions` | Validate and issue an upload |
-| `GET /contributions/instruments` | The instrument list the form shows |
+| `GET /contributions/instruments` | The instrument list the form shows, and the current agreement version and hash |
+
+The agreement text is [`specs/legal/contributor-agreement.v1.md`](../../../specs/legal/contributor-agreement.v1.md).
+`tests/test_agreement.py` fails if its hash differs from `agreement.py`. A new version is a new
+file plus a new `AGREEMENTS` entry; a published version is never edited.
 
 ## Running it
 

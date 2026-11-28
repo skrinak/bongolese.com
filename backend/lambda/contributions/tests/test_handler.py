@@ -5,6 +5,7 @@ from typing import Any
 import pytest
 
 from contributions import handler as h
+from contributions.agreement import CURRENT
 from contributions.validation import ValidationError, parse
 
 
@@ -28,6 +29,8 @@ def valid(**over: object) -> dict[str, object]:
         "size": 120_000,
         "take": 1,
         "consent": True,
+        "agreementVersion": "1.0",
+        "agreementSha256": CURRENT.sha256,
     }
     body.update(over)
     return body
@@ -59,6 +62,7 @@ def test_issues_upload_and_writes_sidecar(fake: FakeS3) -> None:
     assert body["upload"]["fields"]["Content-Type"] == "audio/wav"
     meta = json.loads(fake.objects[body["key"] + ".json"])
     assert meta["licence"] == "CC0-1.0" and meta["contributorName"] == "Asha"
+    assert meta["agreement"]["version"] == "1.0" and meta["agreement"]["sha256"] == CURRENT.sha256
     assert r["headers"]["Access-Control-Allow-Origin"] == "https://app.example"  # type: ignore[index]
 
 
@@ -81,6 +85,8 @@ def test_reuses_submission_id(fake: FakeS3) -> None:
         ({"stroke": ""}, "stroke"),
         ({"contributorEmail": "not-an-email"}, "contributorEmail"),
         ({"submissionId": "nope"}, "submissionId"),
+        ({"agreementVersion": "0.9"}, "agreementVersion"),
+        ({"agreementSha256": "0" * 64}, "agreementSha256"),
     ],
 )
 def test_rejects_invalid(fake: FakeS3, override: dict[str, object], field: str) -> None:

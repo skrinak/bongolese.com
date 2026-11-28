@@ -21,6 +21,7 @@ from typing import Any
 import boto3
 from botocore.config import Config
 
+from contributions.agreement import CURRENT
 from contributions.validation import INSTRUMENTS, MAX_BYTES, Contribution, ValidationError, parse, slug
 
 log = logging.getLogger(__name__)
@@ -72,8 +73,15 @@ def sidecar(c: Contribution, key: str, now: datetime, source_ip: str | None) -> 
         "contributorName": c.contributor_name,
         "contributorEmail": c.contributor_email,
         "notes": c.notes,
-        "licence": "CC0-1.0",
-        "consent": "Contributor confirmed the recording is theirs and dedicated it to the public domain (CC0 1.0).",
+        "licence": c.agreement.licence,
+        "agreement": {
+            "name": "Bongolese Contributor Agreement",
+            "version": c.agreement.version,
+            "sha256": c.agreement.sha256,
+            "document": c.agreement.document,
+            "effective": c.agreement.effective,
+            "acceptedAt": now.isoformat(),
+        },
         "sourceIp": source_ip,
     }
 
@@ -107,7 +115,12 @@ def handler(event: dict[str, Any], context: object) -> dict[str, object]:
         return {"statusCode": 204, "headers": _headers(), "body": ""}
     if path.rstrip("/") == "/contributions/instruments" and method == "GET":
         return _response(
-            200, {"instruments": [{"id": k, "label": v} for k, v in INSTRUMENTS.items()], "maxBytes": MAX_BYTES}
+            200,
+            {
+                "instruments": [{"id": k, "label": v} for k, v in INSTRUMENTS.items()],
+                "maxBytes": MAX_BYTES,
+                "agreement": {"version": CURRENT.version, "sha256": CURRENT.sha256, "licence": CURRENT.licence},
+            },
         )
     if path.rstrip("/") != "/contributions" or method != "POST":
         return _response(404, {"error": "not_found", "message": "No such route."})

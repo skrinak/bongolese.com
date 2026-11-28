@@ -6,6 +6,8 @@ import re
 import uuid
 from dataclasses import dataclass
 
+from contributions.agreement import AGREEMENTS, Agreement
+
 INSTRUMENTS: dict[str, str] = {
     "tabla": "Tabla",
     "pakhawaj": "Pakhawaj",
@@ -71,6 +73,7 @@ class Contribution:
     contributor_name: str | None
     contributor_email: str | None
     notes: str | None
+    agreement: Agreement
 
 
 def slug(value: str) -> str:
@@ -94,8 +97,17 @@ def _text(body: dict[str, object], field: str, limit: int, required: bool) -> st
 
 def parse(body: dict[str, object]) -> Contribution:
     if body.get("consent") is not True:
+        raise ValidationError("consent", "You must accept the Bongolese Contributor Agreement to upload.")
+    version = body.get("agreementVersion")
+    agreement = AGREEMENTS.get(version) if isinstance(version, str) else None
+    if agreement is None:
         raise ValidationError(
-            "consent", "You must confirm the recording is yours and dedicate it to the public domain (CC0)."
+            "agreementVersion",
+            "The service no longer accepts this agreement version. Reload the page.",
+        )
+    if body.get("agreementSha256") != agreement.sha256:
+        raise ValidationError(
+            "agreementSha256", "The agreement text you accepted does not match the published version. Reload the page."
         )
     instrument = _text(body, "instrument", 40, True) or ""
     if instrument not in INSTRUMENTS:
@@ -137,4 +149,5 @@ def parse(body: dict[str, object]) -> Contribution:
         contributor_name=_text(body, "contributorName", 80, False),
         contributor_email=email,
         notes=_text(body, "notes", 1000, False),
+        agreement=agreement,
     )
