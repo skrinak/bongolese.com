@@ -1,0 +1,10 @@
+{
+  "app": "npx tsx bin/infrastructure.ts",
+  "context": {
+    "bongolese:account": "563334150189",
+    "bongolese:region": "us-east-1",
+    "bongolese:webOrigin": "https://dpxcj177comrd.cloudfront.net",
+    "bongolese:g2pRateLimit": 5,
+    "bongolese:g2pBurstLimit": 10
+  }
+}

@@ -3,19 +3,18 @@
 Infrastructure as code for the deterministic path: API Gateway, Lambdas, tables, buckets, auth,
 eventing, monitoring.
 
-> The **agent plane is a separate CDK app** under `../runtime/agentcore/`. Two planes, two apps,
-> deployed independently — so a prompt change never risks the CRUD stack and vice versa.
-
 ## Layout
 
 ```
 infrastructure/
-├── bin/infrastructure.ts     # the authoritative stack list
+├── cdk.json              # app command and context: account, region, web origin, throttling
+├── bin/infrastructure.ts # the authoritative stack list, with the account guard
 └── lib/
-    ├── api-stack.ts          # API Gateway + CRUD lambdas
-    ├── auth-stack.ts         # Cognito user pool + identity pool
-    └── data-stack.ts         # tables + KMS
+    └── g2p-stack.ts      # BongoleseG2p: text-to-IPA Lambda (container image) + API Gateway
 ```
+
+Bongolese has no agent loop, so there is no agent plane. Deploy procedure:
+[`runbooks/Deploy text-to-IPA service.md`](../../runbooks/Deploy%20text-to-IPA%20service.md).
 
 ## Rules
 

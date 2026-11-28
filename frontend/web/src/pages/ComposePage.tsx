@@ -61,7 +61,9 @@ export function ComposePage() {
     listG2pLanguages(controller.signal)
       .then(setG2pLanguages)
       .catch((error: unknown) => {
-        if (!controller.signal.aborted) setG2pError(error instanceof G2pError ? error.message : "The text-to-IPA service is unavailable.");
+        if (controller.signal.aborted) return;
+        setMode("ipa");
+        setG2pError(error instanceof G2pError ? error.message : "The text-to-IPA service is unavailable. Type IPA instead.");
       });
     return () => { controller.abort(); };
   }, []);
@@ -208,7 +210,7 @@ export function ComposePage() {
                   )}
                 </Stack>
               )}
-              {g2pError && <Alert severity="warning">{g2pError}</Alert>}
+              {g2pError && <Alert severity={g2pLanguages ? "warning" : "info"}>{g2pError}</Alert>}
               <TextField
                 label="IPA"
                 value={ipa}

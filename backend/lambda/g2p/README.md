@@ -56,11 +56,15 @@ take about a second while their maps load; a warm Lambda keeps them cached.
 | `ESPEAK_NG_BIN` | `espeak-ng` | eSpeak NG executable |
 | `G2P_ALLOWED_ORIGIN` | `*` | `Access-Control-Allow-Origin` value |
 
-## Deployment — not built yet
+## Deployment
 
-- **Container image:** the Lambda needs one, because eSpeak NG is a native binary with its own
-  data files. The image is the Python 3.12 Lambda base image plus `espeak-ng` and this package.
-- **Infrastructure:** the API Gateway route and the function belong in
-  [`backend/infrastructure/`](../../infrastructure/). Least-privilege IAM: the function needs no
-  AWS permissions beyond logging.
-- **CORS:** set `G2P_ALLOWED_ORIGIN` to the web client's origin in each stage.
+Deployed as container-image Lambda `bongolese-g2p` (arm64, 1 GB, 20 s timeout) behind API Gateway
+stage `v0`, by stack `BongoleseG2p` in [`backend/infrastructure/`](../../infrastructure/).
+Procedure: [`runbooks/Deploy text-to-IPA service.md`](../../../runbooks/Deploy%20text-to-IPA%20service.md).
+
+- **Image** ([`Dockerfile`](Dockerfile)): Debian trixie Python 3.12, `espeak-ng` 1.52.0 from Debian,
+  this package's locked dependencies installed with uv, and `awslambdaric` as the entrypoint.
+  Bytecode is precompiled because Lambda's filesystem is read-only.
+- **IAM:** the function role has only `AWSLambdaBasicExecutionRole`, for logging.
+- **CORS and throttling:** `G2P_ALLOWED_ORIGIN` and API Gateway CORS are both set to the web
+  app's origin from `cdk.json`. Throttling is 5 requests a second, with a burst of 10.

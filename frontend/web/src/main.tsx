@@ -2,7 +2,7 @@ import { CssBaseline } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { HashRouter, Route, Routes } from "react-router";
 import { AppShell } from "./components/AppShell";
 import { ComposePage } from "./pages/ComposePage";
 import { KitPage } from "./pages/KitPage";
@@ -18,7 +18,7 @@ createRoot(root).render(
     <ThemeProvider theme={theme} defaultMode="system">
       <CssBaseline enableColorScheme />
       <AppStateProvider>
-        <BrowserRouter>
+        <HashRouter>
           <Routes>
             <Route element={<AppShell />}>
               <Route index element={<ComposePage />} />
@@ -26,7 +26,7 @@ createRoot(root).render(
               <Route path="kit" element={<KitPage />} />
             </Route>
           </Routes>
-        </BrowserRouter>
+        </HashRouter>
       </AppStateProvider>
     </ThemeProvider>
   </StrictMode>,

@@ -117,6 +117,22 @@ Consequences:
 - Traditional timelines alone cannot identify languages one-to-one. Several traditions share one pattern, and most of the world's languages have no clave tradition at all. The codebook must combine traditional patterns with generated ones (4.9).
 - Some of these rhythms are liturgical. Using them as labels needs care and consultation (section 10).
 
+### 2.10 Indian percussion samples
+
+Researched on 2026-11-27 for a second kit (4.2):
+
+- **CompMusic Mridangam Stroke Dataset:** 7,162 isolated strokes, 10 stroke types at 6 tunings,
+  recorded at 44.1 kHz in a semi-anechoic studio, 143 MB. Its Zenodo record gives the licence as
+  **CC BY-NC 4.0**. One secondary source claims CC BY 3.0, but the record is authoritative.
+  Usable for research; it can ship only if Bongolese stays non-commercial.
+- **Freesound:** scattered single recordings, some CC0 (one ghatam and morsing improvisation) and
+  some CC BY. Nothing systematic.
+- **Commercial packs** (Splice South Indian Percussion, Distant Rhythms India): broad coverage, but
+  they usually forbid redistributing raw samples, which a web app does by serving its WAVs.
+- **Not found:** any open source for pakhawaj, thavil or chenda.
+
+Consequence: a full Indian kit needs commissioned recordings (decision D5).
+
 ## 3. Users and use cases
 
 - **Curious and playful users:** type a name or message, hear it as a drum phrase, send it to a friend who decodes it.
@@ -151,6 +167,28 @@ A set of about 13–16 strokes chosen for two things: they are easy to tell apar
 | Colour | shaker strokes, woodblock, claves, slit drum, claps |
 
 Selection method: take the VCSL candidates, simulate the channel (band-limiting, reverb, noise, lossy compression), measure the confusion matrix, and keep the largest subset whose pairwise confusion is under target. The kit is tuned to a pentatonic set so any sequence is consonant.
+
+#### Second kit: Indian percussion (planned)
+
+Requirement F6 asks for at least two kits that decode identically. The second draws on Indian
+percussion:
+
+- **Instruments:** tabla bols (na/ta, tin, tun, te, ge/ghe, ka, and combined strokes such as dha);
+  pakhawaj; mridangam (tha, thi, nam, dheem, chapu, gumki); ghatam; kanjira; morsing; and folk,
+  temple and festive drums such as dhol, dholak, thavil, chenda, nagara, khol, damaru and manjira.
+- **Same roles:** it fills the same 16 roles as the first kit. The codec, the symbol table and the
+  timeline codebook are unchanged.
+- **Timeline instrument:** a manjira or similar cymbal can replace the claves, if it tests as
+  distinct from the data strokes.
+- **Kit identification:** the decoder recognises the kit from the opening call, which plays all 16
+  strokes in order. Each kit has its own templates and classifier.
+- **Selection:** the M0 separability method, run on a candidate pool of the strokes above.
+- **What M0 predicts:**
+  - Bass-head strokes (bayan, thoppi) and gumki slides sit below about 300 Hz, where phone
+    speakers are weakest, like the kick drum in the first kit.
+  - Morsing's sustain would mask the next stroke unless choked.
+  - The surviving 16 are therefore likely to lean towards treble strokes: the dayan bols, the
+    mridangam's right head, ghatam, kanjira slaps, thavil and chenda sticks.
 
 ### 4.3 Phoneme to stroke mapping
 
@@ -272,9 +310,11 @@ The repository is empty, so this is greenfield.
 | Codec | Pure TypeScript package with no DOM or audio dependencies, plus a written spec and test vectors | Testable in isolation; reusable by a future native app or CLI |
 | Audio out | Web Audio API, sample-accurate scheduling | Tight timing is what the decoder relies on |
 | Audio in | Web: getUserMedia → AudioWorklet (onsets) → Worker (classifier via ONNX Runtime Web). Native: the capture plugin feeds the same onset and classifier code | Keeps the 3 ms audio budget |
-| G2P service | Python on AWS Lambda behind API Gateway (container image carrying eSpeak NG): lexicon → eSpeak NG / Epitran → neural fallback | Keeps GPL code off the client (D2); lets models be swapped without a client release |
+| G2P service | Deployed: Python Lambda (arm64 container image: Debian trixie, eSpeak NG 1.52.0, Epitran) behind API Gateway stage `v0`, stack `BongoleseG2p` in us-east-1, CORS limited to the web origin, 5 req/s. eSpeak NG for 7 languages, Epitran for 8; no lexicon layer or neural fallback yet | Keeps GPL code off the client (D2); lets engines change without a client release |
+| Offline English | Proposed for the native apps: a CMUdict-based lexicon in the client, looked up before the service ([record](../decisions/2026-11-27%20-%20English%20lexicon%20in%20the%20client%20for%20offline%20use.md)) | Text on phones without a connection, with no GPL code |
+| Hosting | Static build in `s3://test.tube/bongolese/` behind CloudFront: https://dpxcj177comrd.cloudfront.net/bongolese/ (hash routes) | Live test deployment; it should get its own distribution |
 | Research tooling | Python: librosa, PyTorch, a channel simulator | Stroke selection, classifier training, regression benchmarks |
-| Samples | VCSL percussion folders (CC0), trimmed and normalised into the app's kit; project recordings only for gaps | Clean licensing for redistribution (2.8) |
+| Samples | Kit 1: VCSL (CC0), exported by `utils/strokelab` into `frontend/web/public/kit/v0/`. Kit 2 (Indian percussion): commissioned recordings, pending D5 | Clean licensing for redistribution (2.8, 2.10) |
 
 Encoding needs the G2P service; decoding and direct-IPA encoding work offline.
 
@@ -321,6 +361,12 @@ The test corpus is fixed early: phrases per language drawn from WikiPron-covered
 - **D3. Platform.** Decided 2026-11-27: web app and iOS and Android apps from the first release. The Capacitor approach is proposed and awaiting agreement. See [`decisions/2026-11-27 - D3 Web and native apps from the start.md`](../decisions/2026-11-27%20-%20D3%20Web%20and%20native%20apps%20from%20the%20start.md).
 - **D4. Kit identity.** Decided 2026-11-27: drum-kit sounds (kicks, snares, toms, hi-hat, cymbals) join the hand percussion in the candidate pool, because M0 found the VCSL bongos and congas too alike to carry data. Final alphabet pending the re-run. See [`decisions/2026-11-27 - D4 Add drum-kit sounds to the stroke pool.md`](../decisions/2026-11-27%20-%20D4%20Add%20drum-kit%20sounds%20to%20the%20stroke%20pool.md).
 
+- **D5. Indian kit samples.** Open. Commission recordings from a percussionist (recommended:
+  owned licence, consistent recording, strokes chosen with the player), buy a pack whose licence
+  explicitly allows shipping samples in an app, or use the CC BY-NC Mridangam Stroke Dataset if
+  Bongolese stays non-commercial. The dataset is acceptable for separability research either way
+  (2.10).
+
 ## 9. Build plan
 
 Each milestone ends with something demonstrable and a measured number.
@@ -334,13 +380,19 @@ Each milestone ends with something demonstrable and a measured number.
 - Exit: chosen alphabet with measured confusion under target; G2P stack chosen; decisions recorded.
 
 ### M1 — Codec v0 and digital round trip
+
+Status 2026-11-27: codec v1 is built and documented in [`docs/codec.md`](codec.md). The digital round trip is exact for all 21 codebook languages in automated tests. A frozen test corpus and CI remain.
+
 - Write the codec spec: stroke alphabet, IPA figure table, timeline codebook for the first languages, frame format, error correction.
 - Implement encode and decode in the codec package; render to WAV offline; decode from WAV.
 - Exit: 100% digital loopback on the corpus, in CI.
 
 ### M2 — Playable app (web, iOS, Android)
+
+Status 2026-11-27: the web app is live with one kit, and the G2P service is deployed. The iOS and Android shells and the second (Indian percussion) kit remain.
+
 - Compose screen, G2P service with the first languages, iOS and Android shells, sample playback engine, stroke animation, direct IPA input, audio export.
-- First musicality pass: accents, swing, rests, two kits.
+- First musicality pass: accents, swing, rests, two kits (the second is Indian percussion, 4.2).
 - Exit: public demo that plays any phrase; first listening test run.
 
 ### M3 — Over-the-air decoding
@@ -372,6 +424,8 @@ Each milestone ends with something demonstrable and a measured number.
 | "Pleasing" conflicts with decodability | Expression confined to non-data dimensions (4.6); listening tests gate releases alongside accuracy |
 | Dependency licences (eSpeak NG GPL, CharsiuG2P, PanPhon) | Resolve in M0; server-side isolation. Samples are CC0 (VCSL), so they carry no licence risk |
 | VCSL samples are too few or too similar per stroke | Audition in M0; fill gaps from FreePats or project recordings; synthesise extra round-robin variation from existing takes |
+| Indian kit samples cannot be licensed for shipping | Commission recordings (D5); use the CC BY-NC dataset for research only |
+| Temple and ritual percussion used without care | Consult practitioners; credit tabla bols as a drum language in their own right; avoid ritual-specific material |
 | Cultural framing of talking-drum traditions | Credit the traditions; consult practitioners before marketing claims |
 | A timeline assigned to a language is wrong, sacred, or offensive to its speakers | Source each traditional pattern from published ethnomusicology; avoid liturgical rhythms; consult practitioners; use generated patterns when in doubt |
 | Timelines are too alike to tell apart, by ear or by decoder | Minimum-distance rule in the codebook; meter as a first split; voting across cycles; header check value |
@@ -392,5 +446,6 @@ Each milestone ends with something demonstrable and a measured number.
 - Stroke recognition: [tabla strokes, feed-forward network](https://dx.doi.org/10.1007/978-81-322-2734-2_35) · [tabla four-way classification, arXiv 2104.09064](https://arxiv.org/pdf/2104.09064.pdf) · [Carnatic drum transcription, arXiv 2211.15185](https://arxiv.org/pdf/2211.15185) · [hand-drum real-time classification, NIME 2015](https://zenodo.org/records/1179112/files/nime2015_147.pdf)
 - Drum languages: [dùndún acoustic study, Frontiers 2021](https://www.frontiersin.org/articles/10.3389/fcomm.2021.652542) · [dùndún and bàtá, Frontiers](https://www.frontiersin.org/articles/10.3389/fcomm.2021.652690/text) · [Smithsonian summary](https://www.smithsonianmag.com/smart-news/how-west-african-drums-really-talk-180978296/)
 - Timelines: [Bell pattern (Wikipedia)](https://en.wikipedia.org/wiki/Bell_pattern) · [Clave (Wikipedia)](https://en.wikipedia.org/wiki/Clave_(rhythm)) · [Toussaint, "The Euclidean algorithm generates traditional musical rhythms"](https://cgm.cs.mcgill.ca/~godfried/publications/banff.pdf) · [Euclidean rhythm (Wikipedia)](https://en.wikipedia.org/wiki/Euclidean_rhythm) · [The Distance Geometry of Music](https://ar5iv.labs.arxiv.org/html/0705.4085) · [Agawu on the standard pattern](https://music.arts.uci.edu/abauer/6.2/readings/Agawu_JAMS_06.pdf) · [Smithsonian Folkways on bell patterns](https://folkways.si.edu/braiding-rhythms-the-role-of-bell-patterns-in-west-african-and-afro-caribbean-music/tools-for-teaching/smithsonian)
+- Indian percussion: [Mridangam Stroke Dataset (Zenodo)](https://zenodo.org/records/1265188) · [Corpora for Music Information Research in Indian Art Music](http://www.icmc14-smc14.net/images/proceedings/OS6-B07-CorporaforMusic.pdf) · [Freesound: Ghatam-Morsing-Improvisation (CC0)](https://freesound.org/people/ajaysm/sounds/176273/) · [Splice: South Indian Percussion](https://splice.com/sounds/packs/aaroh/south-indian-percussion/samples) · [Distant Rhythms India](https://earthmoments.com/products/distant-rhythms)
 - Samples: [VCSL on GitHub](https://github.com/sgossner/VCSL) · [VCSL at Versilian Studios](https://versilian-studios.com/vcsl/) · [FreePats World and Rare Percussion](https://freepats.zenvoid.org/Percussion/world-and-rare-percussion.html)
 - Browser audio: [MDN media constraints](https://developer.mozilla.org/en-US/docs/Web/API/Media_Streams_API/Constraints) · [getUserMedia audio constraints (addpipe)](https://blog.addpipe.com/audio-constraints-getusermedia/) · [Chrome AudioWorklet design pattern](https://developer.chrome.com/blog/audio-worklet-design-pattern) · [MDN AudioWorklet](https://developer.mozilla.org/docs/Web/API/Web_Audio_API/Using_AudioWorklet) · [Web-Onset](https://github.com/Keavon/Web-Onset)

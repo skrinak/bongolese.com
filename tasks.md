@@ -45,7 +45,10 @@ Code in `frontend/web/` and `backend/lambda/g2p/`; the codec as built is `docs/c
 - [ ] 4. Shorten phrases: "Hello, world!" takes ~33 s against the PRD's 10 words in <20 s `[pending]` — spelling residual (M4), smaller call/header, parity tuned on device data, sparser timelines
 - [ ] 5. Over-the-air classifier trained on device recordings (M3) `[pending]` (needs M0 task 4)
 - [ ] 6. **USER: agree Capacitor for the native wrappers (D3 record)** `[pending — user-owned]`
-- [ ] 7. Deploy the text-to-IPA service: container image with espeak-ng, CDK stack in `backend/infrastructure/` `[pending]` — needs an AWS account and region from the user
+- [x] 7. Deploy the text-to-IPA service `[completed]` — stack `BongoleseG2p` (us-east-1): arm64 container Lambda + API Gateway `v0`, CORS limited to the CloudFront origin, 5 req/s. Hosted app at https://dpxcj177comrd.cloudfront.net/bongolese/ converts and decodes typed text; cold start ~3 s
+- [ ] 9. Offline English lexicon for the native apps `[pending]` — `decisions/2026-11-27 - English lexicon in the client for offline use.md`; do it when iOS work starts
+- [ ] 11. **USER: decide D5, the Indian kit's sample source** `[pending — user-owned]` — PRD 2.10 and 4.2
+- [ ] 10. Give Bongolese its own CloudFront distribution `[pending]` — it currently rides on the one commented "RefJet Expense Tracker"
 - [ ] 8. **USER: decide whether to delete the unused `backend/runtime/` (no agent loop in this product)** `[pending — user-owned]`
 
 ## M0 — Research spikes

@@ -42,9 +42,11 @@ async function request<T>(path: string, init: RequestInit, signal?: AbortSignal)
     response = await fetch(`${BASE_URL}${path}`, { ...init, signal: combined });
   } catch (error) {
     if (signal?.aborted) throw error;
-    throw new G2pError("unreachable", "The text-to-IPA service could not be reached. You can still type IPA directly.");
+    throw new G2pError("unreachable", "Typing text needs the text-to-IPA service, which this copy of the app cannot reach. Type IPA instead.");
   }
-  const body: unknown = await response.json().catch(() => null);
+  const isJson = (response.headers.get("content-type") ?? "").includes("application/json");
+  const body: unknown = isJson ? await response.json().catch(() => null) : null;
+  if (!isJson) throw new G2pError("unreachable", "Typing text needs the text-to-IPA service, which this copy of the app cannot reach. Type IPA instead.");
   if (!response.ok) {
     const e = body as { error?: G2pErrorCode; message?: string } | null;
     throw new G2pError(e?.error ?? "engine_failed", e?.message ?? `The text-to-IPA service returned ${response.status}.`);

@@ -6,10 +6,10 @@ International Phonetic Alphabet (IPA), so it is meant to work in every language 
 write down. It runs on the web and on iOS and Android phones, and it is designed to sound like a
 drummer playing, not like a modem.
 
-> **Status: first app running locally.** The research spikes are done in simulation and all four
-> decisions are made. A working web app now encodes text or IPA into a groove, plays it, exports
-> WAV and decodes it back to the exact text from an audio file. Over-the-air decoding, real-device
-> testing, deployment and the mobile wrappers remain. The plan is [`docs/PRD.md`](docs/PRD.md); the
+> **Status: first app live.** Try it at https://dpxcj177comrd.cloudfront.net/bongolese/. It encodes
+> text (15 languages) or IPA into a groove, plays it, exports WAV and decodes it back to the exact
+> text from an audio file. Over-the-air decoding, real-device testing and the mobile wrappers
+> remain. The plan is [`docs/PRD.md`](docs/PRD.md); the
 > codec as built is [`docs/codec.md`](docs/codec.md).
 
 ## What it will do
@@ -42,6 +42,23 @@ distinguishable after passing through a simulated phone speaker, a room and a mi
   laptops.
 - **Free to ship.** All sounds come from the Versilian Community Sample Library, which is public
   domain (CC0).
+
+### A second kit: Indian percussion (planned)
+
+The next kit draws on Indian percussion:
+
+- tabla, played across its range of bols
+- pakhawaj and mridangam
+- ghatam, kanjira and morsing
+- folk, temple and festive drums such as dhol, dholak, thavil, chenda, nagara, khol and manjira
+
+It fills the same 16 roles, so every phrase decodes the same way whichever kit plays it. The
+decoder recognises the kit from the opening call.
+
+The 16 strokes will be chosen by the same separability test as the first kit. No open sample set
+covers these instruments, so the plan is to commission recordings from a percussionist. Tabla bols
+are themselves a spoken drum language, and several of these instruments have temple and ritual
+uses, so the work will be done with practitioners and credited.
 
 ## What the project is trying to achieve
 
@@ -85,29 +102,30 @@ meter and clave pattern for each supported language; audio export and shareable 
 **Not in scope for the first release:** decoding a person playing real drums, long documents,
 and secrecy (this is an encoding, not encryption).
 
-## Planned architecture
+## Architecture
 
-| Part | Plan |
-|---|---|
-| Client | TypeScript, React and MUI v9, installable as a PWA, in [`frontend/web/`](frontend/web/) |
-| Mobile apps | The same client wrapped for iOS and Android (Capacitor proposed), with a native plugin per platform that captures the microphone without voice processing |
-| Codec | A pure TypeScript package with a written spec and test vectors |
-| Audio | Web Audio for playback; microphone capture, onset detection and a small stroke classifier run on the device |
-| Text-to-IPA service | Deterministic Python on AWS Lambda behind API Gateway, in [`backend/lambda/`](backend/lambda/). It runs eSpeak NG, Epitran and a pronunciation lexicon, choosing the best-measured engine per language; eSpeak NG's GPL licence stays on the server |
+| Part | What it is | State |
+|---|---|---|
+| Client | TypeScript, React and MUI v9, installable as a PWA, in [`frontend/web/`](frontend/web/) | Live at https://dpxcj177comrd.cloudfront.net/bongolese/ |
+| Codec | Pure TypeScript: IPA symbol table, frame, Reed–Solomon, language timelines; documented in [`docs/codec.md`](docs/codec.md) | Built; exact digital round trip for all 21 languages |
+| Audio | Web Audio playback; microphone capture, onset detection and stroke classification on the device | Built; over-the-air accuracy untested |
+| Text-to-IPA service | Deterministic Python Lambda (eSpeak NG, Epitran) behind API Gateway, in [`backend/lambda/g2p/`](backend/lambda/g2p/), deployed by CDK from [`backend/infrastructure/`](backend/infrastructure/). eSpeak NG's GPL licence stays on the server | Deployed in us-east-1, 15 languages |
+| Mobile apps | The same client wrapped for iOS and Android (Capacitor proposed), with a native plugin per platform that captures the microphone without voice processing, and an offline English lexicon | Not started |
+| Hosting | S3 bucket `test.tube/bongolese/` behind CloudFront | Live |
 
 Bongolese has no agent or LLM loop: every step is computed, not generated. Microphone audio never
 leaves the device.
 
 ## Roadmap
 
-| Milestone | Delivers |
-|---|---|
-| M0 Research spikes | Done in simulation: kit chosen, text-to-IPA engines compared, timeline codebook drafted, decisions made. Real-device testing remains |
-| M1 Codec | Written spec and a perfect file-based round trip |
-| M2 App | Type a phrase and hear it, on the web, iOS and Android |
-| M3 Over the air | Decoding from speaker to microphone |
-| M4 Exact text | Spelling, case, punctuation and digits recovered |
-| M5 Breadth and polish | 20 reviewed languages, tonal languages, launch |
+| Milestone | Delivers | State |
+|---|---|---|
+| M0 Research spikes | Kit chosen, text-to-IPA engines compared, timeline codebook drafted, decisions made | Done in simulation; real-device tests remain |
+| M1 Codec | Written spec and a perfect file-based round trip | Round trip exact for all languages; spec in `docs/codec.md` |
+| M2 App | Type a phrase and hear it, on the web, iOS and Android, with two kits | Web app live; mobile apps and the second kit remain |
+| M3 Over the air | Decoding from speaker to microphone | Not started |
+| M4 Exact text | Spelling, case, punctuation and digits recovered in a short fill | Working with the long full-text fill; the short form remains |
+| M5 Breadth and polish | 20 reviewed languages, tonal languages, launch | Not started |
 
 Targets and risks are in [`docs/PRD.md`](docs/PRD.md). Current work is tracked in
 [`tasks.md`](tasks.md).
@@ -121,6 +139,7 @@ Targets and risks are in [`docs/PRD.md`](docs/PRD.md). Current work is tracked i
 | D3 Platform | Web plus iOS and Android apps from the first release |
 | D4 Kit | Drum-kit sounds join the percussion pool; the kit above is the most separable 16 |
 | Component library | MUI v9 for the client |
+| Offline English | A CMUdict-based English lexicon in the client, for the phone apps (proposed, starts with iOS work) |
 
 Each has a record in [`decisions/`](decisions/).
 
