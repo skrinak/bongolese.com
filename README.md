@@ -6,7 +6,7 @@ International Phonetic Alphabet (IPA), so it is meant to work in every language 
 write down. It runs on the web and on iOS and Android phones, and it is designed to sound like a
 drummer playing, not like a modem.
 
-> **Status: first app live.** Try it at https://dpxcj177comrd.cloudfront.net/bongolese/. It encodes
+> **Status: first app live.** Try it at https://bongolese.com. It encodes
 > text (15 languages) or IPA into a groove, plays it, exports WAV and decodes it back to the exact
 > text from an audio file. Over-the-air decoding, real-device testing and the mobile wrappers
 > remain. The plan is [`docs/PRD.md`](docs/PRD.md); the
@@ -113,13 +113,13 @@ and secrecy (this is an encoding, not encryption).
 
 | Part | What it is | State |
 |---|---|---|
-| Client | TypeScript, React and MUI v9, installable as a PWA, in [`frontend/web/`](frontend/web/) | Live at https://dpxcj177comrd.cloudfront.net/bongolese/ |
+| Client | TypeScript, React and MUI v9, installable as a PWA, in [`frontend/web/`](frontend/web/) | Live at https://bongolese.com |
 | Codec | Pure TypeScript: IPA symbol table, frame, Reed–Solomon, language timelines; documented in [`docs/codec.md`](docs/codec.md) | Built; exact digital round trip for all 21 languages |
 | Audio | Web Audio playback; microphone capture, onset detection and stroke classification on the device | Built; over-the-air accuracy untested |
 | Text-to-IPA service | Deterministic Python Lambda (eSpeak NG, Epitran) behind API Gateway, in [`backend/lambda/g2p/`](backend/lambda/g2p/), deployed by CDK from [`backend/infrastructure/`](backend/infrastructure/). eSpeak NG's GPL licence stays on the server | Deployed in us-east-1, 15 languages |
 | Mobile apps | The same client wrapped for iOS and Android (Capacitor proposed), with a native plugin per platform that captures the microphone without voice processing, and an offline English lexicon | Not started |
 | Contributions | Help-page uploads go straight to a private S3 bucket through presigned posts, after a small Lambda checks the details and the contributor's acceptance of the agreement (version and fingerprint recorded); each upload emails the maintainer | Live |
-| Hosting | S3 bucket `test.tube/bongolese/` behind CloudFront | Live |
+| Hosting | Private S3 bucket behind a dedicated CloudFront distribution, with an HTTPS certificate and Route 53 DNS for `bongolese.com` (`www` redirects to the bare domain), all from stack `BongoleseWeb` | Live |
 
 Bongolese has no agent or LLM loop: every step is computed, not generated. Microphone audio never
 leaves the device.

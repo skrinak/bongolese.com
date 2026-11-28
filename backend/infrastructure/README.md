@@ -11,10 +11,15 @@ infrastructure/
 ├── bin/infrastructure.ts # the authoritative stack list, with the account guard
 └── lib/
     ├── g2p-stack.ts           # BongoleseG2p: text-to-IPA Lambda (container image) + API Gateway
-    └── contributions-stack.ts # BongoleseContributions: private bucket, presigned uploads, email on upload
+    ├── contributions-stack.ts # BongoleseContributions: private bucket, presigned uploads, email on upload
+    └── web-stack.ts           # BongoleseWeb: bongolese.com — private bucket, CloudFront, ACM cert, Route 53, www redirect
 ```
 
-Bongolese has no agent loop, so there is no agent plane. Deploy procedure for both stacks:
+Bongolese has no agent loop, so there is no agent plane. The domain's hosted zone (`bongolese:hostedZoneId`) and registration are in the same account. The
+web app's content is deployed separately:
+[`runbooks/Deploy web app to S3.md`](../../runbooks/Deploy%20web%20app%20to%20S3.md).
+
+Deploy procedure for the API stacks:
 [`runbooks/Deploy text-to-IPA service.md`](../../runbooks/Deploy%20text-to-IPA%20service.md).
 
 ## Rules

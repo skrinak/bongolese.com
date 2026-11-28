@@ -55,11 +55,11 @@ Set `AWS_REGION=us-east-1` for any `aws` command here: this machine's default re
 API=https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0
 curl -s -X POST $API/g2p -H 'Content-Type: application/json' -d '{"text":"Hello, world!","language":"eng"}'
 curl -s -o /dev/null -w '%{http_code}\n' $API/g2p/languages
-curl -s -D - -o /dev/null -X OPTIONS $API/g2p -H 'Origin: https://dpxcj177comrd.cloudfront.net' -H 'Access-Control-Request-Method: POST' | grep -i access-control-allow-origin
+curl -s -D - -o /dev/null -X OPTIONS $API/g2p -H 'Origin: https://bongolese.com' -H 'Access-Control-Request-Method: POST' | grep -i access-control-allow-origin
 ```
 
 The first command must return IPA from `espeak-ng 1.52.0`, the second must print `200`, and the
-third must echo the CloudFront origin.
+third must echo `https://bongolese.com`.
 
 Contributions: `curl -s https://dxe2i7ed34.execute-api.us-east-1.amazonaws.com/v0/contributions/instruments`
 must list instruments. To test the full path, upload a file through the Help page, check that it

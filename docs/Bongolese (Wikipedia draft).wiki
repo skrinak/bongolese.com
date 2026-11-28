@@ -1,0 +1,120 @@
+<!--
+  Draft Wikipedia article for Bongolese, in wikitext. Keep it in step with the system: it lives in
+  docs/ because a stale claim here is a bug.
+
+  Before submitting (through Wikipedia's Articles for Creation process):
+  - Notability: Wikipedia requires significant coverage in reliable sources independent of the
+    project. Until such coverage exists, the article is likely to be declined. Add independent
+    sources to the Reception section as they appear.
+  - Conflict of interest: anyone connected to the project must disclose it on their user page and
+    submit through Articles for Creation rather than publishing directly.
+  - Fill in the developer field in the infobox.
+-->
+{{Short description|Text-to-percussion encoding system}}
+{{Infobox software
+| name                   = Bongolese
+| logo                   =
+| screenshot             =
+| caption                =
+| developer              = <!-- name of the developer or organisation -->
+| released               = {{Start date and age|2026|11}}
+| latest release version =
+| programming language   = [[TypeScript]], [[Python (programming language)|Python]]
+| operating system       = [[Web application]]; [[iOS]] and [[Android (operating system)|Android]] apps planned
+| platform               = [[Amazon Web Services]]
+| genre                  = [[Data transmission|Data-over-sound]], [[music software]]
+| website                = {{URL|https://bongolese.com}}
+}}
+
+'''Bongolese''' is a system that encodes typed text as a [[groove (music)|groove]] played on drums and other [[percussion instrument]]s, and decodes a recording of that groove back into the original text. It represents speech sounds with the [[International Phonetic Alphabet]] (IPA), plays each language over its own repeating rhythmic pattern, and uses [[error correction code|error-correcting codes]] so that a recording either decodes to the exact text or is reported as undecodable.<ref name="site">{{cite web |title=Bongolese |url=https://bongolese.com |access-date=28 November 2026}}</ref><ref name="repo">{{cite web |title=bongolese.com |url=https://github.com/skrinak/bongolese.com |website=GitHub |access-date=28 November 2026}}</ref> It runs as a [[web application]], with mobile apps planned.
+
+== History ==
+Bongolese was begun in November 2026. Its design phase compared text-to-IPA engines, measured which drum sounds remained distinguishable after a simulated phone loudspeaker, room and microphone, and drafted a rhythmic pattern for each supported language.<ref name="repo" />
+
+These measurements changed the original concept. The project began as a hand-drum system, but the [[bongo drum|bongo]] and [[conga]] recordings it tested proved too similar to one another to carry data reliably. The first kit was therefore built from [[drum kit]] sounds, bells and small percussion. A web application was released at bongolese.com later the same month.<ref name="repo" />
+
+== Design ==
+
+=== From text to strokes ===
+Typed text is first converted to IPA. A server-side service uses [[eSpeak|eSpeak NG]] or [[Epitran]], whichever measured more accurate for the language in question.<ref name="repo" /><ref name="espeak">{{cite web |title=eSpeak NG |url=https://github.com/espeak-ng/espeak-ng |website=GitHub |access-date=28 November 2026}}</ref><ref name="epitran">{{cite conference |last1=Mortensen |first1=David R. |last2=Dalmia |first2=Siddharth |last3=Littell |first3=Patrick |title=Epitran: Precision G2P for Many Languages |conference=Proceedings of the Eleventh International Conference on Language Resources and Evaluation (LREC 2018) |year=2018}}</ref> Text can also be entered directly in IPA, which lets the system carry any language whose sounds IPA can transcribe.
+
+Each IPA symbol is played as a figure of two strokes, drawn from a kit of sixteen sounds, so that each stroke carries four [[bit]]s. The symbol table is arranged by [[phonetics|articulatory]] features:
+* The first stroke reflects the [[manner of articulation]]. For example, all [[plosive]]s begin on a snare-drum rimshot, [[fricative]]s on the hi-hat or shakers, and [[vowel]]s on cymbal and [[agogô]] bells.
+* The second stroke reflects the [[place of articulation]], or vowel backness.
+* [[Diacritic]]s, [[stress (linguistics)|stress]], [[vowel length|length]] and [[tone (linguistics)|tone]] marks are separate figures that follow the symbol they modify.<ref name="repo" />
+
+=== Rhythm as a language marker ===
+Each language plays over its own [[timeline (music)|timeline]]: a repeating pattern on [[claves]], with a meter of 8, 9, 12 or 16 pulses. The concept is drawn from the bell and clave timelines of [[Music of West Africa|West African]] and [[Afro-Cuban music|Afro-Cuban]] music.<ref name="repo" />
+* '''Traditional patterns''' are used where a language's own musical tradition documents one and it is not sacred. [[Ewe people|Ewe]] uses the seven-stroke "standard pattern", and Spanish uses the [[clave (rhythm)|son clave]].
+* '''Other languages''' receive generated patterns based on [[Euclidean rhythm]]s, which distribute onsets as evenly as possible.<ref name="toussaint">{{cite conference |last=Toussaint |first=Godfried |title=The Euclidean Algorithm Generates Traditional Musical Rhythms |conference=Renaissance Banff: Mathematics, Music, Art, Culture (Bridges 2005) |year=2005 |url=https://archive.bridgesmathart.org/2005/bridges2005-47.html}}</ref>
+
+The decoder identifies the language from the rhythm before reading any speech sounds. Clave pulses are reserved and never carry data.
+
+=== Frame and error correction ===
+Every phrase is played in a fixed order:
+# One cycle of the timeline alone.
+# A "call" that plays each of the sixteen strokes once in order, which marks the start and lets the decoder calibrate to the speaker and room.
+# A header.
+# The speech sounds.
+# Optionally, the original text in [[UTF-8]], so that spelling, capitals, punctuation and digits are recovered exactly.
+# [[Reed–Solomon error correction|Reed–Solomon]] parity, together with a [[cyclic redundancy check]].<ref name="repo" /><ref name="reed-solomon">{{cite journal |last1=Reed |first1=Irving S. |last2=Solomon |first2=Gustave |title=Polynomial Codes over Certain Finite Fields |journal=Journal of the Society for Industrial and Applied Mathematics |volume=8 |issue=2 |year=1960 |pages=300–304 |doi=10.1137/0108018}}</ref>
+
+The decoder shows a result only when the checksum matches and the language check in the header agrees with the rhythm.
+
+=== Sound and musicality ===
+The first kit's sixteen strokes were chosen by measuring which sounds stay distinguishable through a simulated phone loudspeaker, room and microphone. It contains:
+* drum-kit sounds: snare hit, rimshot, tom rim, and a choked [[hi-hat]] and cymbal
+* bells: three [[agogô]] bells and two [[cowbell (instrument)|cowbells]]
+* small percussion: [[cajón]], [[cabasa]], shakers and [[woodblock]]
+
+[[Bass drum|Kick drums]] and tom heads were excluded because their energy lies below about 300&nbsp;Hz, which small loudspeakers reproduce poorly. All samples come from the public-domain Versilian Community Sample Library.<ref name="vcsl">{{cite web |title=Versilian Community Sample Library |url=https://github.com/sgossner/VCSL |website=GitHub |access-date=28 November 2026}}</ref>
+
+Musical expression carries no data, so a phrase decodes the same way whatever its tempo, [[swing (jazz performance style)|swing]], accents or velocity.
+
+=== Decoding ===
+Decoding happens on the listening device. The decoder:
+# detects drum hits by [[spectral flux]]
+# estimates the tempo and fits a rhythmic grid
+# identifies the language from the claves
+# classifies each stroke against templates, refined using the phrase's opening call
+# applies the error correction<ref name="repo" />
+
+According to the project, decoding from a digital copy of a phrase was exact in automated tests for all supported languages. Decoding through the air from loudspeaker to microphone was still being developed.<ref name="repo" />
+
+== Languages ==
+At launch, Bongolese defined rhythmic patterns for 20 languages, plus a neutral pattern for IPA entered without a language: Amharic, Arabic, English, Ewe, Fon, French, Hausa, Hindi, Japanese, Kikongo, Lingala, Mandarin, Portuguese, Russian, Spanish, Swahili, Turkish, Twi, Yorùbá and Zulu. Typed text was converted automatically for 15 of them; the others were available through direct IPA input.<ref name="repo" />
+
+== Samples and licensing ==
+New sounds are gathered from volunteer musicians, who upload single-stroke recordings through the application. Each upload is made under a contributor agreement that dedicates the recording to the public domain under [[Creative Commons license#Zero / public domain|CC0 1.0]].<ref name="repo" /> A second kit drawing on [[Music of India|Indian percussion]] was planned.
+
+A test of [[mridangam]] stroke recordings found that sharp treble strokes, such as ''ta'', ''tha'' and ''num'', survived a phone loudspeaker, while deep bass strokes blurred together. The project therefore asks contributors for attack-led strokes first.<ref name="repo" />
+
+== Related traditions ==
+Bongolese draws on, and credits, earlier traditions of [[drum language]]s and [[speech surrogate]]s:
+* The [[Yoruba people|Yorùbá]] [[dùndún]] [[talking drum]] imitates the tones and glides of spoken Yorùbá.<ref name="dundun">{{cite web |title=How Does the West African Talking Drum Accurately Mimic Human Speech? |url=https://www.smithsonianmag.com/smart-news/how-west-african-drums-really-talk-180978296/ |website=Smithsonian Magazine |year=2021 |access-date=28 November 2026}}</ref>
+* The related [[batá drum|bàtá]] drums use strokes as a code for the language.
+* The [[bol (music)|bols]] of the [[tabla]] are spoken syllables that name drum strokes.
+
+Unlike these traditions, Bongolese encodes speech sounds rather than tone contours, and it is designed for machine decoding.
+
+== Reception ==
+<!-- Add independent coverage here as it appears. Wikipedia requires reliable sources independent of the project. -->
+
+== See also ==
+* [[Talking drum]]
+* [[Speech surrogate]]
+* [[Data-over-sound]]
+* [[International Phonetic Alphabet]]
+* [[Clave (rhythm)]]
+* [[Euclidean rhythm]]
+
+== References ==
+{{Reflist}}
+
+== External links ==
+* {{Official website|https://bongolese.com}}
+
+[[Category:Music software]]
+[[Category:Phonetic alphabets]]
+[[Category:Data transmission]]
+[[Category:Percussion]]

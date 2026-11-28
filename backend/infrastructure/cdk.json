@@ -3,11 +3,13 @@
   "context": {
     "bongolese:account": "563334150189",
     "bongolese:region": "us-east-1",
-    "bongolese:webOrigin": "https://dpxcj177comrd.cloudfront.net",
+    "bongolese:webOrigin": "https://bongolese.com",
     "bongolese:g2pRateLimit": 5,
     "bongolese:g2pBurstLimit": 10,
     "bongolese:devOrigin": "http://localhost:5173",
     "bongolese:contributionsRateLimit": 2,
-    "bongolese:contributionsBurstLimit": 5
+    "bongolese:contributionsBurstLimit": 5,
+    "bongolese:domainName": "bongolese.com",
+    "bongolese:hostedZoneId": "Z05165713CAFM3LNZAD9Z"
   }
 }

@@ -1,6 +1,7 @@
 import { App } from "aws-cdk-lib";
 import { ContributionsStack } from "../lib/contributions-stack.js";
 import { G2pStack } from "../lib/g2p-stack.js";
+import { WebStack } from "../lib/web-stack.js";
 
 const app = new App();
 
@@ -40,4 +41,11 @@ new ContributionsStack(app, "BongoleseContributions", {
   notifyEmail: notifyEmail(),
   rateLimit: Number(context("bongolese:contributionsRateLimit")),
   burstLimit: Number(context("bongolese:contributionsBurstLimit")),
+});
+
+new WebStack(app, "BongoleseWeb", {
+  env: { account, region },
+  description: "Bongolese web app: private S3 bucket, CloudFront, certificate and DNS for the domain",
+  domainName: context("bongolese:domainName"),
+  hostedZoneId: context("bongolese:hostedZoneId"),
 });

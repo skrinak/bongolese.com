@@ -8,7 +8,7 @@ would like to record, in priority order, and how to record them.
 Bongolese turns typed text into a groove played on drums and percussion, and another phone can
 listen to that groove and turn it back into the exact text. Each language plays over its own
 rhythm, and every IPA speech sound becomes a short figure of two drum strokes. Try it:
-https://dpxcj177comrd.cloudfront.net/bongolese/
+https://bongolese.com
 
 Today's kit uses drum-kit sounds, bells and small percussion from a public-domain library. We want
 to grow it with real players, starting with an Indian percussion kit and then others.
@@ -135,7 +135,7 @@ Is your instrument missing? Record it anyway and describe it. This list grows.
 ## How to send recordings
 
 Upload them on the app's Help page, under "Contribute samples":
-https://dpxcj177comrd.cloudfront.net/bongolese/#/help
+https://bongolese.com/#/help
 
 Choose the instrument, name the stroke, add your takes, and accept the contributor agreement. Each upload is
 stored privately and listened to before it joins a kit.
