@@ -137,6 +137,16 @@ Researched on 2026-11-27 for a second kit (4.2):
 
 Consequence: a full Indian kit needs commissioned recordings (decision D5).
 
+The separability test on the mridangam dataset (`decisions/evals/2026-11-27-mridangam-separability.md`):
+
+- **Mridangam alone:** at most 3 strokes stay under 1% pairwise confusion (dheem, num, ta).
+- **Combined with the current kit:** only ta joins the best 16.
+- **Viable strokes:** treble strokes (num, ta, tha; cha borderline).
+- **Not viable:** bass strokes (thom, tham, dheem), which blur on phone speakers.
+
+Recording targets and the strokes set aside for later are in
+[`decisions/2026-11-27 - Indian kit stroke targets.md`](../decisions/2026-11-27%20-%20Indian%20kit%20stroke%20targets.md).
+
 ## 3. Users and use cases
 
 - **Curious and playful users:** type a name or message, hear it as a drum phrase, send it to a friend who decodes it.
@@ -193,6 +203,9 @@ percussion:
   - Morsing's sustain would mask the next stroke unless choked.
   - The surviving 16 are therefore likely to lean towards treble strokes: the dayan bols, the
     mridangam's right head, ghatam, kanjira slaps, thavil and chenda sticks.
+- **Measured on mridangam (2.10):** the prediction held. Treble strokes survived and bass strokes
+  did not, so the kit must be multi-instrument and attack-led. The stroke targets are recorded in
+  a decision record.
 
 ### 4.3 Phoneme to stroke mapping
 

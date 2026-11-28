@@ -50,6 +50,7 @@ Code in `frontend/web/` and `backend/lambda/g2p/`; the codec as built is `docs/c
 - [x] 12. Home-page intro, Help page and sample contributions `[completed]` — stack `BongoleseContributions`: private bucket, presigned uploads, EventBridge → SNS email; tested from the live origin
 - [ ] 13. **USER: confirm the SNS subscription email sent to kris+bongolese@xact.ai** `[pending — user-owned]` — no upload emails are delivered until confirmed
 - [ ] 14. Mobile playback fix deployed (audio unlocked inside the tap, iOS playback session, errors shown) `[in-progress]` — needs confirmation on the user's phone
+- [x] 15. Mridangam separability test `[completed]` — max 3 separable strokes alone, only ta joins the current kit; treble strokes viable, bass strokes not. Targets and set-aside strokes in `decisions/2026-11-27 - Indian kit stroke targets.md`; Help page list updated
 - [ ] 11. **USER: decide D5, the Indian kit's sample source** `[pending — user-owned]` — PRD 2.10 and 4.2
 - [ ] 10. Give Bongolese its own CloudFront distribution `[pending]` — it currently rides on the one commented "RefJet Expense Tracker"
 - [ ] 8. **USER: decide whether to delete the unused `backend/runtime/` (no agent loop in this product)** `[pending — user-owned]`

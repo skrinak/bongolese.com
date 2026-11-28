@@ -178,13 +178,31 @@ export function HelpPage() {
             most distinct ones can be chosen. Every sample is listened to before it joins a kit.
           </Typography>
           <Typography variant="h3">What we're looking for now</Typography>
+          <Typography variant="body2" color="text.secondary">
+            Phone speakers barely play deep bass, so Bongolese needs strokes whose character is in the attack: sharp, bright and short. Our tests on mridangam
+            recordings found that treble strokes such as ta, tha and num came through clearly, while deep strokes such as thom, tham and dheem blurred together.
+          </Typography>
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            Most wanted
+          </Typography>
           <Bullets
             items={[
-              "Tabla: the full range of bols on the dayan and bayan (na/ta, tin, tun, te, tit, ge/ghe, ka/ke, and combined strokes such as dha and dhin).",
-              "Pakhawaj and mridangam: open and closed strokes on both heads (tha, thi, nam, dheem, chapu, gumki).",
-              "Ghatam, kanjira and morsing.",
-              "Folk, temple and festive percussion: dhol, dholak, thavil, chenda, nagara, khol, damaru, manjira and others.",
-              "Any other hand percussion is welcome too: choose Other and describe it.",
+              "Tabla, on the dayan (the smaller, right-hand drum): na/ta, tin, te, tit, and other sharp bols.",
+              "Mridangam: ta, tha, num and chapu (cha).",
+              "Pakhawaj, dholak and khol: their sharp, high strokes.",
+              "Ghatam: the sharp strokes made with fingers, nails and rings.",
+              "Kanjira: slaps and finger strokes.",
+              "Thavil and chenda: stick strokes.",
+              "Manjira, jhanj and other small cymbals, played damped or short.",
+            ]}
+          />
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            Also welcome, lower priority
+          </Typography>
+          <Bullets
+            items={[
+              "Deep strokes: tabla bayan (ge/ghe), the mridangam and pakhawaj bass heads (thom, dheem), gumki slides, dhol bass and morsing. Today they blur on phone speakers, but we are keeping them for headphones and future devices.",
+              "Any other percussion: choose Other and describe it.",
             ]}
           />
           <Typography variant="h3">How to record</Typography>
