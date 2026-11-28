@@ -23,8 +23,9 @@ Publishes `frontend/web/` as a static site at
    rm -rf dist && VITE_G2P_BASE_URL=https://rxtt6ffpm3.execute-api.us-east-1.amazonaws.com/v0 VITE_CONTRIBUTIONS_BASE_URL=https://dxe2i7ed34.execute-api.us-east-1.amazonaws.com/v0 npx vite build --base=/bongolese/
    ```
 
-   Expected: `dist/index.html` references `/bongolese/assets/index-<hash>.js`, and
-   `grep -c rxtt6ffpm3 dist/assets/index-*.js` prints 1. A build without the variable falls back to
+   Expected: `dist/index.html` references `/bongolese/assets/index-<hash>.js`, and both
+   `grep -c rxtt6ffpm3 dist/assets/index-*.js` and `grep -c dxe2i7ed34 dist/assets/index-*.js`
+   print 1 or more. The minified bundle can put a URL on more than one line. A build without the variable falls back to
    IPA input only, and one without the contributions URL hides the upload form.
 
 2. Upload. Hashed assets are immutable, and everything else is revalidated on each request:
