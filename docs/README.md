@@ -14,7 +14,7 @@ maintain it forever, it belongs in [`decisions/`](../decisions/).
 ## What belongs here
 
 - The authoritative system inventory (`PRD.md` — what the system consists of, right now)
-- `Bongolese (Wikipedia draft).wiki` — the encyclopedia article draft, in wikitext; it states only what is true now, so it is kept current with the system
+- `Bongolese (Wikipedia draft).wiki` — the encyclopedia article draft, in wikitext, presenting Bongolese as a constructed musical language; it states only what is true now, so it is kept current with the system
 - Architecture narratives and generated diagrams (`arch/`)
 - Public API reference written as prose for humans
 - Invariant specs that code cites as authority — if 14 source files depend on a document being

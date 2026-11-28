@@ -1,0 +1,26 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=Bongolese notation for the first line of William Shakespeare's Sonnet 18, "Shall I compare thee to a summer’s day?", in English. This is a screenshot of the Notation panel of the Bongolese app.
+
+How to read it:
+* '''Rows:''' each row is one 16-pulse cycle of the English timeline, read left to right and top to bottom. The first row ("count") is the timeline alone, and the last ("end") closes the phrase.
+* '''Circles:''' claves. They mark the language's rhythm on the same seven pulses of every row and never carry speech.
+* '''Coloured squares:''' the sixteen data strokes, labelled 0–F. Every speech sound is two strokes: the first follows how the sound is made, the second where in the mouth.
+* '''Small dots:''' rests. A pair of rests marks a word boundary.
+* '''Underline colours''' show which part of the phrase a stroke carries:
+** grey: the call, the sixteen strokes in order (rows 1–2), which marks the start and lets a listening device calibrate;
+** teal: the header (rows 2–4): codec version 1, a language check for English, 42 bytes of speech sounds and 41 bytes of text;
+** orange: the speech sounds, from the IPA ʃˈæl ˈaɪ kəmpˈɛɹ ðˈiː tˈuː ˈeɪ sˈʌmɚz dˈeɪ (rows 4–14);
+** purple: the exact original text, in UTF-8 (rows 14–23);
+** grey: error correction (rows 23–30).
+
+The recording of this phrase is [[File:Bongolese - Shall I compare thee to a summer's day.flac]].}}
+|date=2026-11-28
+|source={{own}}, screenshot of Bongolese (https://bongolese.com)
+|author=<!-- your name or username -->
+}}
+
+=={{int:license-header}}==
+{{Cc-zero}}
+
+<!-- Add categories on upload, after checking they exist on Commons. -->

@@ -169,6 +169,18 @@ npm run dev        # http://localhost:5173
 - **Help** explains everything, and has a form for contributing drum samples to grow the
   vocabulary.
 
+To render a phrase from the command line, with a check that it decodes back to the exact text:
+
+```bash
+cd frontend/web
+npm run render-phrase -- --text "Shall I compare thee to a summer’s day?" --language eng --out sonnet.wav
+npm run render-phrase -- --verify sonnet.wav
+```
+
+A sample recording made this way, the first line of Shakespeare's Sonnet 18, is in
+[`docs/media/`](docs/media/) with its notation, ready for Wikimedia Commons. It illustrates the
+draft Wikipedia article, [`docs/Bongolese (Wikipedia draft).wiki`](docs/Bongolese%20(Wikipedia%20draft).wiki).
+
 Tests and checks:
 
 ```bash

@@ -1,0 +1,25 @@
+=={{int:filedesc}}==
+{{Information
+|description={{en|1=The first line of William Shakespeare's Sonnet 18, "Shall I compare thee to a summer’s day?", played in [[w:Bongolese|Bongolese]], a constructed musical language in which speech is played on percussion.
+
+The phrase is in English. It is played over the English timeline, a repeating 16-pulse clave pattern (x.x..x.x.x...xx.), at 112 beats per minute with 8% swing. It contains, in order:
+* one cycle of the timeline alone;
+* a call that plays all sixteen strokes in order;
+* a header;
+* the speech sounds, from the IPA ʃˈæl ˈaɪ kəmpˈɛɹ ðˈiː tˈuː ˈeɪ sˈʌmɚz dˈeɪ, each sound played as two strokes;
+* the exact original text;
+* Reed–Solomon error correction.
+
+The recording decodes back to the exact line in the Bongolese app at https://bongolese.com (Listen → Open audio file).
+
+Drum sounds: Versilian Community Sample Library (CC0). Text: public domain (1609).}}
+|date=2026-11-28
+|source={{own}}, made with Bongolese (https://bongolese.com)
+|author=<!-- your name or username -->
+|other fields={{Information field|name=Notation|value=[[File:Bongolese notation - Shall I compare thee to a summer's day.png|thumb|The same phrase in Bongolese notation]]}}
+}}
+
+=={{int:license-header}}==
+{{Cc-zero}}
+
+<!-- Add categories on upload, after checking they exist on Commons, e.g. sound files of percussion and Sonnet 18. -->

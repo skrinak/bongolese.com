@@ -283,6 +283,10 @@ Decoding from an uploaded audio file uses the same path.
 - **Compose:** text box, language picker (auto-detected), live IPA line, play button, animated stroke notation that highlights each phoneme as it sounds.
 - **Listen:** microphone button, live onset display, decoded text and IPA.
 - **Share:** export WAV/MP3 and a link that replays the phrase; MIDI export later.
+- **Command line:** `npm run render-phrase` in `frontend/web/` renders a phrase with the app's own
+  codec and kit and writes it only if it decodes back to the exact text; `--verify` decodes a WAV.
+  The sample recording and notation for the Wikipedia article (Sonnet 18, line 1) were made this
+  way and live in [`docs/media/`](media/).
 - Direct IPA input mode with an on-screen IPA keyboard.
 - **Home:** a short introduction (what Bongolese is, three steps to use it) above Compose.
 - **Help:** a page covering using the app, how it works, languages and rhythms, troubleshooting,
