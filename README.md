@@ -55,8 +55,12 @@ The next kit draws on Indian percussion:
 It fills the same 16 roles, so every phrase decodes the same way whichever kit plays it. The
 decoder recognises the kit from the opening call.
 
-The 16 strokes will be chosen by the same separability test as the first kit. No open sample set
-covers these instruments, so the plan is to commission recordings from a percussionist. Tabla bols
+The 16 strokes will be chosen by the same separability test as the first kit. A test on mridangam
+recordings confirmed that sharp treble strokes survive phone speakers and deep bass strokes don't.
+
+No open sample set covers these instruments, so the plan is to record them with musicians. The
+prioritised list of instruments and strokes, with recording guidelines for musicians, is
+[`vision/Percussion recording wishlist.md`](vision/Percussion%20recording%20wishlist.md). Recordings can be uploaded on the app's Help page. Tabla bols
 are themselves a spoken drum language, and several of these instruments have temple and ritual
 uses, so the work will be done with practitioners and credited.
 

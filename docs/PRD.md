@@ -146,6 +146,9 @@ The separability test on the mridangam dataset (`decisions/evals/2026-11-27-mrid
 
 Recording targets and the strokes set aside for later are in
 [`decisions/2026-11-27 - Indian kit stroke targets.md`](../decisions/2026-11-27%20-%20Indian%20kit%20stroke%20targets.md).
+The prioritised recording list for musicians, covering Indian and other world percussion with
+strokes, recording guidelines and the CC0 terms, is
+[`vision/Percussion recording wishlist.md`](../vision/Percussion%20recording%20wishlist.md).
 
 ## 3. Users and use cases
 
@@ -384,7 +387,9 @@ The test corpus is fixed early: phrases per language drawn from WikiPron-covered
 - **D3. Platform.** Decided 2026-11-27: web app and iOS and Android apps from the first release. The Capacitor approach is proposed and awaiting agreement. See [`decisions/2026-11-27 - D3 Web and native apps from the start.md`](../decisions/2026-11-27%20-%20D3%20Web%20and%20native%20apps%20from%20the%20start.md).
 - **D4. Kit identity.** Decided 2026-11-27: drum-kit sounds (kicks, snares, toms, hi-hat, cymbals) join the hand percussion in the candidate pool, because M0 found the VCSL bongos and congas too alike to carry data. Final alphabet pending the re-run. See [`decisions/2026-11-27 - D4 Add drum-kit sounds to the stroke pool.md`](../decisions/2026-11-27%20-%20D4%20Add%20drum-kit%20sounds%20to%20the%20stroke%20pool.md).
 
-- **D5. Indian kit samples.** Open. Commission recordings from a percussionist (recommended:
+- **D5. Indian kit samples.** Open. The brief for musicians is ready
+  ([`vision/Percussion recording wishlist.md`](../vision/Percussion%20recording%20wishlist.md)),
+  and contributions arrive through the Help page. Commission recordings from a percussionist (recommended:
   owned licence, consistent recording, strokes chosen with the player), buy a pack whose licence
   explicitly allows shipping samples in an app, or use the CC BY-NC Mridangam Stroke Dataset if
   Bongolese stays non-commercial. The dataset is acceptable for separability research either way
