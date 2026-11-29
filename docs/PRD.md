@@ -281,7 +281,9 @@ Decoding from an uploaded audio file uses the same path.
 ### 4.8 User interface (v1)
 
 - **Compose:** text box, language picker (auto-detected), live IPA line, play button, animated stroke notation that highlights each phoneme as it sounds.
-- **Listen:** microphone button, live onset display, decoded text and IPA.
+- **Listen:** microphone button, audio-file picker (any format the browser decodes, including M4A
+  from phone voice memos and Messages), live onset display, a player for the recording or file being
+  decoded, decoded text and IPA.
 - **Share:** export WAV/MP3 and a link that replays the phrase; MIDI export later.
 - **Command line:** `npm run render-phrase` in `frontend/web/` renders a phrase with the app's own
   codec and kit and writes it only if it decodes back to the exact text; `--verify` decodes a WAV.

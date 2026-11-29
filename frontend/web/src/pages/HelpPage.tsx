@@ -140,7 +140,7 @@ export function HelpPage() {
             items={[
               <><strong>Start before the first clave</strong> and stop after the last one. Each phrase opens with one cycle of the rhythm alone, then a call that plays every stroke once; the decoder uses both to find the start and to tune itself to the speaker and room.</>,
               <><strong>Play it loud and close.</strong> Half a metre to a metre between devices, in a quiet room, works best. Phone speakers lose deep bass, so the kit is built from sounds that survive them.</>,
-              <><strong>Audio files</strong> (WAV, MP3, M4A and others) decode exactly when they are a direct copy of a Bongolese phrase.</>,
+              <><strong>Audio files</strong> (WAV, MP3, M4A and others) decode exactly when they are a direct copy of a Bongolese phrase. A player above the result lets you listen to the file, or to your recording, while you read the decoded text.</>,
               <><strong>Over the air</strong> decoding is still being tuned. A dedicated classifier trained on real recordings is coming; until then, results through a speaker vary.</>,
               <><strong>Reading the result.</strong> “Decoded and verified” means the checksum matched. Otherwise you get the reason: the rhythm wasn't recognised, the start couldn't be confirmed, or too many strokes were misheard to repair.</>,
             ]}

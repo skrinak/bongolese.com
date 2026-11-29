@@ -5,9 +5,9 @@ import UploadFileIcon from "@mui/icons-material/UploadFile";
 import ReplayIcon from "@mui/icons-material/Replay";
 import { useEffect, useRef, useState } from "react";
 import type { AnalysisSummary } from "../audio/analysis.worker";
-import { CaptureError, decodeAudioFile, startCapture, type CaptureSession, type ProcessingReport } from "../audio/capture";
+import { CaptureError, DECODABLE_AUDIO, decodeAudioFile, startCapture, type CaptureSession, type ProcessingReport } from "../audio/capture";
 import { decodeAudio } from "../audio/decoderClient";
-import type { PcmAudio } from "../audio/wav";
+import { encodeWav, type PcmAudio } from "../audio/wav";
 import { DecodeResultCard } from "../components/DecodeResultCard";
 import { useAppState } from "../state/appContext";
 
@@ -21,6 +21,15 @@ function processingWarning(report: ProcessingReport | null): string | null {
   return on.length > 0 ? `This browser kept ${on.join(", ")} switched on. That can damage the drum sounds; the mobile apps capture without it.` : null;
 }
 
+interface Playback {
+  url: string;
+  label: string;
+}
+
+function wavUrl(audio: PcmAudio): string {
+  return URL.createObjectURL(new Blob([encodeWav(audio)], { type: "audio/wav" }));
+}
+
 export function ListenPage() {
   const { loopback } = useAppState();
   const [session, setSession] = useState<CaptureSession | null>(null);
@@ -30,7 +39,14 @@ export function ListenPage() {
   const [busy, setBusy] = useState(false);
   const [summary, setSummary] = useState<AnalysisSummary | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [playback, setPlayback] = useState<Playback | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (!playback) return;
+    const { url } = playback;
+    return () => { URL.revokeObjectURL(url); };
+  }, [playback]);
 
   useEffect(() => {
     if (!session) return;
@@ -58,6 +74,7 @@ export function ListenPage() {
     if (session) {
       setSession(null);
       const audio = await session.stop();
+      setPlayback({ url: wavUrl(audio), label: "Your recording" });
       await run(audio);
       return;
     }
@@ -74,6 +91,7 @@ export function ListenPage() {
 
   const onFile = async (file: File | undefined): Promise<void> => {
     if (!file) return;
+    setPlayback({ url: URL.createObjectURL(file), label: file.name });
     try {
       await run(await decodeAudioFile(file));
     } catch {
@@ -99,11 +117,11 @@ export function ListenPage() {
               Open audio file
             </Button>
             {loopback && (
-              <Button startIcon={<ReplayIcon />} onClick={() => void run(loopback.audio)} disabled={busy || session !== null}>
+              <Button startIcon={<ReplayIcon />} onClick={() => { setPlayback({ url: wavUrl(loopback.audio), label: loopback.label }); void run(loopback.audio); }} disabled={busy || session !== null}>
                 Decode the phrase from Compose
               </Button>
             )}
-            <input ref={fileInput} type="file" accept="audio/*" hidden onChange={(e) => void onFile(e.target.files?.[0])} />
+            <input ref={fileInput} type="file" accept={DECODABLE_AUDIO} hidden onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
           </Stack>
           {session && (
             <Box>
@@ -111,6 +129,14 @@ export function ListenPage() {
                 Recording · {elapsed.toFixed(1)} s
               </Typography>
               <LinearProgress variant="determinate" value={Math.min(100, level * 140)} sx={{ height: 8, borderRadius: 4 }} />
+            </Box>
+          )}
+          {playback && !session && (
+            <Box>
+              <Typography variant="caption" color="text.secondary" noWrap component="div">
+                {playback.label}
+              </Typography>
+              <Box component="audio" controls preload="metadata" src={playback.url} sx={{ width: "100%", display: "block" }} />
             </Box>
           )}
           {warning && <Alert severity="info">{warning}</Alert>}

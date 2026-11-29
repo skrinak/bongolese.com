@@ -164,7 +164,8 @@ npm run dev        # http://localhost:5173
 
 - **Compose** turns text (15 languages) or IPA (any language) into a groove. Play it, download a
   WAV, or press *Decode it*.
-- **Listen** decodes a recording, an audio file, or the phrase you just composed.
+- **Listen** decodes a recording, an audio file (WAV, FLAC, MP3, M4A and others), or the phrase you
+  just composed, and plays back whatever it decoded.
 - **Kit** plays every stroke, for auditioning the kit.
 - **Help** explains everything, and has a form for contributing drum samples to grow the
   vocabulary.

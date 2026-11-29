@@ -78,6 +78,8 @@ export async function startCapture(): Promise<CaptureSession> {
   };
 }
 
+export const DECODABLE_AUDIO = "audio/*,.m4a,.aac,.mp4,.caf,.wav,.flac,.aif,.aiff,.mp3,.ogg,.opus,.webm";
+
 export async function decodeAudioFile(file: Blob): Promise<PcmAudio> {
   const bytes = await file.arrayBuffer();
   const context = new OfflineAudioContext(1, 1, 44100);
